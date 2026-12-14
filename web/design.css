@@ -434,6 +434,11 @@ body > header button { white-space: nowrap; }
 .guide-empty { font-size: var(--ds-fs-1); }
 
 /* ---------- 7. 测评卷：标题不再折成两行 ---------- */
+.exam-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+/* 宽屏固定两列：四卷刚好 2×2，标题一行放得下，右侧不留半行空位 */
+@media (min-width: 1080px) {
+  .exam-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .exam-card h3 {
   font-size: 15.5px;
   line-height: 1.5;
@@ -449,6 +454,14 @@ body > header button { white-space: nowrap; }
 .exam-btn { border-radius: var(--ds-r-sm); font-size: var(--ds-fs-3); }
 .exam-question, .exam-section, .exam-result-hero, .exam-sheet { border-radius: var(--ds-r-lg); }
 .exam-hero h2 { letter-spacing: -.02em; }
+
+/* 参考代码块：长行折行显示，避免横向截断 */
+.answer-code,
+.code.answer-code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: hidden;
+}
 
 /* ---------- 8. 通用：卡片与按钮的圆角/阴影收敛 ---------- */
 .studio-action, .icon-btn, .theme-btn { box-shadow: none; }
