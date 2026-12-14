@@ -27,3 +27,18 @@ dist/
 build/
 *.tmp
 *.bak
+
+# Local configuration, diagnostics and build files
+*.err
+*.bak*
+.env
+.env.*
+/_import_tmp/
+/data/_audit_bin/
+/data/problems.json
+/ide/.browser/
+/ide/.build/
+/ide/config.json
+/ide/workspace/
+/tools/examref/_build/
+/data/solutions/ai-[0-9]*.cpp

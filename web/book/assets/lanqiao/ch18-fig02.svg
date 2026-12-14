@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="232" viewBox="0 0 520 232" version="1.1">
+  <rect x="0" y="0" width="520" height="232" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#1b1b18">
+    <text x="20" y="22" font-weight="bold" font-size="12.5">四方向与八方向邻接：方向数组与边界判断要和题面一致</text>
+
+    <!-- 3x3 邻接示意 -->
+    <g>
+      <rect x="70" y="44" width="52" height="44" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+      <text x="96" y="71" text-anchor="middle" font-size="10.5">左上</text>
+      <rect x="126" y="44" width="52" height="44" rx="6" fill="#eaf3ff" stroke="#2f6fed"/>
+      <text x="152" y="71" text-anchor="middle" font-weight="bold">上</text>
+      <rect x="182" y="44" width="52" height="44" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+      <text x="208" y="71" text-anchor="middle" font-size="10.5">右上</text>
+
+      <rect x="70" y="92" width="52" height="44" rx="6" fill="#eaf3ff" stroke="#2f6fed"/>
+      <text x="96" y="119" text-anchor="middle" font-weight="bold">左</text>
+      <rect x="126" y="92" width="52" height="44" rx="6" fill="#2f6fed" stroke="#2f6fed"/>
+      <text x="152" y="119" text-anchor="middle" fill="#ffffff" font-weight="bold">中心</text>
+      <rect x="182" y="92" width="52" height="44" rx="6" fill="#eaf3ff" stroke="#2f6fed"/>
+      <text x="208" y="119" text-anchor="middle" font-weight="bold">右</text>
+
+      <rect x="70" y="140" width="52" height="44" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+      <text x="96" y="167" text-anchor="middle" font-size="10.5">左下</text>
+      <rect x="126" y="140" width="52" height="44" rx="6" fill="#eaf3ff" stroke="#2f6fed"/>
+      <text x="152" y="167" text-anchor="middle" font-weight="bold">下</text>
+      <rect x="182" y="140" width="52" height="44" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+      <text x="208" y="167" text-anchor="middle" font-size="10.5">右下</text>
+    </g>
+
+    <!-- 右侧说明 -->
+    <rect x="270" y="44" width="230" height="140" rx="8" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="282" y="66" font-weight="bold" fill="#1d4ed8">四方向</text>
+    <text x="282" y="86">上下左右各 1 步</text>
+    <text x="282" y="128" font-weight="bold" fill="#1d4ed8">八方向</text>
+    <text x="282" y="166">斜向代价以题面为准</text>
+
+    <text x="20" y="212" font-size="10.5" fill="#555555">先判越界，四／八方向不混用。</text>
+  </g>
+</svg>

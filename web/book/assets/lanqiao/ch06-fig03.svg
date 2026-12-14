@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="459.303307pt" height="147.492283pt" viewBox="0 0 459.303307 147.492283" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 147.492283 
+L 459.303307 147.492283 
+L 459.303307 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 29.809134 76.580787 
+L 157.368189 76.580787 
+Q 161.620157 76.580787 161.620157 72.328819 
+L 161.620157 29.809134 
+Q 161.620157 25.557165 157.368189 25.557165 
+L 29.809134 25.557165 
+Q 25.557165 25.557165 25.557165 29.809134 
+L 25.557165 72.328819 
+Q 25.557165 76.580787 29.809134 76.580787 
+z
+" clip-path="url(#p277757a1de)" style="fill: #dededa; stroke: #8c2f22; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 165.872126 76.580787 
+L 293.431181 76.580787 
+Q 297.68315 76.580787 297.68315 72.328819 
+L 297.68315 29.809134 
+Q 297.68315 25.557165 293.431181 25.557165 
+L 165.872126 25.557165 
+Q 161.620157 25.557165 161.620157 29.809134 
+L 161.620157 72.328819 
+Q 161.620157 76.580787 165.872126 76.580787 
+z
+" clip-path="url(#p277757a1de)" style="fill: #dededa; stroke: #8c2f22; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 301.935118 76.580787 
+L 429.494173 76.580787 
+Q 433.746142 76.580787 433.746142 72.328819 
+L 433.746142 29.809134 
+Q 433.746142 25.557165 429.494173 25.557165 
+L 301.935118 25.557165 
+Q 297.68315 25.557165 297.68315 29.809134 
+L 297.68315 72.328819 
+Q 297.68315 76.580787 301.935118 76.580787 
+z
+" clip-path="url(#p277757a1de)" style="fill: #dededa; stroke: #8c2f22; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 70.911496 127.604409 
+L 388.391811 127.604409 
+L 388.391811 96.423307 
+L 70.911496 96.423307 
+z
+" clip-path="url(#p277757a1de)" style="fill: #ffffff; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="229.651654" y="114.621483" transform="rotate(-0 229.651654 114.621483)">4 ^ 9 ^ 4 ^ 7 ^ 9 ^ 4 ^ 7 = 4（4 出现 3 次，其余成对）</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #8c2f22" x="93.588661" y="46.873425" transform="rotate(-0 93.588661 46.873425)">a ^ a = 0</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="93.588661" y="66.319132" transform="rotate(-0 93.588661 66.319132)">相同的两个状态异或抵消</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #8c2f22" x="229.651654" y="46.873425" transform="rotate(-0 229.651654 46.873425)">0 ^ a = a</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="229.651654" y="66.319132" transform="rotate(-0 229.651654 66.319132)">零不改变另一个数</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #8c2f22" x="365.714646" y="46.873425" transform="rotate(-0 365.714646 46.873425)">a ^ b ^ a = b</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="365.714646" y="66.319132" transform="rotate(-0 365.714646 66.319132)">交换、结合后成对消去</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p277757a1de">
+   <rect x="2.88" y="2.88" width="453.543307" height="141.732283"/>
+  </clipPath>
+ </defs>
+</svg>

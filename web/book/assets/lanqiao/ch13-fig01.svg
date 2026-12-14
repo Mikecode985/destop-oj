@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="232" viewBox="0 0 520 232" version="1.1">
+  <defs>
+    <marker id="ar131" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="520" height="232" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#1b1b18">
+
+    <!-- 面板一：双指针夹逼 -->
+    <text x="20" y="26" font-weight="bold">① 双指针：l=0、r=n-1，两端向中间夹</text>
+    <!-- 字符盒 level -->
+    <g font-size="13" text-anchor="middle">
+      <rect x="150" y="38" width="38" height="28" rx="3" fill="#2f6fed"/>
+      <text x="169" y="57" fill="#ffffff">l</text>
+      <rect x="192" y="38" width="38" height="28" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="211" y="57">e</text>
+      <rect x="234" y="38" width="38" height="28" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="253" y="57">v</text>
+      <rect x="276" y="38" width="38" height="28" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="295" y="57">e</text>
+      <rect x="318" y="38" width="38" height="28" rx="3" fill="#2f6fed"/>
+      <text x="337" y="57" fill="#ffffff">l</text>
+    </g>
+    <text x="169" y="80" font-size="10" fill="#2f6fed" text-anchor="middle">l=0</text>
+    <text x="337" y="80" font-size="10" fill="#2f6fed" text-anchor="middle">r=4</text>
+    <line x1="176" y1="86" x2="226" y2="86" stroke="#333" stroke-width="1.2" marker-end="url(#ar131)"/>
+    <line x1="330" y1="86" x2="280" y2="86" stroke="#333" stroke-width="1.2" marker-end="url(#ar131)"/>
+    <text x="388" y="50" font-size="10.5">相等：l++、r--</text>
+    <text x="388" y="66" font-size="10.5">不等：直接非回文</text>
+    <text x="388" y="82" font-size="10.5">l≥r 时结束</text>
+
+    <line x1="20" y1="100" x2="500" y2="100" stroke="#d8dce6" stroke-width="1"/>
+
+    <!-- 面板二：反转法 -->
+    <text x="20" y="120" font-weight="bold">② 反转法：先复制一份，再 reverse 后逐位比较</text>
+    <g font-size="13" text-anchor="middle">
+      <text x="120" y="146" font-size="10.5" fill="#555">原串</text>
+      <rect x="150" y="132" width="34" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="167" y="150">a</text>
+      <rect x="188" y="132" width="34" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="205" y="150">b</text>
+      <rect x="226" y="132" width="34" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="243" y="150">c</text>
+      <rect x="264" y="132" width="34" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="281" y="150">b</text>
+      <rect x="302" y="132" width="34" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="319" y="150">a</text>
+
+      <text x="120" y="196" font-size="10.5" fill="#555">反转</text>
+      <rect x="150" y="182" width="34" height="26" rx="3" fill="#eaf3ff" stroke="#2f6fed"/>
+      <text x="167" y="200">a</text>
+      <rect x="188" y="182" width="34" height="26" rx="3" fill="#eaf3ff" stroke="#2f6fed"/>
+      <text x="205" y="200">b</text>
+      <rect x="226" y="182" width="34" height="26" rx="3" fill="#eaf3ff" stroke="#2f6fed"/>
+      <text x="243" y="200">c</text>
+      <rect x="264" y="182" width="34" height="26" rx="3" fill="#eaf3ff" stroke="#2f6fed"/>
+      <text x="281" y="200">b</text>
+      <rect x="302" y="182" width="34" height="26" rx="3" fill="#eaf3ff" stroke="#2f6fed"/>
+      <text x="319" y="200">a</text>
+    </g>
+    <line x1="243" y1="160" x2="243" y2="178" stroke="#333" stroke-width="1.2" marker-end="url(#ar131)"/>
+    <text x="360" y="150" font-size="10.5">两份逐位相等</text>
+    <text x="360" y="166" font-size="10.5">即为回文；</text>
+    <text x="360" y="182" font-size="10.5">reverse 会改原串，</text>
+    <text x="360" y="198" font-size="10.5">需先复制。</text>
+  </g>
+</svg>

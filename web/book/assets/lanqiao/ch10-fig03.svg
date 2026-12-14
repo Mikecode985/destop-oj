@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="250" viewBox="0 0 820 250" font-family="Noto Sans CJK SC, sans-serif">
+  <rect x="0" y="0" width="820" height="250" fill="#ffffff"/>
+  <text x="40" y="26" font-size="17" fill="#222">窗口只维护进出元素的增量：和用变量、频次用计数数组，不每轮重算整个窗口</text>
+  <!-- old window row -->
+  <text x="40" y="70" font-size="15" fill="#333">旧窗口</text>
+  <g font-size="16" text-anchor="middle">
+    <rect x="64" y="48" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="93" y="73">2</text>
+    <rect x="130" y="48" width="58" height="38" fill="#dce8f4" stroke="#111" stroke-width="2"/><text x="159" y="73">5</text>
+    <rect x="196" y="48" width="58" height="38" fill="#dce8f4" stroke="#111" stroke-width="2"/><text x="225" y="73">3</text>
+    <rect x="262" y="48" width="58" height="38" fill="#dce8f4" stroke="#111" stroke-width="2"/><text x="291" y="73">1</text>
+    <rect x="328" y="48" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="357" y="73">3</text>
+    <rect x="394" y="48" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="423" y="73">2</text>
+    <rect x="460" y="48" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="489" y="73">4</text>
+  </g>
+  <text x="159" y="100" font-size="14" text-anchor="middle" fill="#1f4f7a">L=1</text>
+  <text x="291" y="100" font-size="14" text-anchor="middle" fill="#9c3a1f">R=3</text>
+  <!-- delta -->
+  <line x1="290" y1="106" x2="290" y2="128" stroke="#555" stroke-width="1.6" marker-end="url(#a3)"/>
+  <text x="312" y="122" font-size="15" fill="#333">右移一格：离开 a[1]=5，计数 −1；进入 a[4]=3，计数 +1</text>
+  <!-- new window row -->
+  <text x="40" y="166" font-size="15" fill="#333">新窗口</text>
+  <g font-size="16" text-anchor="middle">
+    <rect x="64" y="144" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="93" y="169">2</text>
+    <rect x="130" y="144" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="159" y="169">5</text>
+    <rect x="196" y="144" width="58" height="38" fill="#d8efd8" stroke="#111" stroke-width="2"/><text x="225" y="169">3</text>
+    <rect x="262" y="144" width="58" height="38" fill="#d8efd8" stroke="#111" stroke-width="2"/><text x="291" y="169">1</text>
+    <rect x="328" y="144" width="58" height="38" fill="#d8efd8" stroke="#111" stroke-width="2"/><text x="357" y="169">3</text>
+    <rect x="394" y="144" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="423" y="169">2</text>
+    <rect x="460" y="144" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="489" y="169">4</text>
+  </g>
+  <text x="225" y="196" font-size="14" text-anchor="middle" fill="#1f4f7a">L=2</text>
+  <text x="357" y="196" font-size="14" text-anchor="middle" fill="#9c3a1f">R=4</text>
+  <!-- counter panel -->
+  <g font-size="15" text-anchor="middle">
+    <rect x="560" y="48" width="100" height="40" fill="#f4f6f8" stroke="#333"/><text x="610" y="73">cnt[1]=1</text>
+    <rect x="672" y="48" width="100" height="40" fill="#f4f6f8" stroke="#333"/><text x="722" y="73">cnt[3]=2</text>
+    <rect x="560" y="144" width="100" height="40" fill="#e8eef5" stroke="#111" stroke-width="2"/><text x="610" y="169">cnt[1]=1</text>
+    <rect x="672" y="144" width="100" height="40" fill="#e8eef5" stroke="#111" stroke-width="2"/><text x="722" y="169">cnt[3]=2</text>
+  </g>
+  <text x="410" y="224" font-size="15" text-anchor="middle" fill="#222">频次计数进入 +1、离开 −1，计数归 0 时“已集齐类型数”减一；和变量同理进加出减</text>
+  <text x="410" y="244" font-size="15" text-anchor="middle" fill="#222">维护最值才考虑单调结构，本章只给选型判据，不展开单调队列实现</text>
+  <defs><marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#555"/></marker></defs>
+</svg>

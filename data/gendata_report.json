@@ -1,0 +1,1169 @@
+{
+ "note": "lqa 程序题测试点由 tools/gendata/build.py 生成（参考解实跑得期望输出）；测评卷 program / codefill 由 tools/exam_gen.py 生成；codefix 按文字比对判分，不需要测试点。",
+ "lqa_program_problems": 212,
+ "tests_per_problem": {
+  "1": 2,
+  "3": 2,
+  "4": 34,
+  "5": 143,
+  "6": 16,
+  "7": 6,
+  "8": 1,
+  "9": 7,
+  "10": 1
+ },
+ "still_single_test": [
+  [
+   "lqa01-p2",
+   "排列字母"
+  ],
+  [
+   "lqa27-e2",
+   "参数化生成器与 assert 检查器"
+  ]
+ ],
+ "problems": {
+  "lqa00-e1": {
+   "title": "八道题的建议用时",
+   "tests": 9,
+   "distinct_out": 9
+  },
+  "lqa00-e2": {
+   "title": "按测试点计分",
+   "tests": 7,
+   "distinct_out": 4
+  },
+  "lqa00-p1": {
+   "title": "时间显示",
+   "tests": 10,
+   "distinct_out": 6
+  },
+  "lqa00-p2": {
+   "title": "数位排序",
+   "tests": 7,
+   "distinct_out": 4
+  },
+  "lqa00-p3": {
+   "title": "排队接水",
+   "tests": 9,
+   "distinct_out": 9
+  },
+  "lqa01-e1": {
+   "title": "夜市进货清单",
+   "tests": 9,
+   "distinct_out": 9
+  },
+  "lqa01-e2": {
+   "title": "订单号拆分",
+   "tests": 9,
+   "distinct_out": 9
+  },
+  "lqa01-e3": {
+   "title": "摊位排序",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa01-e4": {
+   "title": "最便宜的三个摊位",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa01-p1": {
+   "title": "陶陶摘苹果",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa01-p2": {
+   "title": "排列字母",
+   "tests": 1,
+   "distinct_out": 1
+  },
+  "lqa01-p3": {
+   "title": "分数线划定",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa01-p4": {
+   "title": "负载均衡",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa03-e1": {
+   "title": "因数计数",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa03-e2": {
+   "title": "投喂点选点",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa03-p1": {
+   "title": "格点整除计数",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa03-p2": {
+   "title": "好数",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa03-p3": {
+   "title": "八皇后",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa04-p1": {
+   "title": "两两乘积之和",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa04-p2": {
+   "title": "夜市流水的差分表",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa04-p3": {
+   "title": "排班周期与打表",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa05-e1": {
+   "title": "两个日期相差几天、星期几",
+   "tests": 6,
+   "distinct_out": 6
+  },
+  "lqa05-e2": {
+   "title": "十进制与二到十六进制互转",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa06-e1": {
+   "title": "统计亮灯数并提取最低位",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa06-e2": {
+   "title": "成对灯组里找唯一异常",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa06-e3": {
+   "title": "异或和之差",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa06-e4": {
+   "title": "异或和之和",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa06-p1": {
+   "title": "高低位交换",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa06-p2": {
+   "title": "找筷子",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa06-p3": {
+   "title": "起床困难综合症",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa07-e1": {
+   "title": "10 万摊位双层统计的运算量估算",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa07-e2": {
+   "title": "摊位编号统计的两种写法",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa07-e3": {
+   "title": "选算法的尺子",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa07-p1": {
+   "title": "洛谷 P1177【模板】排序",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa07-p2": {
+   "title": "百万成绩分段统计",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa07-p3": {
+   "title": "洛谷 P1168 中位数",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa08-e1": {
+   "title": "双向排序",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa08-e2": {
+   "title": "最短距离",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa08-e3": {
+   "title": "摊位预算查找",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa08-e4": {
+   "title": "冶炼金属",
+   "tests": 9,
+   "distinct_out": 8
+  },
+  "lqa08-e5": {
+   "title": "切割木材",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa08-e6": {
+   "title": "青蛙过河",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa08-p1": {
+   "title": "【深基13.例1】查找",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa08-p2": {
+   "title": "A-B 数对",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa08-p3": {
+   "title": "EKO / 砍树",
+   "tests": 6,
+   "distinct_out": 6
+  },
+  "lqa08-p4": {
+   "title": "拦截程序",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa09-e1": {
+   "title": "街区摊位矩形营业额",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa09-e2": {
+   "title": "统计子矩阵",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa09-e3": {
+   "title": "商品库存管理",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa09-e4": {
+   "title": "灯光颜色异或查询",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa09-e5": {
+   "title": "求和",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa09-p1": {
+   "title": "读取指令",
+   "tests": 9,
+   "distinct_out": 9
+  },
+  "lqa09-p2": {
+   "title": "选数异或",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa09-p3": {
+   "title": "综合应变指标",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa10-e1": {
+   "title": "有序数组两数之和",
+   "tests": 6,
+   "distinct_out": 5
+  },
+  "lqa10-e2": {
+   "title": "定长客流窗口最大和",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa10-e3": {
+   "title": "包含全部类型的最短连续窗口",
+   "tests": 9,
+   "distinct_out": 5
+  },
+  "lqa10-e4": {
+   "title": "三数之和与重复答案去重",
+   "tests": 6,
+   "distinct_out": 3
+  },
+  "lqa10-p1": {
+   "title": "连续正整数和",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa10-p2": {
+   "title": "逛画展",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa10-p3": {
+   "title": "A-B 数对",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa11-e1": {
+   "title": "最少砝码",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa11-e2": {
+   "title": "技能升级",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa11-e3": {
+   "title": "重新排序",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa11-e4": {
+   "title": "训练士兵",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa11-p1": {
+   "title": "爬山",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa11-p2": {
+   "title": "砍竹子",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa11-p3": {
+   "title": "三国游戏",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa12-e1": {
+   "title": "数台阶的朴素递归",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa12-e2": {
+   "title": "自底向上递推爬楼梯",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa12-e3": {
+   "title": "最长上升子序列（O(n²)）",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa12-e4": {
+   "title": "含障碍的网格路径计数",
+   "tests": 6,
+   "distinct_out": 5
+  },
+  "lqa12-e5": {
+   "title": "网格最小路径和",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa12-p1": {
+   "title": "记忆化爬楼梯",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa12-p2": {
+   "title": "二分优化最长上升子序列",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa12-p3": {
+   "title": "台阶上的最小花费",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa13-e1": {
+   "title": "回文数组",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa13-e2": {
+   "title": "子串简写",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa13-e3": {
+   "title": "拼好数",
+   "tests": 6,
+   "distinct_out": 5
+  },
+  "lqa13-e4": {
+   "title": "留言里的景点名",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa13-e5": {
+   "title": "消除游戏",
+   "tests": 6,
+   "distinct_out": 6
+  },
+  "lqa13-p1": {
+   "title": "留言墙字母榜",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa13-p2": {
+   "title": "回文字符串",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa13-p3": {
+   "title": "前缀总分",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa14-e1": {
+   "title": "R格式",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa14-e3": {
+   "title": "A*B Problem",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa14-p1": {
+   "title": "X进制减法",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa14-p2": {
+   "title": "高精度加法",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa15-e2": {
+   "title": "快速幂",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa15-e3": {
+   "title": "完全平方数",
+   "tests": 8,
+   "distinct_out": 3
+  },
+  "lqa15-e4": {
+   "title": "小平方",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa15-p1": {
+   "title": "平方差",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa15-p2": {
+   "title": "数的拆分",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa15-p3": {
+   "title": "公因数匹配",
+   "tests": 6,
+   "distinct_out": 5
+  },
+  "lqa16-e2": {
+   "title": "杨辉三角求组合数",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa16-e5": {
+   "title": "模意义下的组合数",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa16-p1": {
+   "title": "被三个数之一整除的整数",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa16-p2": {
+   "title": "黑客",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa17-e1": {
+   "title": "飞机降落",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa17-e2": {
+   "title": "集市摊位",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa17-e3": {
+   "title": "岛屿个数",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa17-e4": {
+   "title": "数字填格",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa17-p1": {
+   "title": "排队合影",
+   "tests": 4,
+   "distinct_out": 3
+  },
+  "lqa17-p2": {
+   "title": "数字接龙",
+   "tests": 7,
+   "distinct_out": 7
+  },
+  "lqa17-p3": {
+   "title": "校园迷宫",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa18-e1": {
+   "title": "山门到山顶",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa18-e2": {
+   "title": "扫雷",
+   "tests": 6,
+   "distinct_out": 6
+  },
+  "lqa18-e3": {
+   "title": "多个入口同时扩散",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa18-e4": {
+   "title": "网格最短路径与路径还原",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa18-e5": {
+   "title": "棋盘翻牌最少操作",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa18-p1": {
+   "title": "马的遍历",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa18-p2": {
+   "title": "奇怪的电梯",
+   "tests": 7,
+   "distinct_out": 5
+  },
+  "lqa18-p3": {
+   "title": "八数码难题",
+   "tests": 6,
+   "distinct_out": 5
+  },
+  "lqa19-e1": {
+   "title": "行李箱",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa19-e2": {
+   "title": "纪念品无限采购",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa19-e3": {
+   "title": "限量特产",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa19-e4": {
+   "title": "通天之分组背包",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa19-e5": {
+   "title": "砝码称重",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa19-p1": {
+   "title": "开心的金明",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa19-p2": {
+   "title": "疯狂的采药",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa19-p3": {
+   "title": "宝物筛选",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa20-e1": {
+   "title": "好串的数目",
+   "tests": 6,
+   "distinct_out": 6
+  },
+  "lqa20-e2": {
+   "title": "两条留言的最长公共部分",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa20-e3": {
+   "title": "留言修改最少次数",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa20-e4": {
+   "title": "夜市糖果合并",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa20-e5": {
+   "title": "括号序列",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa20-p1": {
+   "title": "回文字串",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa20-p2": {
+   "title": "分果果",
+   "tests": 7,
+   "distinct_out": 5
+  },
+  "lqa20-p3": {
+   "title": "能量项链",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa21-e1": {
+   "title": "子树的大小",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa21-e2": {
+   "title": "线路最远两站：树的直径",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa21-e3": {
+   "title": "站点值守：树形 DP 选/不选",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa21-e4": {
+   "title": "左孩子右兄弟",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa21-e5": {
+   "title": "红黑树",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa21-p1": {
+   "title": "新二叉树",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa21-p2": {
+   "title": "求先序排列",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa21-p3": {
+   "title": "医院设置",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa21-p4": {
+   "title": "团建",
+   "tests": 6,
+   "distinct_out": 4
+  },
+  "lqa22-e1": {
+   "title": "小区服务区合并：并查集模板",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa22-e2": {
+   "title": "路网开通：连通块计数与加边判环",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa22-e3": {
+   "title": "推导部分和",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa22-p1": {
+   "title": "P3367【模板】并查集",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa22-p2": {
+   "title": "P1551 亲戚",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa22-p3": {
+   "title": "P1197 [JSOI2008] 星球大战",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa23-e1": {
+   "title": "换乘最少时间：Dijkstra",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa23-e2": {
+   "title": "任意两站租金：Floyd",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa23-e3": {
+   "title": "负权线路与 SPFA",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa23-e4": {
+   "title": "最短路径条数与还原",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa23-e5": {
+   "title": "带权最短路计数取模",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa23-p1": {
+   "title": "租用游艇（P1359）",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa23-p2": {
+   "title": "单源最短路径（弱化版）（P3371）",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa23-p3": {
+   "title": "单源最短路径（标准版）（P4779）",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa23-p4": {
+   "title": "最短路计数（P1144）",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa24-e1": {
+   "title": "最少线缆连通站点：Kruskal",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa24-e2": {
+   "title": "稠密站点网：Prim",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa24-e3": {
+   "title": "应急布线",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa24-p1": {
+   "title": "最短网络 Agri-Net",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa24-p2": {
+   "title": "网络稳定性",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa24-p3": {
+   "title": "最小生成树模板",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa25-e1": {
+   "title": "施工工序依赖：拓扑排序",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa25-e2": {
+   "title": "字典序最小的工序顺序",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa25-e3": {
+   "title": "工序最长工期与方案数",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa25-p1": {
+   "title": "P1113【USACO02FEB】杂务",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa25-p2": {
+   "title": "P4017 最大食物链计数",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa25-p3": {
+   "title": "P1347【ECNA 2001】排序",
+   "tests": 5,
+   "distinct_out": 3
+  },
+  "lqa26-e1": {
+   "title": "填充",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa26-e2": {
+   "title": "翻转硬币",
+   "tests": 3,
+   "distinct_out": 3
+  },
+  "lqa26-e3": {
+   "title": "最强小队",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa26-p1": {
+   "title": "翻转",
+   "tests": 3,
+   "distinct_out": 3
+  },
+  "lqa26-p2": {
+   "title": "整数删除",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa26-p3": {
+   "title": "扫地机器人",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa26-p4": {
+   "title": "蓝桥竞技",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa27-e1": {
+   "title": "对拍四件套搭建与运行",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa27-e2": {
+   "title": "参数化生成器与 assert 检查器",
+   "tests": 1,
+   "distinct_out": 1
+  },
+  "lqa27-p1": {
+   "title": "【模板】排序",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa27-p2": {
+   "title": "【深基13.例1】查找",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa27-p3": {
+   "title": "【深进1.例1】求区间和",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa27-p4": {
+   "title": "[NOIP2005 普及组] 陶陶摘苹果",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa28-j1-t1": {
+   "title": "公交高峰客流",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa28-j1-t2": {
+   "title": "图书漂流排序",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa28-j1-t3": {
+   "title": "便利店找零",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa28-j1-t4": {
+   "title": "括号配对检查",
+   "tests": 6,
+   "distinct_out": 2
+  },
+  "lqa28-j1-t5": {
+   "title": "连续子段最大和",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa28-j1-t6": {
+   "title": "团购凑单组合数",
+   "tests": 6,
+   "distinct_out": 5
+  },
+  "lqa28-j2-t1": {
+   "title": "最长公共子序列",
+   "tests": 6,
+   "distinct_out": 4
+  },
+  "lqa28-j2-t2": {
+   "title": "无限供应的背包",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa28-j2-t3": {
+   "title": "限量供应的背包",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa28-j2-t4": {
+   "title": "编辑距离",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa28-j2-t5": {
+   "title": "矩阵链乘法",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa28-j2-t6": {
+   "title": "恰好装满的方案数",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa28-j3-t1": {
+   "title": "不能相邻的排列",
+   "tests": 5,
+   "distinct_out": 3
+  },
+  "lqa28-j3-t2": {
+   "title": "无权图的最短步数",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa28-j3-t3": {
+   "title": "朋友关系合并查询",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa28-j3-t4": {
+   "title": "带权图最短路",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa28-j3-t5": {
+   "title": "最小生成树总权",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa28-j3-t6": {
+   "title": "拓扑排序序列",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa28-j4-t1": {
+   "title": "不含数字 4 的数",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa28-j4-t2": {
+   "title": "树上最大独立集",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa28-j4-t3": {
+   "title": "全源最短路的最大值",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa28-j4-t4": {
+   "title": "二维费用背包",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa28-j4-t5": {
+   "title": "最短路的条数",
+   "tests": 7,
+   "distinct_out": 7
+  },
+  "lqa28-j4-t6": {
+   "title": "混合背包",
+   "tests": 5,
+   "distinct_out": 4
+  },
+  "lqa28-p25": {
+   "title": "宝石组合",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa28-p26": {
+   "title": "挖矿",
+   "tests": 6,
+   "distinct_out": 6
+  },
+  "lqa28-p27": {
+   "title": "装修报价",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa28-p28": {
+   "title": "冷热数据队列",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa29-e1": {
+   "title": "七天默写计划核算",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa29-e2": {
+   "title": "30 分钟限时小题组合",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa29-e3": {
+   "title": "开考动作与交卷检查演练",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa29-p1": {
+   "title": "P3367【模板】并查集",
+   "tests": 4,
+   "distinct_out": 4
+  },
+  "lqa29-p2": {
+   "title": "P4779【模板】单源最短路径（标准版）",
+   "tests": 5,
+   "distinct_out": 5
+  },
+  "lqa29-p3": {
+   "title": "P1048 采药",
+   "tests": 5,
+   "distinct_out": 5
+  }
+ },
+ "exam_programs": {
+  "lqexam1-16": {
+   "title": "众数统计（并列取最小）",
+   "type": "codefill",
+   "tests": 5
+  },
+  "lqexam1-17": {
+   "title": "筛选计数与求和",
+   "type": "codefix",
+   "tests": 2
+  },
+  "lqexam1-18": {
+   "title": "最长连续相同字符段",
+   "type": "program",
+   "tests": 5
+  },
+  "lqexam1-19": {
+   "title": "两数和配对计数",
+   "type": "program",
+   "tests": 7
+  },
+  "lqexam2-16": {
+   "title": "前缀和区间查询",
+   "type": "codefill",
+   "tests": 5
+  },
+  "lqexam2-17": {
+   "title": "升序数组查找首个下标",
+   "type": "codefix",
+   "tests": 2
+  },
+  "lqexam2-18": {
+   "title": "和不小于目标的最短连续子数组",
+   "type": "program",
+   "tests": 5
+  },
+  "lqexam2-19": {
+   "title": "二维前缀和矩形查询",
+   "type": "program",
+   "tests": 4
+  },
+  "lqexam3-16": {
+   "title": "忽略大小写的回文判定",
+   "type": "codefill",
+   "tests": 7
+  },
+  "lqexam3-17": {
+   "title": "大整数字符串加法",
+   "type": "codefix",
+   "tests": 2
+  },
+  "lqexam3-18": {
+   "title": "顺序货物的最小载重上限",
+   "type": "program",
+   "tests": 6
+  },
+  "lqexam3-19": {
+   "title": "带障碍网格的最小路径和",
+   "type": "program",
+   "tests": 5
+  },
+  "lqexam4-16": {
+   "title": "模意义组合数",
+   "type": "codefill",
+   "tests": 7
+  },
+  "lqexam4-17": {
+   "title": "障碍网格最短步数",
+   "type": "codefix",
+   "tests": 2
+  },
+  "lqexam4-18": {
+   "title": "有限容量的最大价值",
+   "type": "program",
+   "tests": 5
+  },
+  "lqexam4-19": {
+   "title": "矿石熔炼的最小代价",
+   "type": "program",
+   "tests": 5
+  }
+ }
+}

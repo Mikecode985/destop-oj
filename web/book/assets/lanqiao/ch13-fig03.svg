@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="246" viewBox="0 0 520 246" version="1.1">
+  <defs>
+    <marker id="ar133" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="520" height="236" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#1b1b18">
+
+    <!-- 失配前 -->
+    <text x="20" y="20" font-weight="bold">失配前：主串指针 i=4，模式指针 j=4（T[4]=a 与 P[4]=c 不等）</text>
+    <text x="62" y="52" font-size="10.5" fill="#555" text-anchor="end">主串 T</text>
+    <g font-size="12.5" text-anchor="middle">
+      <rect x="70" y="38" width="34" height="26" rx="3" fill="#eaf3ff" stroke="#2f6fed"/><text x="87" y="56">a</text>
+      <rect x="108" y="38" width="34" height="26" rx="3" fill="#eaf3ff" stroke="#2f6fed"/><text x="125" y="56">b</text>
+      <rect x="146" y="38" width="34" height="26" rx="3" fill="#eaf3ff" stroke="#2f6fed"/><text x="163" y="56">a</text>
+      <rect x="184" y="38" width="34" height="26" rx="3" fill="#eaf3ff" stroke="#2f6fed"/><text x="201" y="56">b</text>
+      <rect x="222" y="38" width="34" height="26" rx="3" fill="#fde8e8" stroke="#d33"/><text x="239" y="56" fill="#b3261e">a</text>
+      <rect x="260" y="38" width="34" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/><text x="277" y="56">c</text>
+    </g>
+    <text x="300" y="56" font-size="10" fill="#b3261e">i=4</text>
+    <text x="62" y="88" font-size="10.5" fill="#555" text-anchor="end">模式 P</text>
+    <g font-size="12.5" text-anchor="middle">
+      <rect x="70" y="74" width="34" height="26" rx="3" fill="#eaf3ff" stroke="#2f6fed"/><text x="87" y="92">a</text>
+      <rect x="108" y="74" width="34" height="26" rx="3" fill="#eaf3ff" stroke="#2f6fed"/><text x="125" y="92">b</text>
+      <rect x="146" y="74" width="34" height="26" rx="3" fill="#eaf3ff" stroke="#2f6fed"/><text x="163" y="92">a</text>
+      <rect x="184" y="74" width="34" height="26" rx="3" fill="#eaf3ff" stroke="#2f6fed"/><text x="201" y="92">b</text>
+      <rect x="222" y="74" width="34" height="26" rx="3" fill="#fde8e8" stroke="#d33"/><text x="239" y="92" fill="#b3261e">c</text>
+    </g>
+    <text x="262" y="92" font-size="10" fill="#b3261e">j=4</text>
+
+    <!-- 中间公式 -->
+    <line x1="20" y1="112" x2="500" y2="112" stroke="#d8dce6"/>
+    <text x="20" y="128" font-size="10.5">失配不回退主串指针 i；模式指针按 <tspan font-weight="bold">j = next[j-1] = next[3] = 2</tspan> 回退（“abab”最长相等前后缀为“ab”）。</text>
+
+    <!-- 失配后 -->
+    <text x="20" y="150" font-weight="bold">失配后：i 仍为 4，P[2] 对齐 T[4]，继续比较</text>
+    <text x="62" y="178" font-size="10.5" fill="#555" text-anchor="end">主串 T</text>
+    <g font-size="12.5" text-anchor="middle">
+      <rect x="70" y="164" width="34" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/><text x="87" y="182">a</text>
+      <rect x="108" y="164" width="34" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/><text x="125" y="182">b</text>
+      <rect x="146" y="164" width="34" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/><text x="163" y="182">a</text>
+      <rect x="184" y="164" width="34" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/><text x="201" y="182">b</text>
+      <rect x="222" y="164" width="34" height="26" rx="3" fill="#e6f7ee" stroke="#1f9d6b"/><text x="239" y="182" fill="#147a52">a</text>
+      <rect x="260" y="164" width="34" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/><text x="277" y="182">c</text>
+    </g>
+    <text x="300" y="182" font-size="10" fill="#147a52">i=4 不动</text>
+    <text x="62" y="214" font-size="10.5" fill="#555" text-anchor="end">模式 P</text>
+    <g font-size="12.5" text-anchor="middle">
+      <rect x="146" y="200" width="34" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/><text x="163" y="218">a</text>
+      <rect x="184" y="200" width="34" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/><text x="201" y="218">b</text>
+      <rect x="222" y="200" width="34" height="26" rx="3" fill="#e6f7ee" stroke="#1f9d6b"/><text x="239" y="218" fill="#147a52">a</text>
+      <rect x="260" y="200" width="34" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/><text x="277" y="218">b</text>
+      <rect x="298" y="200" width="34" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/><text x="315" y="218">c</text>
+    </g>
+    <text x="239" y="232" font-size="10" fill="#147a52" text-anchor="middle">j=2 对齐此处</text>
+    <path d="M330,100 C360,120 360,170 332,196" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar133)"/>
+  </g>
+</svg>

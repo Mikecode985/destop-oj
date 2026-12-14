@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="224" viewBox="0 0 520 224" version="1.1">
+  <defs>
+    <marker id="ar164" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="520" height="224" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1b1b18">
+    <text x="20" y="24" font-weight="bold">④ 模意义下算 C(n,m)：把“除以 m!”换成“乘 m! 的逆元”</text>
+
+    <rect x="20" y="40" width="112" height="58" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="76" y="64" text-anchor="middle" font-weight="bold">预处理阶乘</text>
+    <text x="76" y="84" text-anchor="middle">fact[i]=fact[i-1]·i</text>
+
+    <line x1="132" y1="69" x2="150" y2="69" stroke="#333" marker-end="url(#ar164)"/>
+
+    <rect x="152" y="40" width="112" height="58" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="208" y="64" text-anchor="middle" font-weight="bold">求逆阶乘</text>
+    <text x="208" y="84" text-anchor="middle">invFact[n]=fact[n]^(P-2)</text>
+
+    <line x1="264" y1="69" x2="282" y2="69" stroke="#333" marker-end="url(#ar164)"/>
+
+    <rect x="284" y="40" width="112" height="58" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="340" y="64" text-anchor="middle" font-weight="bold">倒推</text>
+    <text x="340" y="84" text-anchor="middle">invFact[i-1]=invFact[i]·i</text>
+
+    <line x1="396" y1="69" x2="414" y2="69" stroke="#333" marker-end="url(#ar164)"/>
+
+    <rect x="416" y="40" width="84" height="58" rx="6" fill="#eaf3ff" stroke="#2f6fed"/>
+    <text x="458" y="64" text-anchor="middle" fill="#1d4ed8" font-weight="bold">组合数</text>
+    <text x="458" y="84" text-anchor="middle" fill="#1d4ed8">fact[n]·…</text>
+
+    <rect x="20" y="116" width="480" height="40" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="34" y="134">C(n,m) = fact[n] · invFact[m] · invFact[n-m] (mod P)，P 为质数且 n &lt; P。</text>
+    <text x="34" y="151">模下没有普通除法：a / b 等价于 a · b⁻¹，而 b⁻¹ 由费马小定理 b^(P-2) 得到。</text>
+
+    <rect x="20" y="170" width="480" height="40" rx="6" fill="#fff4e5" stroke="#e0a458"/>
+    <text x="34" y="188" fill="#9a5b00" font-weight="bold">易错：不能先算 C(n,m) 的整数再取模，也不能在模下直接写 / ；</text>
+    <text x="34" y="205" fill="#9a5b00">中间结果必须每步取模，除法一律改成乘逆元。</text>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="184" viewBox="0 0 520 184" version="1.1">
+  <rect x="0" y="0" width="520" height="184" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#1b1b18">
+    <text x="24" y="24">最优解的第一个区间 O（右端点 4）</text>
+    <line x1="60" y1="52" x2="480" y2="52" stroke="#333" stroke-width="1"/>
+    <rect x="60" y="40" width="168" height="20" rx="3" fill="#cfe0ff" stroke="#7fa0e0"/>
+    <text x="66" y="54">O [0,4]</text>
+    <rect x="228" y="40" width="210" height="20" rx="3" fill="#eef2fb" stroke="#c3cde4"/>
+    <text x="234" y="54">最优解后续区间</text>
+
+    <text x="24" y="96">贪心的第一个区间 G（右端点 7，不短于 O）</text>
+    <line x1="60" y1="124" x2="480" y2="124" stroke="#333" stroke-width="1"/>
+    <rect x="60" y="112" width="294" height="20" rx="3" fill="#f0a35e" stroke="#d1833a"/>
+    <text x="66" y="126" fill="#5a3410">G [0,7]</text>
+    <rect x="354" y="112" width="84" height="20" rx="3" fill="#eef2fb" stroke="#c3cde4"/>
+    <text x="360" y="126">后续</text>
+
+    <text x="24" y="162" font-size="10.5" fill="#444">把 O 换成 G：覆盖只增不减，O 之后的区间仍能接在 G 后面，贪心不劣于最优解。</text>
+  </g>
+</svg>

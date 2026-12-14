@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="493.319055pt" height="249.539528pt" viewBox="0 0 493.319055 249.539528" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 249.539528 
+L 493.319055 249.539528 
+L 493.319055 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 25.557165 110.596535 
+L 240.990236 110.596535 
+L 240.990236 31.226457 
+L 25.557165 31.226457 
+z
+" clip-path="url(#p47eb83d430)" style="fill: #ffffff; stroke: #9a9a92; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 252.328819 110.596535 
+L 467.76189 110.596535 
+L 467.76189 31.226457 
+L 252.328819 31.226457 
+z
+" clip-path="url(#p47eb83d430)" style="fill: #ffffff; stroke: #9a9a92; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 25.557165 206.974488 
+L 240.990236 206.974488 
+L 240.990236 127.604409 
+L 25.557165 127.604409 
+z
+" clip-path="url(#p47eb83d430)" style="fill: #ffffff; stroke: #9a9a92; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 252.328819 206.974488 
+L 467.76189 206.974488 
+L 467.76189 127.604409 
+L 252.328819 127.604409 
+z
+" clip-path="url(#p47eb83d430)" style="fill: #ffffff; stroke: #8c2f22; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #1b1b18" x="32.64378" y="49.424633" transform="rotate(-0 32.64378 49.424633)">错误一：行末多打空格</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #1b1b18" x="32.64378" y="69.153778" transform="rotate(-0 32.64378 69.153778)">cout &lt;&lt; x &lt;&lt; " ";</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #5e5e56" x="32.64378" y="90.41362" transform="rotate(-0 32.64378 90.41362)">最后一个数后留下尾随空格</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #1b1b18" x="259.415433" y="49.424633" transform="rotate(-0 259.415433 49.424633)">错误二：最后一行不换行</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #1b1b18" x="259.415433" y="69.153778" transform="rotate(-0 259.415433 69.153778)">末行缺少 \n</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #5e5e56" x="259.415433" y="90.41362" transform="rotate(-0 259.415433 90.41362)">部分判题器按行严格比对</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #1b1b18" x="32.64378" y="145.922617" transform="rotate(-0 32.64378 145.922617)">错误三：cin 后直接 getline</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #1b1b18" x="32.64378" y="165.536543" transform="rotate(-0 32.64378 165.536543)">cin &gt;&gt; n; getline(cin, s);</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #5e5e56" x="32.64378" y="186.791573" transform="rotate(-0 32.64378 186.791573)">残留换行被读成空字符串</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #8c2f22" x="259.415433" y="145.802586" transform="rotate(-0 259.415433 145.802586)">正确写法</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #1b1b18" x="259.415433" y="165.53173" transform="rotate(-0 259.415433 165.53173)">数间打空格，行末只打 \n</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #5e5e56" x="259.415433" y="186.915323" transform="rotate(-0 259.415433 186.915323)">getline 前先 cin.ignore 吃掉换行</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #8c2f22" x="453.588661" y="144.6687" transform="rotate(-0 453.588661 144.6687)">√</text>
+   </g>
+   <g id="line2d_1">
+    <path d="M 217.746142 54.470551 
+L 235.887874 36.328819 
+" clip-path="url(#p47eb83d430)" style="fill: none; stroke: #9a9a92; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 217.746142 36.328819 
+L 235.887874 54.470551 
+" clip-path="url(#p47eb83d430)" style="fill: none; stroke: #9a9a92; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 444.517795 54.470551 
+L 462.659528 36.328819 
+" clip-path="url(#p47eb83d430)" style="fill: none; stroke: #9a9a92; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 444.517795 36.328819 
+L 462.659528 54.470551 
+" clip-path="url(#p47eb83d430)" style="fill: none; stroke: #9a9a92; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 217.746142 150.848504 
+L 235.887874 132.706772 
+" clip-path="url(#p47eb83d430)" style="fill: none; stroke: #9a9a92; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 217.746142 132.706772 
+L 235.887874 150.848504 
+" clip-path="url(#p47eb83d430)" style="fill: none; stroke: #9a9a92; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p47eb83d430">
+   <rect x="2.88" y="2.88" width="487.559055" height="243.779528"/>
+  </clipPath>
+ </defs>
+</svg>

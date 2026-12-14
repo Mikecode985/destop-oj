@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="250" viewBox="0 0 820 250" font-family="Noto Sans CJK SC, sans-serif">
+  <rect x="0" y="0" width="820" height="250" fill="#ffffff"/>
+  <text x="40" y="28" font-size="17" fill="#222">升序数组（下标 0 起），两端相向收缩，target=20</text>
+  <!-- row 1 -->
+  <g font-size="16" text-anchor="middle">
+    <rect x="64" y="44" width="58" height="38" fill="#dce8f4" stroke="#111" stroke-width="2"/><text x="93" y="69">1</text>
+    <rect x="130" y="44" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="159" y="69">3</text>
+    <rect x="196" y="44" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="225" y="69">5</text>
+    <rect x="262" y="44" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="291" y="69">7</text>
+    <rect x="328" y="44" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="357" y="69">9</text>
+    <rect x="394" y="44" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="423" y="69">11</text>
+    <rect x="460" y="44" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="489" y="69">13</text>
+    <rect x="526" y="44" width="58" height="38" fill="#dce8f4" stroke="#111" stroke-width="2"/><text x="555" y="69">15</text>
+  </g>
+  <text x="93" y="98" font-size="15" text-anchor="middle" fill="#1f4f7a" font-weight="bold">L=0</text>
+  <text x="555" y="38" font-size="15" text-anchor="middle" fill="#9c3a1f" font-weight="bold">R=7</text>
+  <text x="600" y="68" font-size="15" fill="#333">1+15=16 &lt; 20</text>
+  <text x="600" y="86" font-size="14" fill="#555">和偏小，left++</text>
+  <!-- row 2 -->
+  <g font-size="16" text-anchor="middle">
+    <rect x="64" y="108" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="93" y="133">1</text>
+    <rect x="130" y="108" width="58" height="38" fill="#dce8f4" stroke="#111" stroke-width="2"/><text x="159" y="133">3</text>
+    <rect x="196" y="108" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="225" y="133">5</text>
+    <rect x="262" y="108" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="291" y="133">7</text>
+    <rect x="328" y="108" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="357" y="133">9</text>
+    <rect x="394" y="108" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="423" y="133">11</text>
+    <rect x="460" y="108" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="489" y="133">13</text>
+    <rect x="526" y="108" width="58" height="38" fill="#dce8f4" stroke="#111" stroke-width="2"/><text x="555" y="133">15</text>
+  </g>
+  <text x="159" y="162" font-size="15" text-anchor="middle" fill="#1f4f7a" font-weight="bold">L=1</text>
+  <text x="555" y="102" font-size="15" text-anchor="middle" fill="#9c3a1f" font-weight="bold">R=7</text>
+  <text x="600" y="132" font-size="15" fill="#333">3+15=18 &lt; 20</text>
+  <text x="600" y="150" font-size="14" fill="#555">和偏小，left++</text>
+  <!-- row 3 -->
+  <g font-size="16" text-anchor="middle">
+    <rect x="64" y="172" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="93" y="197">1</text>
+    <rect x="130" y="172" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="159" y="197">3</text>
+    <rect x="196" y="172" width="58" height="38" fill="#d8efd8" stroke="#111" stroke-width="2"/><text x="225" y="197">5</text>
+    <rect x="262" y="172" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="291" y="197">7</text>
+    <rect x="328" y="172" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="357" y="197">9</text>
+    <rect x="394" y="172" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="423" y="197">11</text>
+    <rect x="460" y="172" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="489" y="197">13</text>
+    <rect x="526" y="172" width="58" height="38" fill="#d8efd8" stroke="#111" stroke-width="2"/><text x="555" y="197">15</text>
+  </g>
+  <text x="225" y="226" font-size="15" text-anchor="middle" fill="#1f4f7a" font-weight="bold">L=2</text>
+  <text x="555" y="166" font-size="15" text-anchor="middle" fill="#9c3a1f" font-weight="bold">R=7</text>
+  <text x="600" y="196" font-size="15" fill="#2f5d47" font-weight="bold">5+15=20，命中</text>
+  <text x="410" y="244" font-size="15" text-anchor="middle" fill="#222">和偏小移左、和偏大移右；前提是数组有序，无序先排序（第 8 章）</text>
+</svg>

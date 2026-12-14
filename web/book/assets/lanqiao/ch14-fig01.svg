@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="236" viewBox="0 0 520 236" version="1.1">
+  <defs>
+    <marker id="ar141" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="520" height="236" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#1b1b18">
+
+    <text x="20" y="24" font-weight="bold">① 加法竖式：右对齐，从个位逐位相加，进位向左传</text>
+
+    <!-- 竖式：385 + 276 = 661 -->
+    <g font-size="14" text-anchor="middle">
+      <!-- 进位标记 -->
+      <text x="158" y="52" font-size="10" fill="#d9534f">1</text>
+      <text x="120" y="52" font-size="10" fill="#d9534f">1</text>
+      <!-- 加数 A -->
+      <rect x="105" y="60" width="30" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="120" y="78">3</text>
+      <rect x="143" y="60" width="30" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="158" y="78">8</text>
+      <rect x="181" y="60" width="30" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="196" y="78">5</text>
+      <text x="82" y="78" font-size="13">+</text>
+      <!-- 加数 B -->
+      <rect x="105" y="94" width="30" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="120" y="112">2</text>
+      <rect x="143" y="94" width="30" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="158" y="112">7</text>
+      <rect x="181" y="94" width="30" height="26" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="196" y="112">6</text>
+      <!-- 横线 -->
+      <line x1="98" y1="128" x2="218" y2="128" stroke="#333" stroke-width="1.4"/>
+      <!-- 结果 -->
+      <rect x="105" y="134" width="30" height="26" rx="3" fill="#2f6fed"/>
+      <text x="120" y="152" fill="#ffffff">6</text>
+      <rect x="143" y="134" width="30" height="26" rx="3" fill="#2f6fed"/>
+      <text x="158" y="152" fill="#ffffff">6</text>
+      <rect x="181" y="134" width="30" height="26" rx="3" fill="#2f6fed"/>
+      <text x="196" y="152" fill="#ffffff">1</text>
+    </g>
+    <text x="120" y="176" font-size="10" fill="#555" text-anchor="middle">百位</text>
+    <text x="158" y="176" font-size="10" fill="#555" text-anchor="middle">十位</text>
+    <text x="196" y="176" font-size="10" fill="#555" text-anchor="middle">个位</text>
+
+    <!-- 进位箭头 -->
+    <line x1="196" y1="58" x2="166" y2="58" stroke="#d9534f" stroke-width="1.1" marker-end="url(#ar141)"/>
+    <line x1="158" y1="58" x2="128" y2="58" stroke="#d9534f" stroke-width="1.1" marker-end="url(#ar141)"/>
+
+    <!-- 右侧要点 -->
+    <line x1="250" y1="40" x2="250" y2="180" stroke="#d8dce6" stroke-width="1"/>
+    <text x="266" y="52" font-weight="bold">逐位规则</text>
+    <text x="266" y="72">① 下标 0 存个位，两串先 reverse</text>
+    <text x="266" y="90">② 本位和 = a[i]+b[i]+carry</text>
+    <text x="266" y="108">③ 写 sum%10，进位 carry=sum/10</text>
+    <text x="266" y="126">④ 最长位处理完仍有 carry，补一位 1</text>
+    <text x="266" y="144">⑤ 结果 reverse 回高位到低位</text>
+    <text x="266" y="166" fill="#d9534f">连续进位：999…9+1 会一路传到最高位</text>
+
+    <line x1="20" y1="192" x2="500" y2="192" stroke="#d8dce6" stroke-width="1"/>
+    <text x="20" y="214" font-size="10.5">385+276：个位 5+6=11 写 1 进 1；十位 8+7+1=16 写 6 进 1；百位 3+2+1=6，得 661。</text>
+    <text x="20" y="230" font-size="10.5">字符串长度只受内存限制，不依赖 long long，这正是高精度相对内置整数的优势。</text>
+  </g>
+</svg>

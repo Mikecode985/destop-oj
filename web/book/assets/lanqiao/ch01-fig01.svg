@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="487.649764pt" height="141.822992pt" viewBox="0 0 487.649764 141.822992" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 141.822992 
+L 487.649764 141.822992 
+L 487.649764 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 53.903622 45.399685 
+L 343.03748 45.399685 
+" clip-path="url(#p5af677ba1e)" style="fill: none; stroke: #1b1b18; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 53.903622 49.935118 
+L 53.903622 40.864252 
+" clip-path="url(#p5af677ba1e)" style="fill: none; stroke: #9a9a92; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 201.305197 49.935118 
+L 201.305197 40.864252 
+" clip-path="url(#p5af677ba1e)" style="fill: none; stroke: #1b1b18; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 343.03748 49.935118 
+L 343.03748 40.864252 
+" clip-path="url(#p5af677ba1e)" style="fill: none; stroke: #8c2f22; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 343.03748 45.399685 
+L 416.738268 45.399685 
+" clip-path="url(#p5af677ba1e)" style="fill: none; stroke-dasharray: 3,2; stroke-dashoffset: 0; stroke: #8c2f22"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 53.903622 102.092598 
+L 428.07685 102.092598 
+" clip-path="url(#p5af677ba1e)" style="fill: none; stroke: #1b1b18; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 53.903622 102.092598 
+L 53.903622 97.557165 
+" clip-path="url(#p5af677ba1e)" style="fill: none; stroke: #1b1b18; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 428.07685 102.092598 
+L 428.07685 97.557165 
+" clip-path="url(#p5af677ba1e)" style="fill: none; stroke: #1b1b18; stroke-linecap: square"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 344.535081 45.399685 
+Q 348.703563 45.399685 351.754012 45.399685 
+" clip-path="url(#p5af677ba1e)" style="fill: none; stroke: #1b1b18; stroke-linecap: round"/>
+    <path d="M 348.954012 43.999685 
+L 351.754012 45.399685 
+L 348.954012 46.799685 
+z
+" clip-path="url(#p5af677ba1e)" style="fill: #1b1b18; stroke: #1b1b18; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 399.730394 51.068976 
+C 401.233907 51.068976 402.676043 50.471624 403.739188 49.408479 
+C 404.802333 48.345335 405.399685 46.903199 405.399685 45.399685 
+C 405.399685 43.896171 404.802333 42.454035 403.739188 41.390891 
+C 402.676043 40.327746 401.233907 39.730394 399.730394 39.730394 
+C 398.22688 39.730394 396.784744 40.327746 395.721599 41.390891 
+C 394.658455 42.454035 394.061102 43.896171 394.061102 45.399685 
+C 394.061102 46.903199 394.658455 48.345335 395.721599 49.408479 
+C 396.784744 50.471624 398.22688 51.068976 399.730394 51.068976 
+z
+" clip-path="url(#p5af677ba1e)" style="fill: #8c2f22; stroke: #8c2f22; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 429.574451 102.092598 
+Q 433.742934 102.092598 436.793382 102.092598 
+" clip-path="url(#p5af677ba1e)" style="fill: none; stroke: #1b1b18; stroke-linecap: round"/>
+    <path d="M 433.993382 100.692598 
+L 436.793382 102.092598 
+L 433.993382 103.492598 
+z
+" clip-path="url(#p5af677ba1e)" style="fill: #1b1b18; stroke: #1b1b18; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #1b1b18" x="53.903622" y="30.999436" transform="rotate(-0 53.903622 30.999436)">int（32 位有符号）</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #9a9a92" x="53.903622" y="60.366376" transform="rotate(-0 53.903622 60.366376)">-2147483648</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="201.305197" y="60.366376" transform="rotate(-0 201.305197 60.366376)">0</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #8c2f22" x="343.03748" y="60.366376" transform="rotate(-0 343.03748 60.366376)">2147483647</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #8c2f22" x="399.730394" y="35.988423" transform="rotate(-0 399.730394 35.988423)">7900000000</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #8c2f22" x="399.730394" y="68.303384" transform="rotate(-0 399.730394 68.303384)">超出 int 上限</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #1b1b18" x="53.903622" y="87.872037" transform="rotate(-0 53.903622 87.872037)">long long（64 位）：金额、计数、累加结果用它</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #9a9a92" x="53.903622" y="117.059289" transform="rotate(-0 53.903622 117.059289)">-9.2×10^18</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #9a9a92" x="428.07685" y="117.059289" transform="rotate(-0 428.07685 117.059289)">9.2×10^18</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5af677ba1e">
+   <rect x="2.88" y="2.88" width="481.889764" height="136.062992"/>
+  </clipPath>
+ </defs>
+</svg>

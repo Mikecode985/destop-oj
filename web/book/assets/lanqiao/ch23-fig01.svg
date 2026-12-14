@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="272" viewBox="0 0 520 272" version="1.1">
+  <rect x="0" y="0" width="520" height="272" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#1b1b18">
+    <text x="20" y="22" font-weight="bold" font-size="12.5">同一小图的两种存图：邻接矩阵与邻接表</text>
+
+    <text x="20" y="46" font-weight="bold" font-size="11.5" fill="#2f6fed">邻接矩阵（稠密图，O(n²) 空间）</text>
+    <!-- 列头 -->
+    <g font-size="10" fill="#5a6472" text-anchor="middle">
+      <text x="87" y="62">1</text><text x="121" y="62">2</text><text x="155" y="62">3</text><text x="189" y="62">4</text>
+    </g>
+    <!-- 行头 -->
+    <g font-size="10" fill="#5a6472" text-anchor="middle">
+      <text x="52" y="80">1</text><text x="52" y="108">2</text><text x="52" y="136">3</text><text x="52" y="164">4</text>
+    </g>
+    <!-- 矩阵格 4x4，原点 (70,66)，格 34x28 -->
+    <g font-size="10.5" text-anchor="middle">
+      <rect x="70" y="66" width="34" height="28" fill="#eaf3ff" stroke="#2f6fed"/><text x="87" y="84">0</text>
+      <rect x="104" y="66" width="34" height="28" fill="#ffffff" stroke="#d4dae6"/><text x="121" y="84">4</text>
+      <rect x="138" y="66" width="34" height="28" fill="#ffffff" stroke="#d4dae6"/><text x="155" y="84">2</text>
+      <rect x="172" y="66" width="34" height="28" fill="#f4f6fb" stroke="#d4dae6"/><text x="189" y="84" fill="#8a93a3">∞</text>
+
+      <rect x="70" y="94" width="34" height="28" fill="#ffffff" stroke="#d4dae6"/><text x="87" y="112">4</text>
+      <rect x="104" y="94" width="34" height="28" fill="#eaf3ff" stroke="#2f6fed"/><text x="121" y="112">0</text>
+      <rect x="138" y="94" width="34" height="28" fill="#ffffff" stroke="#d4dae6"/><text x="155" y="112">1</text>
+      <rect x="172" y="94" width="34" height="28" fill="#ffffff" stroke="#d4dae6"/><text x="189" y="112">5</text>
+
+      <rect x="70" y="122" width="34" height="28" fill="#ffffff" stroke="#d4dae6"/><text x="87" y="140">2</text>
+      <rect x="104" y="122" width="34" height="28" fill="#ffffff" stroke="#d4dae6"/><text x="121" y="140">1</text>
+      <rect x="138" y="122" width="34" height="28" fill="#eaf3ff" stroke="#2f6fed"/><text x="155" y="140">0</text>
+      <rect x="172" y="122" width="34" height="28" fill="#f4f6fb" stroke="#d4dae6"/><text x="189" y="140" fill="#8a93a3">∞</text>
+
+      <rect x="70" y="150" width="34" height="28" fill="#f4f6fb" stroke="#d4dae6"/><text x="87" y="168" fill="#8a93a3">∞</text>
+      <rect x="104" y="150" width="34" height="28" fill="#ffffff" stroke="#d4dae6"/><text x="121" y="168">5</text>
+      <rect x="138" y="150" width="34" height="28" fill="#f4f6fb" stroke="#d4dae6"/><text x="155" y="168" fill="#8a93a3">∞</text>
+      <rect x="172" y="150" width="34" height="28" fill="#eaf3ff" stroke="#2f6fed"/><text x="189" y="168">0</text>
+    </g>
+    <text x="20" y="196" font-size="9.5" fill="#5a6472">对角线为 0，无边记 ∞；无向图矩阵关于主对角线对称。</text>
+
+    <text x="262" y="46" font-weight="bold" font-size="11.5" fill="#2f6fed">邻接表（稀疏图，O(n+m) 空间）</text>
+    <g font-size="10.5">
+      <rect x="262" y="58" width="238" height="30" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+      <text x="272" y="78" font-weight="bold">1</text><text x="292" y="78">→ [2:4] [3:2]</text>
+      <rect x="262" y="94" width="238" height="30" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+      <text x="272" y="114" font-weight="bold">2</text><text x="292" y="114">→ [1:4] [3:1] [4:5]</text>
+      <rect x="262" y="130" width="238" height="30" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+      <text x="272" y="150" font-weight="bold">3</text><text x="292" y="150">→ [1:2] [2:1]</text>
+      <rect x="262" y="166" width="238" height="30" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+      <text x="272" y="186" font-weight="bold">4</text><text x="292" y="186">→ [2:5]</text>
+    </g>
+    <text x="262" y="212" font-size="9.5" fill="#5a6472">每个节点挂一条邻居链表，只存真实存在的边。</text>
+
+    <line x1="20" y1="226" x2="500" y2="226" stroke="#e3e8f0"/>
+    <text x="20" y="246" font-size="10" fill="#1b1b18">无向边在矩阵中对称填两格、在邻接表中加两次；有向边只加一次。链式前向星本章只提不展开。</text>
+    <text x="20" y="263" font-size="9.5" fill="#8a93a3">注：图中数字为虚构小数据，仅用于说明存图结构。</text>
+  </g>
+</svg>

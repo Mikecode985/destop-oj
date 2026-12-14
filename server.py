@@ -6,7 +6,10 @@
       python server.py --open     （启动后自动打开浏览器）
       python server.py --port 9000
 """
+import gzip
 import json
+from glob import glob
+import unicodedata
 import mimetypes
 import os
 import re
@@ -21,6 +24,8 @@ import urllib.request
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlparse
+
+import debug_session
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE, "data")
@@ -52,9 +57,26 @@ def find_gpp():
     return None
 
 
+def read_problem_bank():
+    try:
+        with open(PROBLEMS_JSON, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        parts = sorted(glob(PROBLEMS_JSON + ".part-*.gz"))
+        if not parts:
+            raise
+        with gzip.open(parts[0], "rt", encoding="utf-8") as f:
+            bank = json.load(f)
+        for path in parts[1:]:
+            with gzip.open(path, "rt", encoding="utf-8") as f:
+                bank["problems"].extend(json.load(f)["problems"])
+        if len(bank["problems"]) != bank["meta"]["count"]:
+            raise ValueError("题库分卷缺失或内容不完整")
+        return bank
+
+
 def load_problems():
-    with open(PROBLEMS_JSON, "r", encoding="utf-8") as f:
-        data = json.load(f)
+    data = read_problem_bank()
     problems = data["problems"] if isinstance(data, dict) else data
     STATE["problems"] = problems
     STATE["by_id"] = {p["id"]: p for p in problems}
@@ -167,7 +189,7 @@ def normalize_generated_problem(payload):
         difficulty = int(difficulty)
     except Exception:
         difficulty = 3
-    difficulty = max(1, min(5, difficulty))
+    difficulty = max(1, min(7, difficulty))
     topic = _as_text(payload.get("topic") or p.get("topic"), 120)
 
     tags = p.get("tags")
@@ -200,7 +222,17 @@ def normalize_generated_problem(payload):
         time_limit = 1.0
     time_limit = max(0.5, min(3.0, time_limit))
 
+    # Optional public sample illustration. The client draws only whitelisted data.
+    figure = p.get("figure")
+    if isinstance(figure, dict):
+        figure = {k: figure[k] for k in ("rows", "labels", "focus", "nodes", "edges", "directed", "caption") if k in figure}
+        if len(json.dumps(figure, ensure_ascii=False)) > 12000:
+            figure = None
+    else:
+        figure = None
+
     return {
+        **({"figure": figure} if figure else {}),
         "title": title,
         "difficulty": difficulty,
         "statement_md": statement,
@@ -218,6 +250,14 @@ def normalize_generated_problem(payload):
     }, None
 
 
+def fill_norm(text):
+    """填空题答案归一化：全角转半角、去空白/千分位、统一小写。"""
+    t = unicodedata.normalize("NFKC", str(text or "")).lower()
+    t = t.replace(",", "").replace("，", "").replace("_", "")
+    t = re.sub(r"\s+", "", t)
+    return t.strip(".。")
+
+
 def problem_summary(p):
     return {
         "id": p["id"], "kind": p["kind"], "chapter": p["chapter"],
@@ -225,14 +265,21 @@ def problem_summary(p):
         "title": p["title"], "difficulty": p.get("difficulty", 2),
         "difficulty_label": p.get("difficulty_label", ""),
         "tags": p.get("tags", []), "has_judge": bool(p.get("tests")),
+        "mode": p.get("mode", ""),
         "ai_generated": bool(p.get("ai_generated")),
     }
 
 
 def problem_detail(p):
-    detail = {k: v for k, v in p.items() if k != "tests"}
+    detail = {k: v for k, v in p.items() if k not in ("tests", "answer")}
     detail["test_count"] = len(p.get("tests") or [])
     detail["has_solution"] = os.path.isfile(os.path.join(SOL_DIR, p["id"] + ".cpp"))
+    if p.get("mode") == "fill":
+        # 结果填空：验算程序与参考解文件名都会直接给出答案，不下发
+        detail.pop("code_files", None)
+        detail.pop("solution_name", None)
+        detail["has_solution"] = False
+        detail["test_count"] = 0
     return detail
 
 
@@ -658,6 +705,8 @@ class Handler(BaseHTTPRequestHandler):
                     break
             else:
                 return self._json({"error": "题目不存在"}, 404)
+            if p.get("mode") == "fill":
+                return self._json({"error": "结果填空题不提供参考程序，请直接提交答案"}, 403)
             fn = os.path.join(SOL_DIR, pid + ".cpp")
             if not os.path.isfile(fn):
                 return self._json({"error": "本题暂无参考答案"}, 404)
@@ -715,6 +764,8 @@ class Handler(BaseHTTPRequestHandler):
             p = STATE["by_id"].get(pid)
             if not p:
                 return self._json({"error": "题目不存在"}, 404)
+            if p.get("mode") == "fill":
+                return self._json({"error": "本题是结果填空题，请直接提交答案，不要提交代码"}, 400)
             if not code.strip():
                 return self._json({"error": "代码为空"}, 400)
             with LOCK:
@@ -742,10 +793,45 @@ class Handler(BaseHTTPRequestHandler):
             code = body.get("code", "")
             inp = body.get("input", "")
             p = STATE["by_id"].get(pid) or {"time_limit": 1.0}
+            if p.get("mode") == "fill":
+                return self._json({"error": "本题是结果填空题，不需要运行代码"}, 400)
             if not code.strip():
                 return self._json({"error": "代码为空"}, 400)
             with LOCK:
                 result = judge(p, code, self_input=inp)
+            return self._json(result)
+
+        if parsed.path == "/api/fill":
+            pid = body.get("id")
+            raw = body.get("answer", "")
+            reveal = bool(body.get("reveal"))
+            p = STATE["by_id"].get(pid)
+            if not p:
+                return self._json({"error": "题目不存在"}, 404)
+            if p.get("mode") != "fill":
+                return self._json({"error": "本题不是结果填空题"}, 400)
+            expected = p.get("answer") or ""
+            ok = fill_norm(raw) != "" and fill_norm(raw) == fill_norm(expected)
+            if reveal and not ok:
+                return self._json({"verdict": "WA", "revealed": True, "expected": expected, "attempts": 0})
+            progress = load_progress()
+            rec = progress.get(pid, {"attempts": 0})
+            rec["attempts"] = rec.get("attempts", 0) + 1
+            rec["last"] = "AC" if ok else "WA"
+            if ok and rec.get("status") != "AC":
+                rec["status"] = "AC"
+                rec["ac_time"] = time.strftime("%Y-%m-%d %H:%M")
+            elif rec.get("status") != "AC":
+                rec["status"] = "WA"
+            progress[pid] = rec
+            save_progress(progress)
+            result = {
+                "verdict": "AC" if ok else "WA",
+                "attempts": rec["attempts"],
+                "status": rec.get("status", ""),
+            }
+            if ok:
+                result["expected"] = expected
             return self._json(result)
 
         if parsed.path == "/api/problems/generated":
@@ -756,14 +842,13 @@ class Handler(BaseHTTPRequestHandler):
             if requested is not None:
                 try:
                     requested = int(requested)
-                    normalized["difficulty"] = max(1, min(5, requested))
+                    normalized["difficulty"] = max(1, min(7, requested))
                 except Exception:
                     pass
 
             with LOCK:
                 try:
-                    with open(PROBLEMS_JSON, "r", encoding="utf-8") as f:
-                        bank = json.load(f)
+                    bank = read_problem_bank()
                     problems = bank["problems"] if isinstance(bank, dict) else bank
                     meta = bank.get("meta", {}) if isinstance(bank, dict) else {}
                 except Exception as e:
@@ -784,7 +869,7 @@ class Handler(BaseHTTPRequestHandler):
                     pid += "x"
 
                 diff = normalized["difficulty"]
-                diff_label = {1: "入门", 2: "基础", 3: "提高", 4: "进阶", 5: "挑战"}[diff]
+                diff_label = {1: "入门", 2: "基础", 3: "提高", 4: "进阶", 5: "挑战", 6: "精锐", 7: "巅峰"}[diff]
                 test_problem = {
                     "id": pid,
                     "kind": "ai",
@@ -881,6 +966,18 @@ class Handler(BaseHTTPRequestHandler):
         if parsed.path == "/api/ai":
             code, obj = ai_chat(body)
             return self._json(obj, code)
+
+        if parsed.path == "/api/debug/start":
+            return self._json(debug_session.api_start(body))
+
+        if parsed.path == "/api/debug/action":
+            return self._json(debug_session.api_action(body))
+
+        if parsed.path == "/api/debug/eval":
+            return self._json(debug_session.api_eval(body))
+
+        if parsed.path == "/api/debug/stop":
+            return self._json(debug_session.api_stop())
 
         return self._json({"error": "not found"}, 404)
 

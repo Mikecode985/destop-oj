@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="240" viewBox="0 0 820 240" font-family="Noto Sans CJK SC, sans-serif">
+  <rect x="0" y="0" width="820" height="240" fill="#ffffff"/>
+  <text x="40" y="78" font-size="18" fill="#222">p[i]</text>
+  <g font-size="16" text-anchor="middle">
+    <rect x="70" y="52" width="70" height="42" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="105" y="79">p0=0</text>
+    <rect x="170" y="52" width="70" height="42" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="205" y="79">p1</text>
+    <rect x="270" y="52" width="70" height="42" fill="#e8eef5" stroke="#111" stroke-width="3"/><text x="305" y="79">p2</text>
+    <rect x="370" y="52" width="70" height="42" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="405" y="79">p3</text>
+    <rect x="470" y="52" width="70" height="42" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="505" y="79">p4</text>
+    <rect x="570" y="52" width="70" height="42" fill="#e8eef5" stroke="#111" stroke-width="3"/><text x="605" y="79">p5</text>
+  </g>
+  <g stroke="#555" stroke-width="1.4" fill="none" marker-end="url(#arr5)">
+    <line x1="205" y1="94" x2="205" y2="120"/>
+    <line x1="305" y1="94" x2="305" y2="120"/>
+    <line x1="405" y1="94" x2="405" y2="120"/>
+    <line x1="505" y1="94" x2="505" y2="120"/>
+    <line x1="605" y1="94" x2="605" y2="120"/>
+  </g>
+  <defs><marker id="arr5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#555"/></marker></defs>
+  <text x="410" y="150" font-size="18" text-anchor="middle" fill="#111">p[i] = p[i−1] ^ a[i]；区间 [3,5] 异或和 = p[5] ^ p[2]</text>
+  <text x="410" y="182" font-size="17" text-anchor="middle" fill="#222">相同前缀异或两次抵消：p[5] = p[2] ^ (区间异或)，故 p[5] ^ p[2] = 区间异或</text>
+  <text x="410" y="214" font-size="16" text-anchor="middle" fill="#444">异或的逆运算仍是异或（x ^ x = 0），不能套用减法 s[r] − s[l−1]</text>
+</svg>

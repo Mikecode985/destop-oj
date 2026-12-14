@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="236" viewBox="0 0 520 236" version="1.1">
+  <defs>
+    <marker id="ar161" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="520" height="236" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1b1b18">
+    <text x="20" y="24" font-weight="bold">① 分类用加法，分步用乘法：先判断是“几类办法”还是“几个步骤”</text>
+
+    <rect x="20" y="38" width="232" height="74" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="32" y="58" font-weight="bold">分类（各类互斥，任选其一）</text>
+    <text x="32" y="78">完成一件事有 k 类办法，</text>
+    <text x="32" y="96">各类办法互不重叠：总数 = 各类之和</text>
+
+    <rect x="268" y="38" width="232" height="74" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="280" y="58" font-weight="bold">分步（各步先后，缺一不可）</text>
+    <text x="280" y="78">完成一件事分 k 个步骤，</text>
+    <text x="280" y="96">每步都要做：总数 = 各步之积</text>
+
+    <line x1="136" y1="112" x2="136" y2="128" stroke="#333" marker-end="url(#ar161)"/>
+    <line x1="384" y1="112" x2="384" y2="128" stroke="#333" marker-end="url(#ar161)"/>
+
+    <rect x="20" y="130" width="232" height="86" rx="6" fill="#eaf3ff" stroke="#2f6fed"/>
+    <text x="32" y="150" fill="#1d4ed8" font-weight="bold">加法例：贵阳到成都</text>
+    <text x="32" y="170">直达高铁 3 班，或经重庆转车 2 班，</text>
+    <text x="32" y="188">两类互斥：3 + 2 = 5 种走法</text>
+    <text x="32" y="206">（两类不能同时选，故相加）</text>
+
+    <rect x="268" y="130" width="232" height="86" rx="6" fill="#eaf3ff" stroke="#2f6fed"/>
+    <text x="280" y="150" fill="#1d4ed8" font-weight="bold">乘法例：先到重庆再转成都</text>
+    <text x="280" y="170">贵阳到重庆 3 条路，重庆到成都 2 条路，</text>
+    <text x="280" y="188">两步都要走：3 × 2 = 6 种走法</text>
+    <text x="280" y="206">（每一步的选择数相乘）</text>
+  </g>
+</svg>

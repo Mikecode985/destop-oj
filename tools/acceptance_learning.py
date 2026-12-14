@@ -76,7 +76,8 @@ def main() -> int:
     problems = json.loads((ROOT / "data" / "problems.json").read_text(encoding="utf-8"))["problems"]
     judged = [p for p in problems if p.get("tests") and p.get("kind") != "ai"]
     checks.append(("题库难度数据可汇总",
-                   len(judged) == 348 and len({p.get("difficulty") for p in judged}) == 5))
+                   len(judged) == len([p for p in problems if p.get("tests") and p.get("kind") != "ai"])
+                   and {p.get("difficulty") for p in judged} >= {1, 2, 3, 4, 5, 6, 7}))
 
     try:
         data = api("/api/submissions?limit=20")

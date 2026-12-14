@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="236" viewBox="0 0 520 236" version="1.1">
+  <defs>
+    <marker id="ar203" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#2f6fed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="520" height="236" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#1b1b18">
+    <text x="20" y="22" font-weight="bold" font-size="12.5">编辑距离：目标格 f[i][j] 由三个前驱转移，分别对应删除、插入、替换</text>
+
+    <!-- 三个前驱格 -->
+    <rect x="110" y="62" width="98" height="54" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="159" y="86" text-anchor="middle" font-size="10.5">f[i-1][j-1]</text>
+    <text x="159" y="103" text-anchor="middle" font-size="9.5" fill="#555555">左上：替换 / 匹配</text>
+
+    <rect x="236" y="62" width="98" height="54" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="285" y="86" text-anchor="middle" font-size="10.5">f[i-1][j]</text>
+    <text x="285" y="103" text-anchor="middle" font-size="9.5" fill="#555555">正上：删除</text>
+
+    <rect x="110" y="132" width="98" height="54" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="159" y="156" text-anchor="middle" font-size="10.5">f[i][j-1]</text>
+    <text x="159" y="173" text-anchor="middle" font-size="9.5" fill="#555555">正左：插入</text>
+
+    <!-- 目标格 -->
+    <rect x="236" y="132" width="98" height="54" rx="6" fill="#eaf3ff" stroke="#2f6fed" stroke-width="1.6"/>
+    <text x="285" y="157" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">f[i][j]</text>
+    <text x="285" y="174" text-anchor="middle" font-size="9.5" fill="#1d4ed8">当前最少次数</text>
+
+    <!-- 箭头 -->
+    <line x1="208" y1="100" x2="234" y2="140" stroke="#2f6fed" stroke-width="1.5" marker-end="url(#ar203)"/>
+    <line x1="285" y1="116" x2="285" y2="130" stroke="#2f6fed" stroke-width="1.5" marker-end="url(#ar203)"/>
+    <line x1="208" y1="159" x2="234" y2="159" stroke="#2f6fed" stroke-width="1.5" marker-end="url(#ar203)"/>
+
+    <!-- 右侧公式面板 -->
+    <rect x="360" y="62" width="146" height="124" rx="8" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="372" y="84" font-weight="bold" fill="#1d4ed8">转移取最小</text>
+    <text x="372" y="104" font-size="10">f[i-1][j]+1　删除</text>
+    <text x="372" y="122" font-size="10">f[i][j-1]+1　插入</text>
+    <text x="372" y="140" font-size="10">f[i-1][j-1]+1　替换</text>
+    <text x="372" y="158" font-size="10">末字符相等时</text>
+    <text x="372" y="174" font-size="10" fill="#1d4ed8">直接取 f[i-1][j-1]</text>
+
+    <!-- 底部说明 -->
+    <text x="20" y="212" font-size="10.5" fill="#555555">三个前驱分别对应三种编辑操作；末字符相等时代价为 0，否则在三种操作里取最小再加 1。</text>
+    <text x="20" y="228" font-size="10.5" fill="#555555">边界 f[i][0]=i、f[0][j]=j，对应把整串删空或从空串逐个插入。</text>
+  </g>
+</svg>

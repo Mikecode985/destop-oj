@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="493.319055pt" height="232.531654pt" viewBox="0 0 493.319055 232.531654" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 232.531654 
+L 493.319055 232.531654 
+L 493.319055 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 212.64378 201.305197 
+L 473.431181 201.305197 
+L 473.431181 31.226457 
+L 212.64378 31.226457 
+z
+" clip-path="url(#p8b225cac4e)" style="fill: #f2f2ec; stroke: #9a9a92; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 42.565039 178.628031 
+L 172.95874 178.628031 
+L 189.966614 70.911496 
+L 59.572913 53.903622 
+z
+" clip-path="url(#p8b225cac4e)" style="fill: #dededa; stroke: #1b1b18; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 70.911496 155.950866 
+L 144.612283 155.950866 
+L 144.612283 130.439055 
+L 70.911496 130.439055 
+z
+" clip-path="url(#p8b225cac4e)" style="fill: #ffffff; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 167.289449 172.95874 
+L 144.612283 153.11622 
+" clip-path="url(#p8b225cac4e)" style="fill: none; stroke-dasharray: 3.3,2.2; stroke-dashoffset: 0; stroke: #1b1b18; stroke-width: 1.1"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 223.982362 155.950866 
+L 252.328819 155.950866 
+" clip-path="url(#p8b225cac4e)" style="fill: none; stroke-dasharray: 3.3,2.2; stroke-dashoffset: 0; stroke: #1b1b18; stroke-width: 1.1"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(94.56189 139.953467)">弘福寺</text>
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(83.808015 151.424954)">1672 年创建</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 450.754016 63.744604 
+Q 450.754016 53.905879 450.754016 45.408795 
+" clip-path="url(#p8b225cac4e)" style="fill: none; stroke: #1b1b18; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 449.354016 48.208795 
+L 450.754016 45.408795 
+L 452.154016 48.208795 
+z
+" clip-path="url(#p8b225cac4e)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 59.572913 137.809134 
+C 60.775724 137.809134 61.929433 137.331252 62.779949 136.480736 
+C 63.630465 135.630221 64.108346 134.476512 64.108346 133.273701 
+C 64.108346 132.07089 63.630465 130.917181 62.779949 130.066665 
+C 61.929433 129.21615 60.775724 128.738268 59.572913 128.738268 
+C 58.370102 128.738268 57.216394 129.21615 56.365878 130.066665 
+C 55.515362 130.917181 55.03748 132.07089 55.03748 133.273701 
+C 55.03748 134.476512 55.515362 135.630221 56.365878 136.480736 
+C 57.216394 137.331252 58.370102 137.809134 59.572913 137.809134 
+z
+" clip-path="url(#p8b225cac4e)" style="fill: #1b1b18; stroke: #1b1b18; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 155.950866 132.139843 
+C 157.153677 132.139843 158.307386 131.661961 159.157902 130.811445 
+C 160.008417 129.960929 160.486299 128.80722 160.486299 127.604409 
+C 160.486299 126.401599 160.008417 125.24789 159.157902 124.397374 
+C 158.307386 123.546858 157.153677 123.068976 155.950866 123.068976 
+C 154.748055 123.068976 153.594346 123.546858 152.743831 124.397374 
+C 151.893315 125.24789 151.415433 126.401599 151.415433 127.604409 
+C 151.415433 128.80722 151.893315 129.960929 152.743831 130.811445 
+C 153.594346 131.661961 154.748055 132.139843 155.950866 132.139843 
+z
+" clip-path="url(#p8b225cac4e)" style="fill: #1b1b18; stroke: #1b1b18; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 99.257953 177.494173 
+C 100.460764 177.494173 101.614472 177.016291 102.464988 176.165776 
+C 103.315504 175.31526 103.793386 174.161551 103.793386 172.95874 
+C 103.793386 171.755929 103.315504 170.60222 102.464988 169.751705 
+C 101.614472 168.901189 100.460764 168.423307 99.257953 168.423307 
+C 98.055142 168.423307 96.901433 168.901189 96.050917 169.751705 
+C 95.200402 170.60222 94.72252 171.755929 94.72252 172.95874 
+C 94.72252 174.161551 95.200402 175.31526 96.050917 176.165776 
+C 96.901433 177.016291 98.055142 177.494173 99.257953 177.494173 
+z
+" clip-path="url(#p8b225cac4e)" style="fill: #1b1b18; stroke: #1b1b18; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 232.486299 177.494173 
+C 233.68911 177.494173 234.842819 177.016291 235.693335 176.165776 
+C 236.54385 175.31526 237.021732 174.161551 237.021732 172.95874 
+C 237.021732 171.755929 236.54385 170.60222 235.693335 169.751705 
+C 234.842819 168.901189 233.68911 168.423307 232.486299 168.423307 
+C 231.283488 168.423307 230.129779 168.901189 229.279264 169.751705 
+C 228.428748 170.60222 227.950866 171.755929 227.950866 172.95874 
+C 227.950866 174.161551 228.428748 175.31526 229.279264 176.165776 
+C 230.129779 177.016291 231.283488 177.494173 232.486299 177.494173 
+z
+" clip-path="url(#p8b225cac4e)" style="fill: #1b1b18; stroke: #1b1b18; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="343.03748" y="45.059289" transform="rotate(-0 343.03748 45.059289)">贵阳城区（相对方位示意）</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="116.265827" y="79.47185" transform="rotate(-0 116.265827 79.47185)">黔灵山公园</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="116.265827" y="98.917557" transform="rotate(-0 116.265827 98.917557)">城区西北 · 约 380 公顷</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="116.265827" y="115.925431" transform="rotate(-0 116.265827 115.925431)">1957 年建成公园</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="450.754016" y="36.555352" transform="rotate(-0 450.754016 36.555352)">北</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #5e5e56" x="257.99811" y="158.445116" transform="rotate(-0 257.99811 158.445116)">园内步道（走向示意，非精确地理）</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #5e5e56" x="243.824882" y="175.45299" transform="rotate(-0 243.824882 175.45299)">猕猴出没区（示意，不标数量）</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #5e5e56" x="223.982362" y="192.460864" transform="rotate(-0 223.982362 192.460864)">本图不含地铁线路与站点</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8b225cac4e">
+   <rect x="2.88" y="2.88" width="487.559055" height="226.771654"/>
+  </clipPath>
+ </defs>
+</svg>

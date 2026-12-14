@@ -1,0 +1,197 @@
+/* ============================================================
+   PROFILE · 个人档案模态（夜航工作台语言）
+   ============================================================ */
+.profile-layer{
+  position:fixed;
+  inset:0;
+  z-index:950;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:9vh 16px 20px;
+}
+.profile-layer.hide{ display:none; }
+.profile-backdrop{
+  position:absolute;
+  inset:0;
+  background:rgba(2,10,7,.56);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  animation:pfFade .18s ease both;
+}
+.profile-panel{
+  position:relative;
+  width:min(600px, 100%);
+  max-height:84vh;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border:1px solid rgba(141,226,193,.22);
+  border-radius:16px;
+  background:linear-gradient(180deg,#fffcf5,#f8f3e8);
+  box-shadow:0 1px 2px rgba(0,0,0,.35), 0 30px 80px rgba(0,0,0,.42);
+  animation:pfIn .24s cubic-bezier(.3,.7,.3,1) both;
+}
+@keyframes pfFade{ from{ opacity:0; } to{ opacity:1; } }
+@keyframes pfIn{ from{ opacity:0; transform:translateY(10px) scale(.985); } to{ opacity:1; transform:none; } }
+.profile-head{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:14px 16px;
+  background:linear-gradient(180deg,#0b241b,#081610);
+  border-bottom:1px solid rgba(141,226,193,.14);
+}
+.profile-mark{
+  width:34px; height:34px;
+  flex:0 0 34px;
+  display:grid; place-items:center;
+  border-radius:10px;
+  background:linear-gradient(145deg,#c4f9df,#43b78c 55%,#0e5d47);
+  color:#05231a;
+  font-size:15px;
+}
+.profile-title{ color:#f2fff9; font-size:14px; font-weight:650; }
+.profile-opt{
+  margin-left:6px;
+  padding:1px 7px;
+  border-radius:99px;
+  border:1px solid rgba(231,196,125,.35);
+  background:rgba(231,196,125,.12);
+  color:#e7c47d;
+  font-size:9px;
+  font-weight:500;
+  vertical-align:1px;
+}
+.profile-sub{ color:#8fb2a4; font-size:10.5px; margin-top:2px; }
+.profile-close{
+  margin-left:auto;
+  width:28px; height:28px;
+  border:0;
+  border-radius:8px;
+  background:rgba(255,255,255,.07);
+  color:#cfe7dc;
+  font-size:15px;
+  cursor:pointer;
+}
+.profile-close:hover{ background:rgba(255,138,134,.18); color:#ffb7b4; }
+.profile-body{
+  padding:14px 16px 6px;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(120,150,135,.35) transparent;
+}
+.profile-switch{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 10px;
+  border:1px solid rgba(15,138,106,.18);
+  border-radius:10px;
+  background:rgba(15,138,106,.06);
+  color:#263a30;
+  font-size:11.5px;
+  cursor:pointer;
+  user-select:none;
+}
+.profile-switch input{ accent-color:#0f8a6a; width:14px; height:14px; }
+.profile-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px 12px;
+  margin-top:12px;
+}
+.profile-field{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+.profile-field.wide{ grid-column:1 / -1; }
+.profile-field label{
+  color:#5f7368;
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.12em;
+}
+.profile-field input, .profile-field select, .profile-field textarea{
+  width:100%;
+  box-sizing:border-box;
+  border:1px solid rgba(15,138,106,.20);
+  border-radius:9px;
+  background:#fffdf8;
+  color:#263a30;
+  font-family:var(--sans);
+  font-size:12px;
+  padding:7px 9px;
+  outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+.profile-field textarea{ resize:vertical; min-height:44px; line-height:1.5; }
+.profile-field input:focus, .profile-field select:focus, .profile-field textarea:focus{
+  border-color:rgba(15,138,106,.52);
+  box-shadow:0 0 0 3px rgba(15,138,106,.10);
+}
+.profile-field input::placeholder, .profile-field textarea::placeholder{ color:#a8b3ab; }
+.profile-privacy{
+  margin:12px 0 8px;
+  padding:8px 10px;
+  border-left:3px solid rgba(231,196,125,.6);
+  border-radius:0 8px 8px 0;
+  background:rgba(231,196,125,.10);
+  color:#6b5a33;
+  font-size:10.5px;
+  line-height:1.65;
+}
+.profile-foot{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 16px;
+  border-top:1px solid rgba(120,97,60,.12);
+  background:rgba(242,235,220,.7);
+}
+.profile-foot .spacer{ flex:1; }
+.profile-foot button{
+  height:30px;
+  padding:0 14px;
+  border-radius:9px;
+  font-family:var(--sans);
+  font-size:11.5px;
+  cursor:pointer;
+  transition:background .15s, border-color .15s, color .15s;
+}
+.profile-save{
+  border:1px solid #0f8a6a;
+  background:linear-gradient(180deg,#12967a,#0b5c48);
+  color:#f2fff9;
+  font-weight:600;
+}
+.profile-save:hover{ background:linear-gradient(180deg,#17a586,#0e6b54); }
+.profile-ghost{
+  border:1px solid rgba(120,97,60,.22);
+  background:transparent;
+  color:#5f7368;
+}
+.profile-ghost:hover{ background:rgba(120,97,60,.08); }
+.profile-danger{
+  border:1px solid rgba(229,83,75,.3);
+  background:transparent;
+  color:#b3453e;
+}
+.profile-danger:hover{ background:rgba(229,83,75,.1); }
+
+/* AI 面板入口按钮：有档案时点亮小圆点 */
+.ai-ghost.has{ position:relative; }
+.ai-ghost.has::after{
+  content:"";
+  position:absolute;
+  top:5px; right:5px;
+  width:5px; height:5px;
+  border-radius:50%;
+  background:#8de2c1;
+  box-shadow:0 0 0 2px rgba(141,226,193,.2);
+}
+
+@media (max-width:640px){
+  .profile-grid{ grid-template-columns:1fr; }
+  .profile-layer{ padding:5vh 10px 14px; }
+}
+@media (prefers-reduced-motion:reduce){
+  .profile-panel, .profile-backdrop{ animation:none !important; }
+}

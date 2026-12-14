@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="270" viewBox="0 0 820 270" font-family="Noto Sans CJK SC, sans-serif">
+  <rect x="0" y="0" width="820" height="270" fill="#ffffff"/>
+  <!-- cells 1..8, highlight 3..6 -->
+  <g font-size="16" text-anchor="middle">
+    <rect x="110" y="46" width="64" height="42" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="142" y="73">1</text>
+    <rect x="182" y="46" width="64" height="42" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="214" y="73">2</text>
+    <rect x="254" y="46" width="64" height="42" fill="#dce8f4" stroke="#111" stroke-width="2"/><text x="286" y="73">3</text>
+    <rect x="326" y="46" width="64" height="42" fill="#dce8f4" stroke="#111" stroke-width="2"/><text x="358" y="73">4</text>
+    <rect x="398" y="46" width="64" height="42" fill="#dce8f4" stroke="#111" stroke-width="2"/><text x="430" y="73">5</text>
+    <rect x="470" y="46" width="64" height="42" fill="#dce8f4" stroke="#111" stroke-width="2"/><text x="502" y="73">6</text>
+    <rect x="542" y="46" width="64" height="42" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="574" y="73">7</text>
+    <rect x="614" y="46" width="64" height="42" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="646" y="73">8</text>
+  </g>
+  <text x="286" y="34" font-size="18" text-anchor="middle" fill="#111">d[l] += v</text>
+  <text x="574" y="34" font-size="18" text-anchor="middle" fill="#111">d[r+1] −= v</text>
+  <!-- restored prefix step line -->
+  <polyline points="142,210 214,210 286,210 286,160 502,160 574,160 574,210 646,210"
+            fill="none" stroke="#111" stroke-width="2.4"/>
+  <text x="120" y="165" font-size="16" fill="#333">v</text>
+  <text x="120" y="215" font-size="16" fill="#333">0</text>
+  <text x="390" y="152" font-size="15" text-anchor="middle" fill="#333">前缀和还原：区间内持续为 v</text>
+  <text x="410" y="252" font-size="17" text-anchor="middle" fill="#222">修改在差分两端（左 +v、右 −v），查询靠前缀和还原；忘写右端 −v，r 之后会全部多出 v</text>
+</svg>

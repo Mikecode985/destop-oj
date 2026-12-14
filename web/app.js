@@ -22,7 +22,9 @@ const state = {
   sort: 'chapter',
   current: null,
   open: {},
-  busy: false,
+  busy: '',
+  selection: 0,
+  problemView: 0,
   lastResult: null,
   stars: new Set(),
 };
@@ -32,7 +34,7 @@ const $ = (id) => document.getElementById(id);
 let currentView = 'oj';
 let bookSelText = '';
 let aiBookQuote = null;
-const bookState = { manifest: null, section: null, cache: {}, loading: null };
+const bookState = { manifest: null, section: null, cache: {}, loading: null, book: null };
 const statsState = { items: [], loading: false, loaded: false, filter: 'all', dateFilter: '' };
 const submissionState = { current: null };
 const historyState = { pid: '', items: [] };
@@ -40,7 +42,7 @@ const historyState = { pid: '', items: [] };
 /* ---- 冒险等级：本地持久化，首次 AC 得经验，不因重复提交刷经验 ---- */
 const RPG_KEY = 'oj.rpg.v1';
 const RPG_MAX_LEVEL = 40;
-const RPG_DIFF_XP = { 1: 20, 2: 35, 3: 55, 4: 85, 5: 130 };
+const RPG_DIFF_XP = { 1: 20, 2: 35, 3: 55, 4: 85, 5: 130, 6: 190, 7: 260 };
 const RPG_RANKS = [
   { level: 1, title: '初入算法谷', subtitle: '从第一道 AC 开始，沿着书页往前走。' },
   { level: 5, title: '代码学徒', subtitle: '开始把书上的语法变成自己的解法。' },
@@ -342,9 +344,26 @@ function bookInline(s) {
   t = mathifyHtml(t);
   t = t.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
   t = t.replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-  t = t.replace(/\*([^*]+)\*/g, '<i>$1</i>');
+  t = t.replace(/(^|[\s，。：“（(])\*([^*\n]+)\*(?=$|[\s，。；：”）)、])/g, '$1<i>$2</i>');
   t = t.replace(/\u0001B(\d+)\u0001/g, (m, i) => `<code class="inline">${codes[Number(i)] || ''}</code>`);
   return t;
+}
+
+// A pipe inside a code span or an escaped absolute-value bar is cell content.
+function bookCells(row) {
+  const cells = [];
+  let code = false, cell = '';
+  for (let i = 1; i < row.length; i++) {
+    const ch = row[i];
+    if (ch === '\\' && row[i + 1] === '|') { cell += '|'; i++; continue; }
+    if (ch === '`') code = !code;
+    if (ch === '|' && !code) {
+      cells.push(bookInline(cell.trim()));
+      cell = '';
+    } else cell += ch;
+  }
+  if (cell.trim()) cells.push(bookInline(cell.trim()));
+  return cells;
 }
 
 function bookMdToHtml(md) {
@@ -364,7 +383,7 @@ function bookMdToHtml(md) {
       closeList();
       const info = line.trim().slice(3).trim();
       const colon = info.indexOf(':');
-      const lang = colon >= 0 ? info.slice(0, colon) : info;
+      const lang = (colon >= 0 ? info.slice(0, colon) : info).split(/\s+/)[0].toLowerCase();
       const title = colon >= 0 ? info.slice(colon + 1).trim() : '';
       const buf = [];
       i++;
@@ -375,15 +394,15 @@ function bookMdToHtml(md) {
       const code = buf.map((x) => x.slice(cut)).join('\n');
       html += '<div class="book-code">' +
         '<div class="book-code-head"><span class="book-code-dot"></span><span class="book-code-title">' +
-        esc(title || (lang ? lang.toUpperCase() : 'CODE')) +
+        esc(title || ({cpp: 'C++', text: '示例', python: 'Python'}[lang]) || lang.toUpperCase() || '示例') +
         '</span><button class="book-code-copy" type="button">复制</button></div>' +
-        `<pre data-lang="${esc(lang)}">${esc(code)}</pre></div>`;
+        `<pre data-lang="${esc(lang)}">${lang === 'cpp' ? highlightCpp(code) : esc(code)}</pre></div>`;
       continue;
     }
 
     if (/^!\[/.test(line.trim())) {
       closeList();
-      const m = line.trim().match(/^!\[([^\]]*)\]\(([^)]+)\)/);
+      const m = line.trim().match(/^!\[(.*)\]\(([^)]+)\)(?:\{[^}]*\})?\s*$/);
       if (m) {
         html += `<figure class="book-figure"><img src="${esc(bookAssetUrl(m[2]))}" alt="${esc(m[1])}" loading="lazy">` +
           `<figcaption>${esc(m[1])}</figcaption></figure>`;
@@ -420,17 +439,21 @@ function bookMdToHtml(md) {
         buf.push(lines[i].replace(/^>\s?/, ''));
         i++;
       }
+      if (buf.some(line => line.trim().startsWith('```'))) {
+        html += '<blockquote class="book-quote">' + bookMdToHtml(buf.join('\n')) + '</blockquote>';
+        continue;
+      }
       html += `<blockquote class="book-quote">${bookInline(buf.join('\n')).replace(/\n/g, '<br>')}</blockquote>`;
       continue;
     }
 
     if (/^\|/.test(line) && i + 1 < lines.length && /^\|[\s:|-]+\|$/.test(lines[i + 1].trim())) {
       closeList();
-      const head = line.split('|').slice(1, -1).map((x) => bookInline(x.trim()));
+      const head = bookCells(line);
       i += 2;
       const rows = [];
       while (i < lines.length && /^\|/.test(lines[i])) {
-        rows.push(lines[i].split('|').slice(1, -1).map((x) => bookInline(x.trim())));
+        rows.push(bookCells(lines[i]));
         i++;
       }
       html += `<div class="book-table-wrap"><table><thead><tr>${head.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>` +
@@ -449,7 +472,7 @@ function bookMdToHtml(md) {
         list = tag;
         listStart = num;
       }
-      html += `<li${ordered ? ` data-num="${num}"` : ''}>${bookInline(line.replace(/^(\s*)([-*]|\d+\.)\s+/, ''))}</li>`;
+      html += `<li${ordered ? ` value="${num}" data-num="${num}"` : ''}>${bookInline(line.replace(/^(\s*)([-*]|\d+\.)\s+/, ''))}</li>`;
       if (ordered) listStart = num + 1;
       i++;
       continue;
@@ -677,10 +700,10 @@ function bindBookGuide() {
 
 
 function stars(n) {
-  const v = Math.max(1, Math.min(5, n || 2));
+  const v = Math.max(1, Math.min(7, n || 2));
   let s = '';
-  for (let i = 1; i <= 5; i++) s += i <= v ? '★' : '<span class="off">★</span>';
-  return `<span class="stars" title="难度 ${v}/5">${s}</span>`;
+  for (let i = 1; i <= 7; i++) s += i <= v ? '★' : '<span class="off">★</span>';
+  return `<span class="stars" title="难度 ${v}/7">${s}</span>`;
 }
 
 const KIND_TEXT = { example: '例题', exercise: '习题', appendix: '附录 C', local: '贵阳原创', ai: 'AI 原创', think: '思考题', reading: '阅读' };
@@ -739,7 +762,7 @@ function clearProblemFilters() {
   state.q = '';
   if ($('searchInput')) $('searchInput').value = '';
   if ($('clearSearch')) $('clearSearch').style.display = 'none';
-  document.querySelectorAll('#filterChips .chip').forEach((c) => c.classList.toggle('on', c.dataset.filter === 'all'));
+  $('filterChips').value = 'all';
 }
 
 function hashText(s) {
@@ -757,7 +780,7 @@ function localDayKey() {
 }
 
 function dailyProblem() {
-  const pool = state.problems.filter((p) => p.has_judge && p.kind !== 'think' && p.kind !== 'reading');
+  const pool = state.problems.filter((p) => p.has_judge && p.mode !== 'fill' && p.kind !== 'think' && p.kind !== 'reading');
   if (!pool.length) return null;
   const key = localDayKey();
   const idx = hashText('daily:' + key) % pool.length;
@@ -804,10 +827,15 @@ function matches(p) {
     if (!pr.attempts || pr.status === 'AC') return false;
   }
   if (state.filter === 'star' && !state.stars.has(p.id)) return false;
+  if (state.filter === 'fill' && p.mode !== 'fill') return false;
   if (state.filter === 'ai') {
     if (p.kind !== 'ai') return false;
   } else if (state.filter === 'guiyang') {
     if (!(p.kind === 'appendix' || p.kind === 'local')) return false;
+  } else if (state.filter === 'classic') {
+    if (p.kind !== 'classic') return false;
+  } else if (state.filter === 'fun') {
+    if (p.kind !== 'contest') return false;
   } else if (['example', 'exercise', 'think'].includes(state.filter)) {
     if (state.filter === 'think') {
       if (!(p.kind === 'think' || p.kind === 'reading')) return false;
@@ -820,11 +848,13 @@ function matches(p) {
   return hay.includes(q);
 }
 
-const DIFF_LABELS = { 1: '入门', 2: '基础', 3: '提高', 4: '进阶', 5: '挑战' };
+const DIFF_LABELS = { 1: '入门', 2: '基础', 3: '提高', 4: '进阶', 5: '挑战', 6: '精锐', 7: '巅峰' };
 
 function groupKeyOf(p) {
   if (p.kind === 'ai') return 'ai';
   if (state.sort === 'chapter') {
+    if (p.kind === 'classic') return 'cl';
+    if (p.kind === 'contest') return 'fun';
     if (p.kind === 'local') return 'gy';
     if (p.kind === 'appendix') return 'ap';
     return 'ch:' + p.chapter;
@@ -835,6 +865,8 @@ function groupKeyOf(p) {
 function groupRank(k) {
   if (k === 'gy') return -2;
   if (k === 'ap') return -1;
+  if (k === 'cl') return 32;
+  if (k === 'fun') return 32.5;
   if (k === 'ai') return 33;
   const [t, n] = k.split(':');
   return Number(n);
@@ -843,10 +875,16 @@ function groupRank(k) {
 function groupMeta(key, ps) {
   if (key === 'gy') return { idx: 'GY', name: '贵阳生活 100 题', sub: '原创' };
   if (key === 'ap') return { idx: 'C', name: '附录 C · 贵阳主题练习', sub: '' };
+  if (key === 'cl') return { idx: 'CL', name: '经典算法特训 73 题', sub: '可判' };
+  if (key === 'fun') return { idx: 'FUN', name: 'UESTC 趣味程序设计竞赛 12 题', sub: '可判' };
   if (key === 'ai') return { idx: 'AI', name: 'AI 助教原创题', sub: '可判题' };
   const [t, n] = key.split(':');
   if (t === 'lv') {
     return { idx: '★' + n, name: `难度 ${n} · ${DIFF_LABELS[+n] || ''}`, sub: '' };
+  }
+  if (n >= 101 && n <= 130) {
+    const b = n - 101;
+    return { idx: 'A' + String(b).padStart(2, '0'), name: `蓝桥 A 组 · 第 ${b} 章　${ps[0].chapter_title || ''}`, sub: '' };
   }
   return { idx: String(n).padStart(2, '0'), name: `第 ${n} 章　${ps[0].chapter_title || ''}`, sub: '' };
 }
@@ -854,7 +892,12 @@ function groupMeta(key, ps) {
 function renderSidebar() {
   const wrap = $('sideList');
   const list = state.problems.filter(matches);
+  $('filterChips').value = state.filter;
+  $('sortSeg').value = state.sort;
+  $('problemListTools').hidden = !filtersActive();
+  $('problemListCount').textContent = list.length + ' 道匹配题目';
   if (!list.length) {
+    workspace.sequence([], state.current?.id);
     wrap.innerHTML = '<div class="side-empty">没有匹配的题目</div>';
     return;
   }
@@ -869,6 +912,7 @@ function renderSidebar() {
     return groupRank(a) - groupRank(b);
   });
   let html = '';
+  workspace.sequence(keys.flatMap(key => groups.get(key).map(p => p.id)), state.current?.id);
   for (const key of keys) {
     const ps = groups.get(key);
     const meta = groupMeta(key, ps);
@@ -878,8 +922,8 @@ function renderSidebar() {
     const isOpen = filtersActive() || hasCurrent || (state.open[key] !== undefined ? state.open[key]
       : (state.sort !== 'chapter' || key === 'ch:1'));
     html += `<div class="chapter-group ${isOpen ? 'open' : ''}" data-group="${key}">
-      <div class="chapter-head">
-        <span class="idx ${key === 'gy' ? 'gy' : ''}${key === 'ai' ? 'ai' : ''}">${meta.idx}</span>
+      <div class="chapter-head" role="button" tabindex="0" aria-expanded="${isOpen}">
+        <span class="idx ${key === 'gy' ? 'gy' : ''}${key === 'ai' ? 'ai' : ''}${key === 'fun' ? 'fun' : ''}">${meta.idx}</span>
         <span class="name" title="${esc(meta.name)}">${esc(meta.name)}</span>
         <span class="cnt" title="可判题 ${judged.length} 道">${ac}/${judged.length}</span>
         <span class="arrow">›</span>
@@ -893,12 +937,14 @@ function renderSidebar() {
       const tag = p.kind === 'example' ? '<span class="tag ex">例</span>'
         : p.kind === 'local' ? '<span class="tag gy">贵</span>'
           : p.kind === 'ai' ? '<span class="tag ai">AI</span>'
-            : p.kind === 'appendix' ? '<span class="tag">C</span>'
-              : (p.kind === 'think' || p.kind === 'reading') ? '<span class="tag">思</span>' : '<span class="tag">习</span>';
+            : p.kind === 'classic' ? '<span class="tag cl">典</span>'
+              : p.kind === 'contest' ? '<span class="tag fun">赛</span>'
+              : p.kind === 'appendix' ? '<span class="tag">C</span>'
+                : (p.kind === 'think' || p.kind === 'reading') ? '<span class="tag">思</span>' : '<span class="tag">习</span>';
       const active = state.current && state.current.id === p.id ? 'active' : '';
       const lv = p.difficulty || 2;
       const star = state.stars.has(p.id) ? '<span class="star-mark" title="已收藏">★</span>' : '';
-      html += `<div class="problem-item ${active}" data-id="${p.id}" title="${esc(p.label + ' ' + p.title)} · 难度 ${lv}/5">
+      html += `<div role="button" tabindex="0" class="problem-item ${active}" data-id="${p.id}" title="${esc(p.label + ' ' + p.title)} · 难度 ${lv}/7">
         <span class="dot ${dot}"></span><span class="lv lv${lv}">${lv}</span>
         <span class="t">${esc(p.title)}</span>${star}${tag}</div>`;
     }
@@ -908,27 +954,34 @@ function renderSidebar() {
 
   wrap.querySelectorAll('.chapter-head').forEach((el) => {
     el.onclick = () => {
-      if (filtersActive()) return;
       const g = el.parentElement;
       const key = g.dataset.group;
       g.classList.toggle('open');
-      state.open[key] = g.classList.contains('open');
+      el.setAttribute('aria-expanded', String(g.classList.contains('open')));
+      if (!filtersActive()) state.open[key] = g.classList.contains('open');
     };
   });
   wrap.querySelectorAll('.problem-item').forEach((el) => {
-    el.onclick = () => selectProblem(el.dataset.id);
+    el.onclick = () => { workspace.dismiss(); selectProblem(el.dataset.id); };
   });
   const active = wrap.querySelector('.problem-item.active');
-  if (active) requestAnimationFrame(() => active.scrollIntoView({ block: 'nearest' }));
+  if (active && document.body.classList.contains('bank-open')) {
+    requestAnimationFrame(() => active.scrollIntoView({ block: 'nearest' }));
+  }
 }
 
 function updateProgressBar() {
   const total = state.problems.filter((p) => p.kind !== 'think' && p.kind !== 'reading').length;
   const ac = state.problems.filter((p) => state.progress[p.id] && state.progress[p.id].status === 'AC').length;
-  $('acCount').textContent = ac;
-  $('totalCount').textContent = total;
+  const acEl = $('acCount');
+  const prevAc = parseInt(acEl.textContent, 10);
+  fxCount(acEl, ac, 520);
+  fxCount($('totalCount'), total, 320);
   $('progressFill').style.width = total ? (ac / total * 100).toFixed(1) + '%' : '0';
+  if (isFinite(prevAc) && ac > prevAc) fxReplay($('progressFill'), 'fx-flash');
   rpgRenderHud();
+  if (currentView === 'map' && typeof mapRender === 'function') mapRender();
+  if (typeof gmRenderPractice === 'function') gmRenderPractice();
 }
 
 /* ================= 冒险等级 ================= */
@@ -994,7 +1047,7 @@ function rpgDailyDone() {
 }
 
 function rpgBaseXp(p) {
-  const diff = Math.max(1, Math.min(5, Number(p && p.difficulty) || 2));
+  const diff = Math.max(1, Math.min(7, Number(p && p.difficulty) || 2));
   return RPG_DIFF_XP[diff] || 35;
 }
 
@@ -1097,7 +1150,7 @@ function rpgBadges() {
     { icon: '◆', title: '五题斩', desc: '累计通过 5 道题', ok: solved.length >= 5 },
     { icon: '✧', title: '十题勇者', desc: '累计通过 10 道题', ok: solved.length >= 10 },
     { icon: '⬢', title: '知识收集者', desc: '通过题目覆盖 5 个知识点', ok: tags.size >= 5 },
-    { icon: '★', title: '挑战者', desc: '通过一道 5 级题', ok: solved.some((p) => Number(p.difficulty) === 5) },
+    { icon: '★', title: '挑战者', desc: '通过一道 5 级及以上题', ok: solved.some((p) => Number(p.difficulty) >= 5) },
     { icon: '◈', title: 'AI 先锋', desc: '通过一道 AI 原创题', ok: solved.some((p) => p.kind === 'ai') },
   ];
 }
@@ -1167,7 +1220,7 @@ function rpgRenderModal() {
     <div class="rpg-modal-section"><span class="rpg-modal-label">ACHIEVEMENTS · 勋章</span><div class="rpg-badges-grid">${rpgBadgeHtml(badges, false)}</div></div>
     <div class="rpg-modal-section rpg-modal-note">
       <span class="rpg-modal-label">HOW XP WORKS</span>
-      <p>首次通过一道题获得经验：难度 1～5 分别为 <b>20 / 35 / 55 / 85 / 130 XP</b>；每天第一次 AC 额外 <b>+10 XP</b>。重复提交同一道题不会刷经验，等级与经验只保存在本机。</p>
+      <p>首次通过一道题获得经验：难度 1～7 分别为 <b>20 / 35 / 55 / 85 / 130 / 190 / 260 XP</b>；每天第一次 AC 额外 <b>+10 XP</b>。重复提交同一道题不会刷经验，等级与经验只保存在本机。</p>
     </div>
     <div class="rpg-modal-foot"><button class="rpg-modal-close" id="rpgModalClose" type="button">回到题目</button></div>`;
   const close = $('rpgModalClose');
@@ -1218,6 +1271,11 @@ function rpgCloseLevelUp() {
   document.body.classList.remove('levelup-open');
 }
 
+function rpgAfterFill(p, ac) {
+  if (!ac) return;
+  rpgAfterSubmit(p, { verdict: 'AC' }, false);
+}
+
 function rpgAfterSubmit(p, result, wasAC) {
   if (!result || result.verdict !== 'AC' || wasAC) return;
   const award = rpgAwardProblem(p, {});
@@ -1262,7 +1320,7 @@ function sampleHtml(p) {
     return `<div class="io-block">
       <h3>${tag}</h3>
       <div class="io-grid">
-        <div class="sample"><div class="cap"><span>输入</span><button data-copy="${esc(s.in)}">复制</button></div><pre>${esc(s.in)}</pre></div>
+        <div class="sample"><div class="cap"><span>输入</span><div class="sample-actions"><button type="button" data-sample="${idx}">用于自测</button><button type="button" data-copy="${esc(s.in)}">复制</button></div></div><pre>${esc(s.in)}</pre></div>
         <div class="sample"><div class="cap"><span>输出</span><button data-copy="${esc(s.out)}">复制</button></div><pre>${esc(s.out)}</pre></div>
       </div>
     </div>`;
@@ -1285,9 +1343,9 @@ function diffPanelHtml(p) {
   const d = p.difficulty || 2;
   const factors = Array.isArray(p.difficulty_factors) ? p.difficulty_factors : [];
   const rows = factors.map((f) => {
-    const lv = Math.max(1, Math.min(5, f.level || 1));
+    const lv = Math.max(1, Math.min(7, f.level || 1));
     let dots = '';
-    for (let i = 1; i <= 5; i++) dots += `<i class="${i <= lv ? 'on' : ''}"></i>`;
+    for (let i = 1; i <= 7; i++) dots += `<i class="${i <= lv ? 'on' : ''}"></i>`;
     return `<div class="factor-row">
       <span class="factor-name">${esc(f.name)}</span>
       <span class="factor-dots">${dots}</span>
@@ -1295,7 +1353,7 @@ function diffPanelHtml(p) {
     </div>`;
   }).join('');
   return `<div class="diff-panel" id="diffPanel" hidden>
-    <div class="panel-head"><span>难度评估</span><span class="panel-score lv${d}">${d}/5 · ${esc(p.difficulty_label || DIFF_LABELS[d])}</span></div>
+    <div class="panel-head"><span>难度评估</span><span class="panel-score lv${d}">${d}/7 · ${esc(p.difficulty_label || DIFF_LABELS[d])}</span></div>
     ${p.difficulty_note ? `<p class="diff-note">${esc(p.difficulty_note)}</p>` : ''}
     <div class="factor-grid">${rows}</div>
     <div class="diff-legend">1 入门 · 2 基础 · 3 提高 · 4 进阶 · 5 挑战</div>
@@ -1312,18 +1370,21 @@ function renderProblem(p) {
   const kind = p.kind || 'exercise';
   const diff = p.difficulty || 2;
   const pr = state.progress[p.id] || {};
+  const isFill = p.mode === 'fill';
+  const workPane = document.querySelector('.work-pane');
+  if (workPane) workPane.classList.toggle('fill-mode', isFill);
   head.innerHTML = `
     <div class="meta-row">
       <span class="pill ${kindClass(kind)}">${KIND_TEXT[kind] || '题目'}</span>
       <span>${esc(p.label || '')}</span>
-      ${p.chapter ? `<span>·</span><span>第 ${p.chapter} 章 ${esc(p.chapter_title || '')}</span>` : ''}
-      <span class="pill diff lv${diff}">${p.difficulty_label || DIFF_LABELS[diff]} ${diff}/5</span>
+      ${p.chapter ? `<span>·</span><span>${p.chapter >= 101 ? '蓝桥 A 组 · 第 ' + (p.chapter - 101) + ' 章' : '第 ' + p.chapter + ' 章'} ${esc(p.chapter_title || '')}</span>` : ''}
+      <span class="pill diff lv${diff}">${p.difficulty_label || DIFF_LABELS[diff]} ${diff}/7</span>
       ${pr.status === 'AC' ? '<span class="pill ac">已通过</span>' : ''}
     </div>
     <h2>${esc(p.title)}</h2>
     <div class="sub">
-      <span>${p.test_count ? `${p.test_count} 组测试数据` : '无判题数据'}</span>
-      <span>时间限制 ${p.time_limit || 1} 秒</span>
+      <span>${isFill ? '结果填空 · 按答案判定' : (p.test_count ? `${p.test_count} 组测试数据` : '无判题数据')}</span>
+      <span>${isFill ? '不用写代码' : `时间限制 ${p.time_limit || 1} 秒`}</span>
       <span>${esc(p.source || '')}</span>
     </div>
     <div class="problem-actions">
@@ -1336,15 +1397,17 @@ function renderProblem(p) {
     </div>`;
 
   let html = mdToHtml(p.statement_md || '');
+  const illustration = tutor.readFigure(p.figure);
+  if (illustration) html += '<div id="sampleIllustration"></div>';
   if (p.input_md) html += `<h3>输入格式</h3>${mdToHtml(p.input_md)}`;
   if (p.output_md) html += `<h3>输出格式</h3>${mdToHtml(p.output_md)}`;
   if (p.constraints_md) html += `<h3>数据范围</h3>${mdToHtml(p.constraints_md)}`;
   if (p.io_note) html += `<h3>输入输出说明</h3>${mdToHtml(p.io_note)}`;
   html += hintPanelHtml(p);
   html += diffPanelHtml(p);
-  html += sampleHtml(p);
+  if (!isFill) html += sampleHtml(p);
   if (p.note_md) html += `<div class="hint-box"><b>说明</b><br>${mdToHtml(p.note_md)}</div>`;
-  if (p.has_solution) html += `
+  if (p.has_solution && !isFill) html += `
     <div class="answer-box">
       <div class="answer-head">
         <b>参考答案</b>
@@ -1355,7 +1418,10 @@ function renderProblem(p) {
       <pre class="code answer-code" id="answerCode" style="display:none"></pre>
     </div>`;
   body.innerHTML = html;
+  if (illustration) body.querySelector('#sampleIllustration').append(tutor.figure(illustration));
   body.scrollTop = 0;
+  fxReplay(head, 'fx-in');
+  fxReplay(body, 'fx-in');
 
   const hintPanel = document.getElementById('hintPanel');
   const diffPanel = document.getElementById('diffPanel');
@@ -1405,7 +1471,12 @@ function renderProblem(p) {
     };
   });
 
-  if (p.has_solution) {
+  body.querySelectorAll('[data-sample]').forEach((btn) => {
+    btn.onclick = () => useSample(Number(btn.dataset.sample));
+  });
+
+  renderFillBox(p, isFill);
+  if (p.has_solution && !isFill) {
     const btnA = document.getElementById('btnAnswer');
     const preA = document.getElementById('answerCode');
     const btnCopy = document.getElementById('btnAnswerCopy');
@@ -1444,12 +1515,178 @@ function renderProblem(p) {
   }
 }
 
+function fillNormClient(s) {
+  return String(s || '').normalize('NFKC').toLowerCase().replace(/[,，_\s]+/g, '').replace(/^\.+|\.+$/g, '');
+}
+
+/* ================= 动效 ================= */
+function fxReplay(el, cls) {
+  if (!el) return;
+  el.classList.remove(cls);
+  void el.offsetWidth;
+  el.classList.add(cls);
+}
+
+function fxCount(el, to, dur) {
+  if (!el) return;
+  const from = parseInt(el.textContent, 10);
+  if (!isFinite(from)) { el.textContent = String(to); return; }
+  if (from === to) return;
+  const start = performance.now();
+  const total = dur || 420;
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / total);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = String(Math.round(from + (to - from) * eased));
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function fxRipple(e) {
+  const host = e.target && e.target.closest
+    ? e.target.closest('.btn, .action-btn, .fill-submit, .fill-ghost, .exam-opt, .exam-btn')
+    : null;
+  if (!host || host.disabled) return;
+  const rect = host.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  host.classList.add('fx-ripple-host');
+  const dot = document.createElement('i');
+  dot.className = 'fx-ripple';
+  dot.style.left = (e.clientX - rect.left) + 'px';
+  dot.style.top = (e.clientY - rect.top) + 'px';
+  host.appendChild(dot);
+  setTimeout(() => { dot.remove(); host.classList.remove('fx-ripple-host'); }, 600);
+}
+document.addEventListener('click', fxRipple);
+
+function syncHeadStatus(p) {
+  const row = document.querySelector('#problemHead .meta-row');
+  if (!row || !p) return;
+  const pr = state.progress[p.id] || {};
+  const has = row.querySelector('.pill.ac');
+  if (pr.status === 'AC' && !has) {
+    const span = document.createElement('span');
+    span.className = 'pill ac pill-pop';
+    span.textContent = '已通过';
+    row.appendChild(span);
+  } else if (pr.status !== 'AC' && has) {
+    has.remove();
+  }
+}
+
+function renderFillBox(p, isFill) {
+  const box = $('fillBox');
+  if (!box) return;
+  if (!isFill) { box.innerHTML = ''; return; }
+  const pr = state.progress[p.id] || {};
+  box.innerHTML = `
+    <div class="fill-card">
+      <div class="fill-kicker">结果填空 · 只交答案</div>
+      <h3>这道题不用写代码</h3>
+      <p class="fill-lead">在纸上或草稿里把结果算出来，填到下面。答案通常是整数或一行文本；不要带单位、千分位或计算过程。</p>
+      <label class="fill-label" for="fillInput">你的答案</label>
+      <textarea id="fillInput" spellcheck="false" placeholder="把答案填在这里…"></textarea>
+      <div class="fill-actions">
+        <button class="fill-submit" id="fillSubmit">提交答案</button>
+        <button class="fill-ghost" id="fillReveal">看答案与思路</button>
+        <span class="fill-state" id="fillState">${pr.status === 'AC' ? '已通过 · 可再练一次' : '等待作答'}</span>
+      </div>
+      <div class="fill-feedback" id="fillFeedback" hidden></div>
+      <p class="fill-tip">判分只看答案：忽略空格与千分位，大小写不敏感。答错不扣分，可以反复提交。</p>
+    </div>`;
+  const input = $('fillInput');
+  if (input) {
+    input.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); submitFill(false); }
+    });
+    setTimeout(() => input.focus(), 60);
+  }
+  $('fillSubmit').onclick = () => submitFill(false);
+  $('fillReveal').onclick = () => submitFill(true);
+  fxReplay(box, 'fx-in');
+}
+
+function fillIdeaHtml(p) {
+  let hints = Array.isArray(p.hints) ? p.hints.slice() : [];
+  if (!hints.length && p.hint_md) hints = String(p.hint_md).split('\n');
+  hints = hints.map((x) => String(x).trim()).filter(Boolean)
+    .filter((h) => !/^先看数据范围：/.test(h) && !/^这道题的关键知识点是/.test(h) && !/^写完先拿样例/.test(h));
+  const lead = '本题是结果填空：答案来自题库里的参考程序实算（同名 .cpp）。考场上只能推导或手算，平时练习可以自己写程序验证。';
+  const note = p.note_md ? `<div class="fill-idea-note">${mdToHtml(p.note_md)}</div>` : '';
+  const list = hints.length ? `<ol>${hints.map((h) => `<li>${mdToHtml(h)}</li>`).join('')}</ol>` : '';
+  return `<div class="fill-idea"><b>思路</b><p class="fill-idea-lead">${lead}</p>${list}${note}</div>`;
+}
+
+async function submitFill(reveal) {
+  const p = state.current;
+  if (!p || p.mode !== 'fill' || state.busy) return;
+  const input = $('fillInput');
+  const raw = input ? input.value : '';
+  if (!reveal && !fillNormClient(raw)) { toast('先填一个答案'); if (input) input.focus(); return; }
+  const fb = $('fillFeedback');
+  const st = $('fillState');
+  const view = state.problemView;
+  const previousStatus = st?.textContent;
+  setJudgeActivity('fill');
+  if (st) st.textContent = '比对中…';
+  try {
+    const r = await fetch('/api/fill', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: p.id, answer: raw, reveal: !!reveal }),
+    });
+    const res = await r.json();
+    if (!r.ok || res.error) throw new Error(res.error || '请重试');
+    if (state.problemView !== view || !fb) {
+      if (res.verdict === 'AC') {
+        await refreshProgress();
+        syncHeadStatus(state.current);
+        rpgAfterFill(p, true);
+      }
+      return;
+    }
+    fb.hidden = false;
+    if (res.verdict === 'AC') {
+      fb.className = 'fill-feedback ok';
+      fxReplay(fb, 'fx-in');
+      fxReplay(document.querySelector('.fill-card'), 'fx-glow-ok');
+      fb.innerHTML = `<b>对了</b><div class="fill-answer">标准答案：<code>${esc(res.expected || '')}</code></div>` + fillIdeaHtml(p);
+      if (st) st.textContent = '已通过 · 第 ' + res.attempts + ' 次提交';
+      toast('答案正确');
+      await refreshProgress();
+      syncHeadStatus(state.current);
+      if (typeof rpgAfterFill === 'function') rpgAfterFill(p, true);
+    } else if (reveal) {
+      fb.className = 'fill-feedback show';
+      fxReplay(fb, 'fx-in');
+      fb.innerHTML = `<b>标准答案</b><div class="fill-answer"><code>${esc(res.expected || '')}</code></div>` + fillIdeaHtml(p);
+      if (st) st.textContent = '已看答案 · 不计通过';
+    } else {
+      fb.className = 'fill-feedback bad';
+      fxReplay(fb, 'fx-in');
+      fxReplay(input, 'fx-shake');
+      fb.innerHTML = `<b>还不对</b><div class="fill-hintline">已提交 ${res.attempts} 次。回题面核对：数字有没有漏、单位或千分位有没有多写、多问的答案顺序对不对。</div>`;
+      if (st) st.textContent = '未通过 · 可再提交';
+      if (typeof rpgAfterFill === 'function') rpgAfterFill(p, false);
+    }
+  } catch (e) {
+    if (state.problemView === view) {
+      if (st) st.textContent = previousStatus;
+      toast('提交失败：' + e.message);
+    }
+  } finally {
+    setJudgeActivity('');
+  }
+}
+
 function templateFor(p) {
   return TEMPLATE;
 }
 
 function setCode(text) {
   const code = $('code');
+  hideCodeSuggest();
   code.value = text;
   refreshCodeEditor();
   saveCode();
@@ -1458,15 +1695,33 @@ function setCode(text) {
 function updateGutter() {
   const code = $('code');
   const n = code.value.split('\n').length;
+  const gutter = $('gutter');
+  if (gutter.firstElementChild?.childElementCount === n) {
+    if (window.__ojRefreshGutterMarkers) window.__ojRefreshGutterMarkers();
+    return;
+  }
   let s = '';
-  for (let i = 1; i <= n; i++) s += i + '\n';
-  $('gutter').textContent = s;
-  $('gutter').scrollTop = code.scrollTop;
+  for (let i = 1; i <= n; i++) s += '<div class="gl" data-line="' + i + '">' + i + '</div>';
+  gutter.innerHTML = '<div class="gutter-lines">' + s + '</div>';
+  if (window.__ojRefreshGutterMarkers) window.__ojRefreshGutterMarkers();
 }
 
 /* ================= 代码编辑器：高亮 / 补全 / 自动缩进 ================= */
 const CPP_EDITOR_LINE = 20;
 const CPP_EDITOR_PAD = 13;
+/* 行高/内边距随皮肤变化（studio 为 21px），一切行几何必须读实时计算样式，禁止硬编码 */
+function editorMetrics() {
+  const code = $('code');
+  const cs = code ? getComputedStyle(code) : null;
+  const line = cs ? parseFloat(cs.lineHeight) : NaN;
+  const pad = cs ? parseFloat(cs.paddingTop) : NaN;
+  const left = cs ? parseFloat(cs.paddingLeft) : NaN;
+  return {
+    line: Number.isFinite(line) && line > 0 ? line : CPP_EDITOR_LINE,
+    pad: Number.isFinite(pad) ? pad : CPP_EDITOR_PAD,
+    left: Number.isFinite(left) ? left : 15
+  };
+}
 
 const CPP_EDITOR_CONTROL = new Set([
   'if', 'else', 'for', 'while', 'do', 'switch', 'case', 'default', 'break',
@@ -1660,6 +1915,8 @@ function refreshCodeEditor() {
   const editor = $('codeEditor');
   const inner = $('codeHighlightInner');
   if (!code || !editor || !inner) return;
+  const gutter = $('gutter');
+  if (gutter) gutter.style.lineHeight = getComputedStyle(code).lineHeight;
   updateGutter();
   inner.innerHTML = highlightCpp(code.value);
   editor.classList.add('syntax-ready');
@@ -1670,13 +1927,18 @@ function refreshCodeEditor() {
 function syncEditorScroll() {
   const code = $('code');
   if (!code) return;
-  const gutter = $('gutter');
+  // A scrolling pre without scrollbars clamps before the textarea at either edge.
+  const x = code.scrollLeft, y = code.scrollTop;
+  const lines = $('gutter')?.firstElementChild;
+  const inner = $('codeHighlightInner');
   const highlight = $('codeHighlight');
-  if (gutter) gutter.scrollTop = code.scrollTop;
-  if (highlight) {
-    highlight.scrollTop = code.scrollTop;
-    highlight.scrollLeft = code.scrollLeft;
+  const width = code.clientWidth, height = code.clientHeight;
+  if (highlight && width && height) {
+    highlight.style.width = width + 'px';
+    highlight.style.height = height + 'px';
   }
+  if (lines) lines.style.transform = 'translateY(' + -y + 'px)';
+  if (inner) inner.style.transform = 'translate(' + -x + 'px, ' + -y + 'px)';
   updateEditorActiveLine();
 }
 
@@ -1685,10 +1947,11 @@ function updateEditorStatus() {
   if (!code) return;
   const start = code.selectionStart || 0;
   const end = code.selectionEnd || 0;
-  const before = code.value.slice(0, start);
+  const caret = code.selectionDirection === 'backward' ? start : end;
+  const before = code.value.slice(0, caret);
   const line = before.split('\n').length;
   const lineStart = before.lastIndexOf('\n') + 1;
-  const col = start - lineStart + 1;
+  const col = caret - lineStart + 1;
   const selected = end > start ? ' · 选中 ' + (end - start) : '';
   const pos = $('editorPos');
   const chars = $('editorChars');
@@ -1700,30 +1963,35 @@ function updateEditorActiveLine() {
   const code = $('code');
   const lineEl = $('codeActiveLine');
   if (!code || !lineEl) return;
-  const before = code.value.slice(0, code.selectionStart || 0);
+  const before = code.value.slice(0, code.selectionDirection === 'backward' ? code.selectionStart : code.selectionEnd);
   const lineIndex = before.split('\n').length - 1;
-  const top = CPP_EDITOR_PAD + lineIndex * CPP_EDITOR_LINE - code.scrollTop;
-  if (top < -CPP_EDITOR_LINE || top > code.clientHeight) {
+  const m = editorMetrics();
+  const top = m.pad + lineIndex * m.line - code.scrollTop;
+  if (top < -m.line || top > code.clientHeight) {
     lineEl.style.opacity = '0';
     return;
   }
-  lineEl.style.top = Math.max(0, top) + 'px';
-  lineEl.style.height = CPP_EDITOR_LINE + 'px';
+  lineEl.style.top = top + 'px';
+  lineEl.style.height = m.line + 'px';
   lineEl.style.opacity = '1';
 }
 
 function editorSetValue(value, start, end) {
   const code = $('code');
+  hideCodeSuggest();
+  const x = code.scrollLeft, y = code.scrollTop;
   code.value = value;
-  code.selectionStart = start;
-  code.selectionEnd = end;
+  code.setSelectionRange(start, end);
+  code.scrollLeft = x;
+  code.scrollTop = y;
   refreshCodeEditor();
+  revealEditorCaret(code);
   saveCode();
 }
 
 function currentCodeLine(pos) {
   const code = $('code');
-  const lineStart = code.value.lastIndexOf('\n', Math.max(0, pos - 1)) + 1;
+  const lineStart = pos ? code.value.lastIndexOf('\n', pos - 1) + 1 : 0;
   let lineEnd = code.value.indexOf('\n', pos);
   if (lineEnd < 0) lineEnd = code.value.length;
   return { lineStart, lineEnd };
@@ -1746,7 +2014,7 @@ function handleEditorTab(outdent) {
     editorSetValue(code.value.slice(0, s - cut) + code.value.slice(s), s - cut, s - cut);
     return;
   }
-  const start = code.value.lastIndexOf('\n', Math.max(0, s - 1)) + 1;
+  const start = currentCodeLine(s).lineStart;
   const end = code.value.indexOf('\n', Math.max(s, e - 1));
   const blockEnd = end < 0 ? code.value.length : end;
   const lines = code.value.slice(start, blockEnd).split('\n');
@@ -1817,8 +2085,9 @@ function handleEditorPair(key) {
 }
 
 function handleEditorKeydown(e) {
-  if (e.isComposing || e.keyCode === 229) return;
+  if (e.isComposing || e.keyCode === 229 || $('codeEditor').classList.contains('composing')) return;
   const code = $('code');
+  if (editorUI.suggest.open && !suggestionMatchesCaret(code)) hideCodeSuggest();
   if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') return;
   if ((e.ctrlKey || e.metaKey) && (e.key === ' ' || e.code === 'Space')) {
     e.preventDefault();
@@ -1860,7 +2129,7 @@ function handleEditorKeydown(e) {
     const before = code.value[pos - 1];
     const after = code.value[pos];
     const pairs = { '(': ')', '[': ']', '{': '}', '"': '"', "'": "'" };
-    if (pairs[before] === after) {
+    if (after && pairs[before] === after) {
       e.preventDefault();
       editorSetValue(code.value.slice(0, pos - 1) + code.value.slice(pos + 1), pos - 1, pos - 1);
       return;
@@ -1871,7 +2140,9 @@ function handleEditorKeydown(e) {
     const pos = code.selectionStart;
     if (pos < code.value.length && code.value[pos] === e.key) {
       e.preventDefault();
-      code.selectionStart = code.selectionEnd = pos + 1;
+      hideCodeSuggest();
+      code.setSelectionRange(pos + 1, pos + 1);
+      revealEditorCaret(code);
       updateEditorStatus();
       updateEditorActiveLine();
       return;
@@ -1914,11 +2185,13 @@ function updateCodeSuggest(force) {
   const code = $('code');
   const suggestEl = $('codeSuggest');
   if (!code || !suggestEl) return;
+  const composingEd = $('codeEditor');
+  if (composingEd && composingEd.classList.contains('composing')) return hideCodeSuggest();
   if (document.activeElement !== code) return hideCodeSuggest();
   if (code.selectionEnd !== code.selectionStart) return hideCodeSuggest();
   if (!force && codeCaretInStringOrComment()) return hideCodeSuggest();
   const pos = code.selectionStart;
-  const lineStart = code.value.lastIndexOf('\n', Math.max(0, pos - 1)) + 1;
+  const lineStart = currentCodeLine(pos).lineStart;
   const lineBefore = code.value.slice(lineStart, pos);
   const match = lineBefore.match(/[A-Za-z_][A-Za-z0-9_:]*$/);
   const prefix = match ? match[0] : '';
@@ -1982,12 +2255,7 @@ function renderCodeSuggest() {
   positionCodeSuggest();
 }
 
-function positionCodeSuggest() {
-  const el = $('codeSuggest');
-  const code = $('code');
-  if (!el || !code || el.hidden) return;
-  const rect = code.getBoundingClientRect();
-  const pos = code.selectionStart || 0;
+function editorCaretOffset(code, pos) {
   const before = code.value.slice(0, pos);
   const lineStart = before.lastIndexOf('\n') + 1;
   const lineText = before.slice(lineStart);
@@ -1995,7 +2263,9 @@ function positionCodeSuggest() {
   const cs = getComputedStyle(code);
   probe.style.cssText = 'position:fixed;left:-10000px;top:0;visibility:hidden;margin:0;border:0;padding:0;' +
     'white-space:pre;font-family:' + cs.fontFamily + ';font-size:' + cs.fontSize + ';font-weight:' + cs.fontWeight +
-    ';letter-spacing:' + cs.letterSpacing + ';line-height:' + cs.lineHeight + ';tab-size:' + cs.tabSize;
+    ';letter-spacing:' + cs.letterSpacing + ';line-height:' + cs.lineHeight + ';tab-size:' + cs.tabSize +
+    ';text-rendering:' + cs.textRendering + ';font-kerning:' + cs.fontKerning +
+    ';font-variant-ligatures:' + cs.fontVariantLigatures + ';font-feature-settings:' + cs.fontFeatureSettings;
   probe.textContent = lineText;
   const marker = document.createElement('span');
   marker.textContent = '|';
@@ -2004,14 +2274,35 @@ function positionCodeSuggest() {
   const leftInside = marker.getBoundingClientRect().left - probe.getBoundingClientRect().left;
   probe.remove();
   const lineIndex = before.split('\n').length - 1;
-  let x = rect.left + 15 + leftInside - code.scrollLeft;
-  let y = rect.top + 13 + lineIndex * CPP_EDITOR_LINE - code.scrollTop + CPP_EDITOR_LINE;
+  const m = editorMetrics();
+  return { left: m.left + leftInside, top: m.pad + lineIndex * m.line, line: m.line };
+}
+
+// Programmatic edits may leave the insertion point outside the visible area.
+function revealEditorCaret(code) {
+  if (!code.clientWidth || !code.clientHeight) return;
+  const { left, top, line } = editorCaretOffset(code, code.selectionEnd);
+  if (left < code.scrollLeft) code.scrollLeft = left + 2 <= code.clientWidth ? 0 : left - code.clientWidth / 2;
+  else if (left + 2 > code.scrollLeft + code.clientWidth) code.scrollLeft = left + 15 - code.clientWidth;
+  if (top < code.scrollTop) code.scrollTop = top;
+  else if (top + line > code.scrollTop + code.clientHeight) code.scrollTop = top + line - code.clientHeight;
+  syncEditorScroll();
+}
+
+function positionCodeSuggest() {
+  const el = $('codeSuggest');
+  const code = $('code');
+  if (!el || !code || el.hidden) return;
+  const rect = code.getBoundingClientRect();
+  const { left, top, line } = editorCaretOffset(code, code.selectionStart);
+  let x = rect.left + left - code.scrollLeft;
+  let y = rect.top + top - code.scrollTop + line;
   const width = Math.min(286, window.innerWidth - 18);
   el.style.width = width + 'px';
   const height = el.offsetHeight;
   if (x + width > window.innerWidth - 9) x = window.innerWidth - width - 9;
   if (x < 9) x = 9;
-  if (y + height > window.innerHeight - 9) y = rect.top + 13 + lineIndex * CPP_EDITOR_LINE - code.scrollTop - height - 4;
+  if (y + height > window.innerHeight - 9) y = rect.top + top - code.scrollTop - height - 4;
   if (y < 9) y = 9;
   el.style.left = Math.round(x) + 'px';
   el.style.top = Math.round(y) + 'px';
@@ -2028,10 +2319,18 @@ function moveCodeSuggest(direction) {
   if (active) active.scrollIntoView({ block: 'nearest' });
 }
 
+function suggestionMatchesCaret(code) {
+  const { wordStart, prefix } = editorUI.suggest;
+  return code.selectionStart === code.selectionEnd &&
+    code.selectionEnd === wordStart + prefix.length &&
+    code.value.slice(wordStart, code.selectionEnd) === prefix;
+}
+
 function acceptCodeSuggest(index) {
   const item = editorUI.suggest.items[index];
   if (!item) return;
   const code = $('code');
+  if (!suggestionMatchesCaret(code)) return hideCodeSuggest();
   const start = editorUI.suggest.wordStart;
   const end = code.selectionEnd;
   const next = code.value.slice(end).match(/^\s*(.)/);
@@ -2047,6 +2346,7 @@ function acceptCodeSuggest(index) {
 }
 
 function hideCodeSuggest() {
+  clearTimeout(editorUI.suggestTimer);
   const el = $('codeSuggest');
   if (el) el.hidden = true;
   editorUI.suggest.open = false;
@@ -2057,17 +2357,31 @@ function setupCodeEditor() {
   const code = $('code');
   if (!code || editorUI.ready) return;
   editorUI.ready = true;
+  const editor = $('codeEditor');
   const suggestEl = $('codeSuggest');
   if (suggestEl && suggestEl.parentElement !== document.body) document.body.appendChild(suggestEl);
-  code.addEventListener('input', () => {
+  code.addEventListener('input', (e) => {
+    hideCodeSuggest();
+    if (e.isComposing || editor.classList.contains('composing')) return;
     refreshCodeEditor();
     saveCode();
-    clearTimeout(editorUI.suggestTimer);
-    editorUI.suggestTimer = setTimeout(() => updateCodeSuggest(false), 35);
+    const pos = code.selectionEnd;
+    editorUI.suggestTimer = setTimeout(() => {
+      if (code.selectionEnd === pos) updateCodeSuggest(false);
+    }, 35);
   });
   code.addEventListener('scroll', () => {
     syncEditorScroll();
     hideCodeSuggest();
+  });
+  code.addEventListener('compositionstart', () => {
+    editor.classList.add('composing');
+    hideCodeSuggest();
+  });
+  code.addEventListener('compositionend', () => {
+    refreshCodeEditor();
+    editor.classList.remove('composing');
+    saveCode();
   });
   code.addEventListener('keydown', handleEditorKeydown);
   code.addEventListener('click', () => { updateEditorStatus(); updateEditorActiveLine(); hideCodeSuggest(); });
@@ -2080,6 +2394,12 @@ function setupCodeEditor() {
       e.preventDefault();
       acceptCodeSuggest(Number(item.dataset.index));
     });
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => {
+      syncEditorScroll();
+      hideCodeSuggest();
+    }).observe(code);
   }
   window.addEventListener('resize', hideCodeSuggest);
   window.addEventListener('scroll', hideCodeSuggest, true);
@@ -2099,7 +2419,7 @@ function saveCode() {
 
 const CODE_FILE_RE = /\.(cpp|cc|cxx|c|h|hpp|txt)$/i;
 
-function importCodeFile(file, autoSubmit) {
+function importCodeFile(file) {
   if (!file) return;
   if (!CODE_FILE_RE.test(file.name)) {
     toast('请选择 .cpp / .c / .h / .txt 代码文件');
@@ -2109,8 +2429,10 @@ function importCodeFile(file, autoSubmit) {
     toast('文件超过 2 MB，请检查是否选错了文件');
     return;
   }
+  const view = state.problemView;
   const reader = new FileReader();
   reader.onload = () => {
+    if (state.problemView !== view) { toast('题目已切换，请重新导入代码'); return; }
     let text = '';
     const buf = reader.result;
     try {
@@ -2125,17 +2447,11 @@ function importCodeFile(file, autoSubmit) {
     }
     text = text.replace(/^\uFEFF/, '');
     if (!text.trim()) { toast('文件内容是空的'); return; }
+    const draft = $('code').value;
+    if (draft === text) { $('code').focus(); return; }
+    if (draft.trim() && draft !== TEMPLATE && !confirm('用导入的文件替换当前代码？')) return;
     setCode(text);
-    if (autoSubmit) {
-      if (state.current && state.current.test_count > 0) {
-        toast('已载入 ' + file.name + '，正在提交');
-        submit();
-      } else {
-        toast('已载入 ' + file.name + '，请先选择一道可判题的题目');
-      }
-    } else {
-      toast('已导入 ' + file.name + '，点「提交评测」即可判题');
-    }
+    toast('已导入 ' + file.name);
     $('code').focus();
   };
   reader.onerror = () => toast('读取文件失败，请换一个文件重试');
@@ -2201,10 +2517,21 @@ const AI_SYSTEM = `你是本地 OJ 的 C++ 算法助教，面向正在准备蓝�
 5. 如果信息不足，明确说需要什么，不要猜。`;
 
 const AI_MODES = {
+  guide: {
+    label: '引导',
+    sub: '每次只做一步，答完再看解析',
+    extra: '围绕白板当前步骤答疑。先指出学生已有思路中正确的部分，再给一个小提示或追问。不要直接给当前题的答案、后续步骤或完整代码。',
+    quick: [
+      ['p1', '换个例子', '换一个更小的例子帮我理解这一步，保留问题让我回答。'],
+      ['p2', '检查思路', '看看我目前的思路或代码，指出一个需要验证的地方。'],
+      ['p3', '为什么', '这一步为什么成立？用反例解释，但别告诉我该选什么。'],
+      ['p4', '边界情况', '给一个最容易漏掉的边界情况，让我先手算。'],
+    ],
+  },
   coach: {
     label: '教练',
     sub: '一步步提示，不直接代写',
-    extra: '当前模式：教练。不要直接给完整代码；先给一个可执行的小提示，再等用户尝试。除非用户明确要求完整代码。',
+    extra: '当前模式：教练。不要直接给完整代码；给符合本轮提示层级的内容，再等用户尝试。只有用户明确要求完整代码时才给。',
     quick: [
       ['p1', '给我一个提示', '先不要给完整代码或完整做法。只给我一个能马上动手尝试的提示，指出应该先观察什么。'],
       ['p2', '我卡住了', '我卡住了。请判断我可能卡在哪一步，给一个更小的例子或一个反问，帮我往下走。'],
@@ -2275,6 +2602,8 @@ const AI_GEN_DIFFICULTY = {
   3: { label: '提高', guide: '二分、DP、图搜索、并查集等常见算法，需要建模；25–45 行。' },
   4: { label: '进阶', guide: '两个以上知识点组合、复杂状态设计或明显思维拐点；40–70 行。' },
   5: { label: '挑战', guide: '竞赛级综合题，约束紧、需要优化或较难的观察；70 行以上。' },
+  6: { label: '精锐', guide: '省选级数据结构或数论/图论专题：网络流、NTT、莫队、树剖等，需要熟练模板与细节控制。' },
+  7: { label: '巅峰', guide: 'NOI/决赛级综合：2-SAT、LCT、点分治、CDQ、可持久化等，多个高级工具组合，边界极多。' },
 };
 
 const AI_GEN_SPEC = `你是一名严谨的算法竞赛出题助教。你的任务不是讲解，而是生成一道可以直接放进本地 OJ、能被 g++ 判题的新题。
@@ -2312,9 +2641,36 @@ let aiConfig = null;
 let aiHistory = [];
 let aiProblemId = null;
 let aiBusy = false;
+let aiPendingRequest = null;
+const aiSeenHints = new Set();
+
+const AI_HINT_STEPS = [
+  ['找观察点', '只给一个可验证的观察点，用题目中的小样例或一个合法的小数据，最后留一个具体问题让我先试。别说完整算法、状态转移或代码。'],
+  ['定义状态', '接着已有讨论解释需要维护的量。若是 DP，用一句话定义状态、说明下标含义与初始状态，并手算一个状态。其他题型说明要维护的不变量。只讲到这一步，不给出完整转移、伪代码或答案。'],
+  ['推导与边界', '解释关键转移或判断条件从哪里来，手算最容易出错的一步，点出一个边界与复杂度。保留实现给我，不输出完整代码或填空题最终答案。'],
+];
+
+function aiRenderHintSteps() {
+  $('aiStudy').hidden = aiMode === 'gen';
+  $('aiHintSteps').hidden = aiMode !== 'coach' || !state.current;
+  $('aiLocalHint').hidden = currentView !== 'oj' || !$('btnHint') || !$('hintPanel')?.querySelector('.hint-step');
+  $('aiHintSteps').querySelectorAll('button').forEach((button) => {
+    const depth = Number(button.dataset.hintStep);
+    button.classList.toggle('is-read', aiSeenHints.has(depth));
+    button.disabled = aiBusy;
+  });
+}
+
+function aiSetSendBusy(on) {
+  aiBusy = on;
+  $('aiSend').disabled = on;
+  document.querySelectorAll('#aiQuick button').forEach((b) => { b.disabled = on; });
+  aiRenderHintSteps();
+}
 let aiMode = 'coach';
 let aiTranscript = [];
 let aiGenBusy = false;
+let aiGenRequest = null;
 let aiDebugPending = null;
 
 function loadAIConfig() {
@@ -2343,7 +2699,7 @@ function aiRenderConfigState() {
   const has = aiConfig && aiConfig.key;
   el.textContent = has ? ('已配置 · ' + (aiConfig.model || '未填模型')) : '未配置 API Key';
   el.classList.toggle('ok', !!has);
-  $('aiConfig').classList.toggle('hide', !!has);
+  $('aiConfig').classList.add('hide');
 }
 
 function aiApplyProvider(p) {
@@ -2358,6 +2714,12 @@ function aiApplyProvider(p) {
 function aiResetForProblem(pid) {
   if (aiProblemId === pid) return;
   aiProblemId = pid;
+  aiPendingRequest?.abort();
+  aiPendingRequest = null;
+  aiGenRequest?.abort();
+  tutor.reset();
+  aiSeenHints.clear();
+  aiSetSendBusy(false);
   aiHistory = [];
   aiTranscript = [];
   aiBookQuote = null;
@@ -2372,6 +2734,7 @@ function aiResetForProblem(pid) {
 function aiUpdateContext() {
   const el = $('aiContext');
   if (!el) return;
+  aiRenderHintSteps();
   const p = state.current;
   if (!p) {
     el.textContent = aiBookQuote ? '原书选段 · 未选题' : (aiMode === 'gen' ? 'AI 出题 · 自由出题' : (currentView === 'book' ? '原书阅读 · 未选题' : '当前未选题'));
@@ -2388,9 +2751,16 @@ function aiSetMode(mode) {
   aiMode = mode;
   document.querySelectorAll('#aiModes .ai-mode').forEach((b) => {
     b.classList.toggle('on', b.dataset.aiMode === mode);
+    b.setAttribute('aria-pressed', String(b.dataset.aiMode === mode));
   });
   const conf = AI_MODES[mode];
   $('aiSub').textContent = conf.sub;
+  $('aiWelcome').querySelector('.ai-welcome-title').textContent = mode === 'coach' ? '卡在哪一步？' : conf.label;
+  $('aiWelcome').querySelector('p').textContent = mode === 'coach'
+    ? '先选一层提示，也可以写下你的推导或指出卡住的一行。'
+    : conf.sub + '。';
+  $('aiStudy').classList.toggle('coach', mode === 'coach');
+  $('aiStudy').closest('.ai-panel').dataset.mode = mode;
   const isGen = mode === 'gen';
   if ($('aiGenPanel')) $('aiGenPanel').classList.toggle('hide', !isGen);
   if (isGen) aiGenSetCollapsed(false);
@@ -2409,6 +2779,7 @@ function aiSetMode(mode) {
     ? '也可以直接写下出题要求，Enter 生成题目'
     : '用「' + conf.label + '」模式提问，Enter 发送，Shift+Enter 换行';
   aiUpdateContext();
+  tutor.mode(mode);
 }
 
 function aiCopyText(text, tip) {
@@ -2440,7 +2811,7 @@ function aiActionButton(label, cls, fn) {
   return b;
 }
 
-function aiEnhanceAnswer(el, rawText) {
+function aiEnhanceAnswer(el, rawText, allowInsert = true) {
   const text = String(rawText || '');
   el.querySelectorAll('pre').forEach((pre) => {
     const lang = String(pre.dataset.lang || '').toLowerCase();
@@ -2450,8 +2821,10 @@ function aiEnhanceAnswer(el, rawText) {
     if (!code.trim()) return;
     const bar = document.createElement('div');
     bar.className = 'ai-code-actions';
-    if (isCpp) {
+    if (isCpp && allowInsert) {
       bar.appendChild(aiActionButton('插入编辑器', 'strong', () => {
+        const draft = $('code').value;
+        if (draft.trim() && draft !== TEMPLATE && !confirm('用助教给出的代码替换当前草稿？')) return;
         setCode(code.replace(/\s+$/, '') + '\n');
         toast('已插入编辑器');
       }));
@@ -2497,16 +2870,15 @@ function aiExport() {
 
 function aiOpen() {
   hideAiDebugSuggest();
+  tutor.switchPane(false);
+  tutor.zoom(false);
   const noContext = !state.current && !aiBookQuote && currentView !== 'book';
-  if (noContext && aiMode !== 'gen') aiSetMode('gen');
+  if (noContext && aiMode !== 'gen' && aiMode !== 'guide') aiSetMode('gen');
   aiUpdateContext();
   aiRenderGenQuote();
   $('aiBackdrop').classList.remove('hide');
   aiRenderConfigState();
-  if (!aiConfig.key) {
-    $('aiConfig').classList.remove('hide');
-    setTimeout(() => $('aiKey').focus(), 80);
-  } else if (aiMode === 'gen') {
+  if (aiMode === 'gen') {
     setTimeout(() => $('aiGenTopic').focus(), 80);
   } else {
     setTimeout(() => $('aiInput').focus(), 80);
@@ -2628,33 +3000,38 @@ function aiAddMessage(role, text, pending) {
 
 function aiProblemContext() {
   const p = state.current;
-  if (!p) return '当前没有选中题目。';
-  const parts = [
+  const parts = p ? [
     '题号：' + (p.label || p.id) + ' ' + (p.title || ''),
     '题面：' + (p.statement_md || ''),
     '输入格式：' + (p.input_md || ''),
     '输出格式：' + (p.output_md || ''),
     '数据范围：' + (p.constraints_md || ''),
-  ];
-  const code = $('code').value.trim();
-  parts.push('当前代码：\n```cpp\n' + (code ? code.slice(0, 12000) : '（还没写代码）') + '\n```');
+    ...(p.samples || []).slice(0, 2).map((sample, i) => '公开样例 ' + (i + 1) +
+      '\n输入：\n' + String(sample.in ?? '').slice(0, 800) + '\n输出：\n' + String(sample.out ?? '').slice(0, 800)),
+  ] : ['当前没有选中题目。'];
+  if (p && $('aiAttachCode').checked && p.mode !== 'fill') {
+    const code = $('code').value.trim();
+    parts.push('当前代码：\n```cpp\n' + (code ? code.slice(0, 12000) : '（还没写代码）') + '\n```');
+  }
   const r = state.lastResult;
-  if (r && r.verdict) {
-    let s = '最近一次判题：' + verdictText(r.verdict) + '，通过 ' +
-      (r.cases || []).filter((c) => c.status === 'AC').length + ' / ' + (r.cases || []).length + '。';
-    const bad = (r.cases || []).find((c) => c.status !== 'AC');
-    if (bad) {
-      s += '\n失败用例：输入\n```\n' + String(bad.input || '').slice(0, 1000) +
-        '\n```\n期望输出\n```\n' + String(bad.expected || '').slice(0, 1000) +
-        '\n```\n实际输出\n```\n' + String(bad.actual || '').slice(0, 1000) + '\n```';
+  if (p && $('aiAttachResult').checked && r?.verdict) {
+    const kind = state.lastResultKind === 'self' ? '最近自测' : '最近评测';
+    const oldCode = state.lastResultCode !== $('code').value;
+    const head = kind + '：' + verdictText(r.verdict) + (oldCode ? '（来自旧代码，不能据此诊断当前代码）' : '');
+    parts.push(head);
+    if (!oldCode) {
+      const example = state.lastResultKind === 'self' ? r.cases?.[0]
+        : r.cases?.find((c) => c.status !== 'AC');
+      if (example) {
+        for (const [key, label] of [['input','输入'],['expected','期望输出'],['actual','实际输出'],['stderr','stderr']]) {
+          if (example[key] != null) parts.push(label + '：\n' + String(example[key]).slice(0, 1000));
+        }
+      }
+      if (r.message) parts.push('编译器信息：\n' + String(r.message).slice(0, 1800));
     }
-    if (r.message) s += '\n编译器信息：\n```\n' + String(r.message).slice(0, 1800) + '\n```';
-    parts.push(s);
-  } else {
-    parts.push('最近一次判题：尚未提交。');
   }
   if (aiBookQuote) {
-    parts.push('用户刚在原书《' + aiBookQuote.chapter + '》中选中的内容：\n\n> ' +
+    parts.push('用户在原书《' + aiBookQuote.chapter + '》中选中的内容：\n> ' +
       String(aiBookQuote.text || '').slice(0, 2400).replace(/\n/g, '\n> '));
   }
   return parts.join('\n\n');
@@ -2664,6 +3041,7 @@ async function aiRequest(messages, opts) {
   const options = opts || {};
   const r = await fetch('/api/ai', {
     method: 'POST',
+    signal: options.signal,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       api_key: aiConfig.key,
@@ -2685,7 +3063,7 @@ async function aiRequest(messages, opts) {
 /* ---- AI 出题工作台 ---- */
 function aiGenDiff() {
   const el = $('aiGenDifficulty');
-  const value = Math.max(1, Math.min(5, Number(el && el.value) || 3));
+  const value = Math.max(1, Math.min(7, Number(el && el.value) || 3));
   const info = AI_GEN_DIFFICULTY[value] || AI_GEN_DIFFICULTY[3];
   if ($('aiGenDiffName')) $('aiGenDiffName').textContent = value + ' · ' + info.label;
   if (el) {
@@ -2739,7 +3117,7 @@ function aiGenPrompt(topic, diff) {
   }
   parts.push('原创性要求：先想一个与常见模板不同的机制，再动笔；不要用“换一个地名/角色但算法和输入输出完全一样”的方式造题。');
   parts.push('请确保题面、样例、tests 和参考答案相互一致；参考答案必须真的能通过全部 tests。');
-  parts.push('现在只输出题目 JSON。');
+  parts.push('适合图解时增加 figure 字段，严格按第一组公开样例的输入绘图，图中不要透露解法。' + tutor.figureSpec + ' 现在只输出题目 JSON。');
   return parts.join('\n\n');
 }
 
@@ -2868,6 +3246,7 @@ function aiNormalizeGenerated(raw, diff) {
     hints,
     tags,
     topic: aiTextValue(source.topic, raw && raw.topic, aiGenTopicValue()),
+    figure: tutor.readFigure(source.figure),
   };
 }
 
@@ -2915,8 +3294,7 @@ function aiShowGenerated(gen) {
       </div>
       <div class="gen-preview-state">保存时会把参考答案和全部 tests 交给本机 g++ 预校验；校验通过才会入库。</div>
     </div>`;
-  $('aiMessages').appendChild(box);
-  $('aiWelcome').style.display = 'none';
+  tutor.generated(box, gen);
   aiGenSetCollapsed(true);
   box.querySelector('.gen-save-open').onclick = () => aiSaveGenerated(gen, true, box);
   box.querySelector('.gen-save-only').onclick = () => aiSaveGenerated(gen, false, box);
@@ -3011,6 +3389,7 @@ async function aiGenerateProblem(overrideTopic) {
   const topic = aiGenTopicValue();
   const seedText = topic || (aiBookQuote ? '按原书选段' : (state.current ? '仿照当前知识点' : '自由原创'));
   aiGenBusy = true;
+  const request = aiGenRequest = new AbortController();
   const go = $('aiGenGo');
   if (go) { go.disabled = true; go.textContent = '生成中…'; }
   aiAddMessage('user', '出题：' + seedText + ' · 难度 ' + diff.value + ' · ' + diff.label);
@@ -3019,21 +3398,24 @@ async function aiGenerateProblem(overrideTopic) {
   if (thinking) thinking.textContent = '正在写题、配样例和参考代码…';
   try {
     const messages = [
-      { role: 'system', content: AI_SYSTEM + '\n\n' + AI_GEN_SPEC },
+      { role: 'system', content: AI_SYSTEM + '\n\n' + AI_GEN_SPEC + (window.__ojProfileBlock ? window.__ojProfileBlock('gen') : '') },
       { role: 'user', content: aiGenPrompt(topic, diff) },
     ];
-    const data = await aiRequest(messages, { max_tokens: 8000, temperature: 0.4, timeout: 150 });
+    const data = await aiRequest(messages, { max_tokens: 8000, temperature: 0.4, timeout: 150, signal: request.signal });
+    if (request.signal.aborted) return;
     pending.remove();
     const raw = aiParseGenerated(data.content);
     const gen = aiNormalizeGenerated(raw, diff);
     aiShowGenerated(gen);
   } catch (e) {
     pending.remove();
+    if (request.signal.aborted) return;
     const err = aiAddMessage('assistant', '出题失败：' + e.message);
     err.classList.add('error');
     aiScrollBottom();
   } finally {
     aiGenBusy = false;
+    aiGenRequest = null;
     if (go) { go.disabled = false; go.textContent = '生成题目'; }
   }
 }
@@ -3062,16 +3444,16 @@ async function aiTestConnection() {
   }
 }
 
-async function aiSend(userText) {
+async function aiSend(userText, hintDepth = 0, task = '') {
   const text = String(userText || '').trim();
   if (!text || aiBusy) return;
-  if (aiMode === 'gen') {
+  if (aiMode === 'gen' && !task) {
     if (aiGenBusy) return;
     $('aiInput').value = '';
     aiGenerateProblem(text);
     return;
   }
-  if (!state.current && !aiBookQuote) { toast('先选一道题，或从原书选一段内容'); return; }
+  if (!state.current && !aiBookQuote && aiMode !== 'guide' && !task) { toast('先选一道题，或从原书选一段内容'); return; }
   if (!aiConfig.key) {
     $('aiConfig').classList.remove('hide');
     $('aiKey').focus();
@@ -3083,42 +3465,53 @@ async function aiSend(userText) {
     toast('接口地址和模型名不能为空');
     return;
   }
-  aiBusy = true;
-  $('aiSend').disabled = true;
-  document.querySelectorAll('#aiQuick button').forEach((b) => { b.disabled = true; });
-  $('aiInput').value = '';
+  const request = new AbortController();
+  const mode = aiMode;
+  aiPendingRequest = request;
+  aiSetSendBusy(true);
+  const prompt = hintDepth ? AI_HINT_STEPS[hintDepth - 1][1] : text;
+  if (!hintDepth && !task && $('aiInput').value.trim() === text) $('aiInput').value = '';
   aiAddMessage('user', text);
   aiTranscript.push({ role: 'user', text });
   const pending = aiAddMessage('assistant', '正在思考', true);
   try {
     const messages = [
-      { role: 'system', content: AI_SYSTEM + '\n\n' + AI_MODES[aiMode].extra + '\n\n当前上下文：\n' + aiProblemContext() },
-      ...aiHistory.slice(-8),
-      { role: 'user', content: text },
+      { role: 'system', content: AI_SYSTEM + '\n\n' + tutor.instructions(task, mode, AI_MODES[mode].extra) + (window.__ojProfileBlock ? window.__ojProfileBlock(mode) : '') + '\n\n当前上下文：\n' + aiProblemContext() },
+      ...(task === 'lesson' ? [] : aiHistory.slice(-8)),
+      { role: 'user', content: prompt },
     ];
-    const data = await aiRequest(messages);
+    const data = await aiRequest(messages, task ? { signal: request.signal, max_tokens: 4600, timeout: 120, temperature: 0.25 } : { signal: request.signal });
+    if (aiPendingRequest !== request) return;
+    if (hintDepth) aiSeenHints.add(hintDepth);
     pending.classList.remove('pending');
-    pending.innerHTML = mdToHtml(data.content);
-    aiEnhanceAnswer(pending, data.content);
-    aiTranscript.push({ role: 'assistant', text: data.content });
-    aiHistory.push({ role: 'user', content: text });
-    aiHistory.push({ role: 'assistant', content: String(data.content).slice(0, 8000) });
+    const response = tutor.answer(pending, data.content, task, !hintDepth && mode !== 'guide');
+    aiTranscript.push({ role: 'assistant', text: response });
+    aiHistory.push({ role: 'user', content: prompt });
+    aiHistory.push({ role: 'assistant', content: response.slice(0, 8000) });
     if (aiHistory.length > 12) aiHistory = aiHistory.slice(-12);
     aiScrollBottom();
   } catch (e) {
+    if (aiPendingRequest !== request) return;
     pending.classList.remove('pending');
     pending.classList.add('error');
-    pending.textContent = '出错了：' + e.message;
+    pending.textContent = '请求失败。' + e.message;
+    pending.appendChild(aiActionButton('重试', '', () => {
+      if (aiBusy) return;
+      aiSetMode(mode);
+      aiSend(text, hintDepth, task);
+    }));
     aiScrollBottom();
   } finally {
-    aiBusy = false;
-    $('aiSend').disabled = false;
-    document.querySelectorAll('#aiQuick button').forEach((b) => { b.disabled = false; });
+    if (aiPendingRequest === request) {
+      aiPendingRequest = null;
+      aiSetSendBusy(false);
+    }
   }
 }
 
 function aiBind() {
   aiConfig = loadAIConfig();
+  tutor.bind();
   $('aiProvider').value = aiConfig.provider;
   $('aiBase').value = aiConfig.base;
   $('aiModel').value = aiConfig.model;
@@ -3168,11 +3561,25 @@ function aiBind() {
     aiRenderConfigState();
     await aiTestConnection();
   };
-  $('aiSend').onclick = () => aiSend($('aiInput').value);
+  $('aiSend').onclick = tutor.submit;
+  $('aiHintSteps').onclick = (e) => {
+    const button = e.target.closest('[data-hint-step]');
+    if (!button) return;
+    const step = Number(button.dataset.hintStep);
+    aiSend(AI_HINT_STEPS[step - 1][0], step);
+  };
+  $('aiLocalHint').onclick = () => {
+    aiClose();
+    if (document.body.classList.contains('studio-focus')) $('studioFocus').click();
+    workspace.pane(false);
+    if ($('hintPanel').hidden) $('btnHint').click();
+    else $('hintPanel').scrollIntoView({ block: 'nearest' });
+    $('btnHint').focus({ preventScroll: true });
+  };
   $('aiInput').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
       e.preventDefault();
-      aiSend($('aiInput').value);
+      tutor.submit();
     }
   });
   document.querySelectorAll('#aiModes .ai-mode').forEach((b) => {
@@ -3193,6 +3600,9 @@ function bookPad2(n) {
 
 function bookSectionForProblem(p) {
   if (!p || p.kind === 'local' || p.kind === 'ai') return null;
+  if (p.chapter >= 101 && p.chapter <= 130) {
+    return { sectionId: 'lqa-ch' + bookPad2(p.chapter - 101), label: p.label || '' };
+  }
   if (p.kind === 'appendix') {
     const prefix = String(p.label || '').split('-')[0].toUpperCase();
     return { sectionId: 'appendix-' + prefix, label: p.label || '' };
@@ -3261,21 +3671,79 @@ async function bookLoadManifest() {
   const r = await fetch('/book/manifest.json', { cache: 'no-store' });
   if (!r.ok) throw new Error('原书目录读取失败');
   bookState.manifest = await r.json();
+  const books = (bookState.manifest.books || []).map((b) => b.id);
+  let saved = '';
+  try { saved = localStorage.getItem('oj.book.v1') || ''; } catch (e) {}
+  bookState.book = books.indexOf(saved) >= 0 ? saved : (books[0] || 'grammar');
   renderBookToc($('bookSearch') ? $('bookSearch').value : '');
   updateBookCurrent();
   return bookState.manifest;
+}
+
+function bookCatalog() {
+  const m = bookState.manifest;
+  return (m && m.books && m.books.length) ? m.books : [{ id: 'grammar', title: '从语法到算法', pdf: 'original.pdf' }];
+}
+
+function bookMetaOf(id) {
+  const list = bookCatalog();
+  return list.find((b) => b.id === id) || list[0];
+}
+
+function bookCurrentId() {
+  const ids = bookCatalog().map((b) => b.id);
+  return ids.indexOf(bookState.book) >= 0 ? bookState.book : ids[0];
+}
+
+function bookSectionsOf(id) {
+  const want = id || bookCurrentId();
+  return (bookState.manifest && bookState.manifest.sections || []).filter((s) => (s.book || 'grammar') === want);
+}
+
+function setBook(id, openFirst) {
+  if (!id) return;
+  bookState.book = id;
+  try { localStorage.setItem('oj.book.v1', id); } catch (e) {}
+  if (openFirst) {
+    $('bookSearch').value = '';
+    const list = bookSectionsOf(id);
+    const first = list.find(s => s.id === bookReader.last(id)) || list.find((s) => s.kind === 'chapter') || list[0];
+    if (first) { openBook(first.id); return; }
+  }
+  renderBookToc($('bookSearch') ? $('bookSearch').value : '');
 }
 
 function renderBookToc(query) {
   const nav = $('bookToc');
   if (!nav || !bookState.manifest) return;
   const q = String(query || '').trim().toLowerCase();
-  const sections = bookState.manifest.sections || [];
+  const cur = bookCurrentId();
+  const books = bookCatalog();
   const match = (s) => !q || ((s.title || '') + ' ' + (s.short || '')).toLowerCase().includes(q);
+  const meta0 = bookMetaOf(cur);
+  const kick = $('bookSideKicker'), sideTitle = $('bookSideTitle'), sideSub = $('bookSideSub');
+  if (sideTitle) sideTitle.textContent = meta0.title || '原书';
+  if (sideSub) {
+    const nch = sectionsOfBookCount(cur);
+    const nap = bookSectionsOf(cur).filter((s) => s.kind === 'appendix').length;
+    sideSub.textContent = (meta0.subtitle || '原书') + ' · ' + nch + ' 章' + (nap ? ' + ' + nap + ' 附录' : '');
+  }
+  if (kick) kick.textContent = cur === 'grammar' ? 'ORIGINAL EDITION' : 'LANQIAO A · EDITION';
+  const sections = bookSectionsOf(cur);
   const chapters = sections.filter((s) => s.kind === 'chapter' && match(s));
   const appendices = sections.filter((s) => s.kind === 'appendix' && match(s));
   const preface = sections.filter((s) => s.kind === 'preface' && match(s));
-  let html = '';
+  let html = '<div class="book-switch">';
+  html += books.map((b) => {
+    const n = sectionsOfBookCount(b.id);
+    return `<button type="button" class="book-switch-btn ${b.id === cur ? 'on' : ''}" data-book="${esc(b.id)}">
+      <span class="bs-name">${esc(b.title)}</span><span class="bs-num">${n}</span></button>`;
+  }).join('');
+  html += '</div>';
+  if (!q) {
+    const meta = bookMetaOf(cur);
+    html += '<div class="book-switch-sub">' + esc(meta.subtitle || '') + '</div>';
+  }
   if (preface.length) {
     html += '<div class="book-toc-label">卷首</div>';
     html += preface.map(bookTocItem).join('');
@@ -3290,11 +3758,18 @@ function renderBookToc(query) {
   }
   if (!html) html = '<div class="book-toc-empty">没有匹配的章节</div>';
   nav.innerHTML = html;
+  nav.querySelectorAll('.book-switch-btn').forEach((btn) => {
+    btn.onclick = () => setBook(btn.dataset.book, true);
+  });
   nav.querySelectorAll('.book-toc-item').forEach((btn) => {
     btn.onclick = () => openBook(btn.dataset.sec);
   });
   const active = nav.querySelector('.book-toc-item.active');
   if (active) active.scrollIntoView({ block: 'nearest' });
+}
+
+function sectionsOfBookCount(id) {
+  return (bookState.manifest && bookState.manifest.sections || []).filter((s) => (s.book || 'grammar') === id && s.kind === 'chapter').length;
 }
 
 function bookTocItem(section) {
@@ -3308,19 +3783,38 @@ function bookTocItem(section) {
 }
 
 function setView(view) {
-  currentView = (view === 'book' || view === 'stats' || view === 'arena' || view === 'grammar') ? view : 'oj';
+  currentView = (view === 'book' || view === 'stats' || view === 'arena' || view === 'grammar' || view === 'map' || view === 'exam') ? view : 'oj';
+  if (document.body.dataset.module === 'book' && currentView !== 'book') bookReader.save();
+  workspace.view(currentView);
   document.body.classList.toggle('book-mode', currentView === 'book');
   document.body.classList.toggle('stats-mode', currentView === 'stats');
   document.body.classList.toggle('arena-mode', currentView === 'arena');
   document.body.classList.toggle('grammar-mode', currentView === 'grammar');
+  document.body.classList.toggle('map-mode', currentView === 'map');
+  document.body.classList.toggle('exam-mode', currentView === 'exam');
   $('bookWorkspace').classList.toggle('hide', currentView !== 'book');
   $('statsWorkspace').classList.toggle('hide', currentView !== 'stats');
+  const mapWorkspace = $('mapWorkspace');
+  if (mapWorkspace) mapWorkspace.classList.toggle('hide', currentView !== 'map');
   const arenaWorkspace = $('arenaWorkspace');
   if (arenaWorkspace) arenaWorkspace.classList.toggle('hide', currentView !== 'arena');
   const grammarWorkspace = $('grammarWorkspace');
   if (grammarWorkspace) grammarWorkspace.classList.toggle('hide', currentView !== 'grammar');
+  const examWorkspace = $('examWorkspace');
+  if (examWorkspace) examWorkspace.classList.toggle('hide', currentView !== 'exam');
   document.querySelectorAll('#viewSwitch .view-tab').forEach((b) => {
-    b.classList.toggle('on', b.dataset.view === currentView);
+    const active = b.dataset.view === currentView;
+    b.classList.toggle('on', active);
+    if (active) {
+      b.setAttribute('aria-current', 'page');
+      const strip = $('viewSwitch');
+      const bounds = strip.getBoundingClientRect();
+      const tab = b.getBoundingClientRect();
+      if (tab.left < bounds.left) strip.scrollLeft += tab.left - bounds.left;
+      else if (tab.right > bounds.right) strip.scrollLeft += tab.right - bounds.right;
+    } else {
+      b.removeAttribute('aria-current');
+    }
   });
   if (currentView !== 'book') hideBookSelection();
   if (currentView === 'book') {
@@ -3331,16 +3825,19 @@ function setView(view) {
     if (stats) stats.scrollTop = 0;
     loadStats(true);
   }
+  if (currentView === 'map' && typeof mapRender === 'function') mapRender();
   if (currentView === 'arena' && typeof arenaRender === 'function') arenaRender();
   if (currentView === 'grammar' && typeof grammarRender === 'function') grammarRender();
+  if (currentView === 'exam' && typeof examRender === 'function') examRender();
   aiUpdateContext();
 }
 
 async function openBookView() {
   await bookLoadManifest();
-  const map = bookSectionForProblem(state.current);
-  const target = (map && bookFindSection(map.sectionId)) || bookState.section || bookFindSection('ch01') || bookState.manifest.sections[0];
-  if (target) await openBook(target.id, map && map.sectionId === target.id ? map.label : '');
+  const last = bookReader.last(bookCurrentId());
+  const target = bookState.section || bookFindSection(last) ||
+    bookSectionsOf(bookCurrentId()).find(s => s.kind === 'chapter') || bookState.manifest.sections[0];
+  if (target) await openBook(target.id);
 }
 
 async function openBookForCurrent() {
@@ -3351,11 +3848,16 @@ async function openBookForCurrent() {
   await openBook(section.id, map.label);
 }
 
+let bookRequest = 0;
 async function openBook(sectionId, anchorLabel) {
+  const request = ++bookRequest;
   await bookLoadManifest();
+  if (request !== bookRequest) return;
   const section = bookFindSection(sectionId);
   if (!section) return;
+  if (section.book) bookState.book = section.book;
   setView('book');
+  bookReader.closeShelf();
   updateBookCurrent();
   if (bookState.cache[sectionId] !== undefined && bookState.section && bookState.section.id === sectionId) {
     renderBookToc($('bookSearch') ? $('bookSearch').value : '');
@@ -3363,6 +3865,9 @@ async function openBook(sectionId, anchorLabel) {
     if (anchorLabel) bookScrollToLabel(anchorLabel);
     return;
   }
+  bookReader.suspend();
+  bookState.section = null;
+  $('bookGuide').replaceChildren();
   $('bookContent').innerHTML = '<div class="book-loading"><i></i><i></i><i></i><span>正在翻开原书…</span></div>';
   $('bookCrumb').textContent = section.title;
   try {
@@ -3373,20 +3878,24 @@ async function openBook(sectionId, anchorLabel) {
       md = await r.text();
       bookState.cache[sectionId] = md;
     }
+    if (request !== bookRequest) return;
     renderBookSection(section, md, anchorLabel);
   } catch (e) {
+    if (request !== bookRequest) return;
     $('bookContent').innerHTML = '<div class="book-load-error">原书章节读取失败：' + esc(e.message) + '</div>';
   }
 }
 
 function renderBookSection(section, md, anchorLabel) {
   bookState.section = section;
+  if (section.book) bookState.book = section.book;
+  const book = bookMetaOf(section.book || bookCurrentId());
   $('bookHeroNum').textContent = bookSectionNumber(section);
   $('bookHeroKicker').textContent = section.kind === 'chapter' ? 'CHAPTER' : (section.kind === 'appendix' ? 'APPENDIX' : 'PREFACE');
   $('bookHeroTitle').textContent = section.title || '';
   $('bookHeroSub').textContent = section.kind === 'chapter'
-    ? '《从语法到算法》· 原书阅读'
-    : (section.kind === 'appendix' ? '附录 · 原书阅读' : '卷首 · 原书阅读');
+    ? '《' + (book.title || '原书') + '》· 原书阅读'
+    : (section.kind === 'appendix' ? '附录 · 《' + (book.title || '原书') + '》' : '卷首 · 《' + (book.title || '原书') + '》');
   $('bookCrumb').textContent = section.title || '原书阅读';
   let body = String(md || '').replace(/^#\s+.*\r?\n?/, '');
   const guideModel = bookGuideModel(body);
@@ -3394,29 +3903,38 @@ function renderBookSection(section, md, anchorLabel) {
   $('bookContent').innerHTML = bookMdToHtml(body);
   bindBookCodeCopy();
   bindBookGuide();
-  const idx = bookState.manifest ? bookState.manifest.sections.findIndex((s) => s.id === section.id) : -1;
-  const prev = idx > 0 ? bookState.manifest.sections[idx - 1] : null;
-  const next = idx >= 0 && idx < bookState.manifest.sections.length - 1 ? bookState.manifest.sections[idx + 1] : null;
+  const list = bookSectionsOf(section.book || bookCurrentId());
+  const idx = list.findIndex((s) => s.id === section.id);
+  const prev = idx > 0 ? list[idx - 1] : null;
+  const next = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
   $('bookPrev').disabled = !prev;
   $('bookNext').disabled = !next;
   $('bookPrev').dataset.sec = prev ? prev.id : '';
   $('bookNext').dataset.sec = next ? next.id : '';
   $('bookPageHint').textContent = section.kind === 'chapter'
-    ? '第 ' + section.num + ' 章 / 共 ' + (bookState.manifest.sections.filter((s) => s.kind === 'chapter').length) + ' 章'
+    ? '第 ' + section.num + ' 章 / 共 ' + list.filter((s) => s.kind === 'chapter').length + ' 章'
     : (section.kind === 'appendix' ? '附录 ' + (section.letter || '') : '卷首');
+  const pdfBtn = $('bookPdf');
+  if (pdfBtn) pdfBtn.style.display = book.pdf ? '' : 'none';
   $('bookScroll').scrollTop = 0;
   renderBookToc($('bookSearch') ? $('bookSearch').value : '');
   renderBookRelated(section);
   updateBookProgress();
-  if (anchorLabel) setTimeout(() => bookScrollToLabel(anchorLabel), 90);
+  bookReader.mount(section, !!anchorLabel);
+  if (anchorLabel) bookScrollToLabel(anchorLabel);
 }
 
 function bookScrollToLabel(label) {
   const box = $('bookContent');
   if (!box || !label) return;
-  const labels = String(label).replace(/\s+/g, '');
+  const normalize = text => text.replace(/\s+/g, '').replace(/^练习/, '练').replace(/^结果填空/, '填');
+  const labels = normalize(String(label));
   const headings = [...box.querySelectorAll('.book-h')];
-  let target = headings.find((h) => h.textContent.replace(/\s+/g, '').includes(labels));
+  let target = headings.find(h => {
+    const text = normalize(h.textContent);
+    const i = text.indexOf(labels);
+    return i !== -1 && !(/\d$/.test(labels) && /\d/.test(text[i + labels.length] || ''));
+  });
 
   // 很多章的习题是「## 习题」下面的有序列表，而不是「### 习题 X-Y」标题。
   if (!target) {
@@ -3442,10 +3960,7 @@ function bookScrollToLabel(label) {
     target = headings.find((h) => norm.length > 1 && h.textContent.replace(/\s+/g, '').includes(norm));
   }
   if (!target) return;
-  const top = target.getBoundingClientRect().top - $('bookScroll').getBoundingClientRect().top - 18;
-  $('bookScroll').scrollTo({ top: Math.max(0, $('bookScroll').scrollTop + top), behavior: 'smooth' });
-  target.classList.add('book-hit');
-  setTimeout(() => target.classList.remove('book-hit'), 1800);
+  bookReader.jump(target);
 }
 
 function updateBookCurrent() {
@@ -3453,6 +3968,8 @@ function updateBookCurrent() {
   if (!title) return;
   const p = state.current;
   const open = $('bookCurrentOpen');
+  const host0 = $('bookCurrent');
+  if (host0) host0.style.display = '';
   if (!p) {
     title.textContent = '未选题';
     open.textContent = '打开对应章节';
@@ -3460,6 +3977,11 @@ function updateBookCurrent() {
     return;
   }
   const map = bookSectionForProblem(p);
+  const host = $('bookCurrent');
+  const targetSec = map ? bookFindSection(map.sectionId) : null;
+  const curBook = bookCurrentId();
+  const crossBook = !!(host && targetSec && targetSec.book && curBook && targetSec.book !== curBook);
+  if (host) host.style.display = crossBook ? 'none' : '';
   title.textContent = (p.label || p.id) + ' · ' + (p.title || '');
   if (map) {
     open.textContent = '打开对应章节';
@@ -3551,12 +4073,15 @@ function askBookSelection(kind) {
 }
 
 function bookBind() {
+  bookReader.init();
   document.querySelectorAll('#viewSwitch .view-tab').forEach((b) => {
     b.onclick = () => {
       if (b.dataset.view === 'book') openBookView();
       else if (b.dataset.view === 'stats') setView('stats');
+      else if (b.dataset.view === 'map') setView('map');
       else if (b.dataset.view === 'arena') setView('arena');
       else if (b.dataset.view === 'grammar') setView('grammar');
+      else if (b.dataset.view === 'exam') setView('exam');
       else setView('oj');
     };
   });
@@ -3725,7 +4250,7 @@ function renderStatsHeatmap() {
 function renderStatsDiff() {
   const root = $('statsDiff');
   if (!root) return;
-  const rows = [1, 2, 3, 4, 5].map((lv) => {
+  const rows = [1, 2, 3, 4, 5, 6, 7].map((lv) => {
     const all = state.problems.filter((p) => Number(p.difficulty || 2) === lv && (p.has_judge || (Array.isArray(p.tests) && p.tests.length > 0)));
     const ac = all.filter((p) => state.progress[p.id] && state.progress[p.id].status === 'AC').length;
     return { lv, all: all.length, ac, pct: all.length ? Math.round(ac / all.length * 100) : 0 };
@@ -3845,12 +4370,14 @@ async function toggleProblemHistory(pid) {
     return;
   }
   historyState.pid = pid;
+  workspace.pane(true);
   panel.classList.remove('hide');
   $('historyPanelCount').textContent = '读取中…';
   $('historyInlineList').innerHTML = '<div class="history-empty">正在读取提交记录…</div>';
   try {
     const r = await fetch('/api/submissions?problem=' + encodeURIComponent(pid) + '&limit=60', { cache: 'no-store' });
     const data = await r.json();
+    if (historyState.pid !== pid) return;
     historyState.items = data.items || [];
     $('historyPanelCount').textContent = `${data.total || 0} 次`;
     const list = $('historyInlineList');
@@ -3872,6 +4399,7 @@ async function toggleProblemHistory(pid) {
       btn.onclick = () => openSubmission(btn.dataset.sub);
     });
   } catch (e) {
+    if (historyState.pid !== pid) return;
     $('historyPanelCount').textContent = '读取失败';
     $('historyInlineList').innerHTML = '<div class="history-empty">提交记录读取失败。</div>';
   }
@@ -3898,7 +4426,7 @@ function statsReportMarkdown() {
     '',
     '| 指标 | 数值 |',
     '| --- | --- |',
-    '| 已通过题目 | ' + solvedIds.size + ' / 348 |',
+    '| 已通过题目 | ' + solvedIds.size + ' / ' + (state.problems.filter((p) => p.kind !== 'think' && p.kind !== 'reading').length || 0) + '（不含思考/阅读题） |',
     '| 正式提交 | ' + items.length + ' 次 |',
     '| AC 提交 | ' + acs + ' 次 |',
     '| AC 率 | ' + rate + '% |',
@@ -3910,7 +4438,7 @@ function statsReportMarkdown() {
     '| 难度 | 已通过 / 可判题 |',
     '| --- | --- |',
   ];
-  for (const lv of [1, 2, 3, 4, 5]) {
+  for (const lv of [1, 2, 3, 4, 5, 6, 7]) {
     const all = state.problems.filter((p) => Number(p.difficulty || 2) === lv && (p.has_judge || (Array.isArray(p.tests) && p.tests.length > 0)));
     const ac = all.filter((p) => state.progress[p.id] && state.progress[p.id].status === 'AC').length;
     lines.push(`| ${lv} ${DIFF_LABELS[lv]} | ${ac} / ${all.length} |`);
@@ -4008,19 +4536,34 @@ function bindStats() {
 async function selectProblem(id, push = true) {
   const meta = state.byId[id];
   if (!meta) return;
-  let detail = state.cache && state.cache[id];
-  if (!detail) {
-    const r = await fetch('/api/problem/' + encodeURIComponent(id));
-    if (!r.ok) { toast('题目读取失败'); return; }
-    detail = await r.json();
-    state.cache = state.cache || {};
-    state.cache[id] = detail;
+  const selection = ++state.selection;
+  if (state.current?.id === id) {
+    workspace.dismiss();
+    if (push && location.hash !== '#p=' + id) history.replaceState(null, '', '#p=' + id);
+    return;
   }
+  let detail = state.cache?.[id];
+  if (!detail) {
+    try {
+      const r = await fetch('/api/problem/' + encodeURIComponent(id));
+      if (!r.ok) throw new Error('题目读取失败');
+      detail = await r.json();
+      state.cache = state.cache || {};
+      state.cache[id] = detail;
+    } catch (e) {
+      if (selection === state.selection) toast('题目读取失败，请重试');
+      return;
+    }
+  }
+  if (selection !== state.selection) return;
+  state.problemView++;
   state.current = detail;
   aiResetForProblem(detail.id);
   updateBookCurrent();
   if (push && location.hash !== '#p=' + id) history.replaceState(null, '', '#p=' + id);
   renderProblem(detail);
+  workspace.selected(detail);
+  if (typeof gmRenderPractice === 'function') gmRenderPractice();
   if (!filtersActive()) {
     const gk = groupKeyOf(detail);
     if (!state.open[gk]) { state.open[gk] = true; }
@@ -4031,21 +4574,22 @@ async function selectProblem(id, push = true) {
   try { saved = localStorage.getItem('oj.code.' + id); } catch (e) { }
   setCode(saved != null ? saved : templateFor(detail));
 
-  $('selfInput').value = (detail.samples && detail.samples[0]) ? detail.samples[0].in : '';
+  $('selfInput').value = workspace.restoreInput(detail);
   resetConsole();
   resetResult();
+  aiUpdateContext();
   historyState.pid = '';
   historyState.items = [];
   if ($('historyPanel')) $('historyPanel').classList.add('hide');
   const hasJudge = (detail.test_count || 0) > 0;
-  $('btnSubmit').disabled = !hasJudge;
+  setJudgeActivity(state.busy);
   const readonly = detail.kind === 'reading' || detail.kind === 'think';
-  $('btnSubmit').style.opacity = readonly ? .45 : 1;
   $('editorHint').textContent = readonly ? '本题为阅读/思考题，无判题数据'
     : (hasJudge ? 'Ctrl+Enter 提交' : '本题暂无判题数据');
 }
 
 function setConsoleOut(text, cls) {
+  workspace.clearCheck();
   const el = $('consoleOut');
   el.textContent = text;
   el.className = 'console-out' + (cls ? ' ' + cls : '');
@@ -4056,14 +4600,42 @@ function setConsoleStatus(text) {
 }
 
 function updateInputLines() {
+  workspace.inputChanged();
   const v = $('selfInput').value;
   const n = v ? v.split('\n').length : 0;
   $('inputLines').textContent = n + ' 行';
 }
 
 function showConsole(on) {
-  $('consoleBox').classList.toggle('hide', !on);
-  $('btnSelf').textContent = on ? '收起控制台' : '控制台';
+  workspace.dock(on ? 'console' : '');
+  if (on) workspace.pane(true);
+}
+
+function useSample(index) {
+  const sample = state.current?.samples?.[index];
+  if (!sample) return;
+  showConsole(true);
+  $('samplePick').value = String(index);
+  $('selfInput').value = sample.in ?? '';
+  updateInputLines();
+  $('selfInput').focus();
+  toast('已填入样例 ' + (index + 1) + ' 的输入');
+}
+
+function setJudgeActivity(activity) {
+  state.busy = activity;
+  const p = state.current;
+  const canCode = p && p.mode !== 'fill';
+  $('btnSubmit').disabled = !!activity || !canCode || !(p.test_count > 0);
+  $('btnSubmit').textContent = activity === 'submit' ? '评测中…' : '提交评测';
+  for (const id of ['btnRun', 'btnConsoleRun']) {
+    $(id).disabled = !!activity || !canCode;
+    $(id).textContent = activity === 'run' ? '运行中…' : id === 'btnRun' ? '运行自测' : '运行';
+  }
+  $('btnFillSample').disabled = !p?.samples?.length;
+  for (const id of ['fillSubmit', 'fillReveal']) {
+    if ($(id)) $(id).disabled = !!activity;
+  }
 }
 
 function resetConsole() {
@@ -4074,7 +4646,10 @@ function resetConsole() {
   setConsoleOut('点「运行自测」后，程序输出会显示在这里', 'muted');
 }
 
-function resetResult() {  state.lastResult = null;
+function resetResult() {
+  state.lastResult = null;
+  state.lastResultCode = '';
+  state.lastResultKind = '';
   hideAiDebugSuggest();
   aiUpdateContext();
   $('verdict').textContent = state.current && (state.current.kind === 'reading' || state.current.kind === 'think') ? '阅读题' : '等待提交';
@@ -4082,7 +4657,6 @@ function resetResult() {  state.lastResult = null;
   $('resultSum').textContent = '';
   $('resultBody').innerHTML = '';
   $('resultPanel').classList.remove('expanded');
-  $('resultToggle').textContent = '展开';
 }
 
 function verdictClass(v) {
@@ -4096,12 +4670,82 @@ function verdictText(v) {
   }[v] || v;
 }
 
+function compareOutputs(expected, actual, mode) {
+  const normalize = (value) => {
+    const lf = value.replace(/\r\n?/g, '\n');
+    if (mode !== 'judge') return lf;
+    // 与 server.py 的 norm_out 一致。
+    return lf.split('\n').map((line) => line.replace(/[ \t]+$/, '')).join('\n').replace(/\n+$/, '');
+  };
+  const left = normalize(expected);
+  const right = normalize(actual);
+  if (left === right) return { status: 'same' };
+
+  // Python re 的 `\s` 也包含 U+001C 至 U+001F，且排除 BOM。
+  const squash = (value) => value.replace(/[\u0009-\u000d\u001c-\u0020\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]/g, '');
+  const status = mode === 'judge' && squash(left) === squash(right) ? 'PE' : 'diff';
+  const a = left.split('\n');
+  const b = right.split('\n');
+  let line = 0;
+  while (line < a.length - 1 && line < b.length - 1 && a[line] === b[line]) line++;
+  const aLine = Array.from(a[line] ?? '');
+  const bLine = Array.from(b[line] ?? '');
+  let col = 0;
+  while (col < aLine.length && col < bLine.length && aLine[col] === bLine[col]) col++;
+  const excerpt = (chars, lines) => ({
+    before: (col > 22 ? '…' : '') + chars.slice(Math.max(0, col - 22), col).join(''),
+    char: chars[col] ?? (line < lines.length - 1 ? '\n' : null),
+    after: chars.slice(col + 1, col + 23).join('') + (chars.length > col + 23 ? '…' : ''),
+  });
+  return { status, line: line + 1, col: col + 1, left: excerpt(aLine, a), right: excerpt(bLine, b) };
+}
+
+function renderOutputComparison() {
+  const mode = $('outputCompareMode').value;
+  const result = compareOutputs($('outputExpected').value, $('outputActual').value, mode);
+  const status = $('outputCompareSummary');
+  $('outputCompareResult').hidden = false;
+  $('outputCompareDetail').hidden = result.status === 'same';
+  if (result.status === 'same') {
+    status.textContent = mode === 'judge' ? '按 OJ 规则，两份输出一致。' : '两份输出逐字符一致。';
+    return;
+  }
+  const position = '第 ' + result.line + ' 行，第 ' + result.col + ' 列';
+  const prefix = result.status === 'PE' ? 'PE · 空白格式不同' : '输出有差异';
+  status.textContent = prefix + '。第一处差异在' + position + '。';
+  const visible = (text) => text.replace(/ /g, '·').replace(/\t/g, '⇥').replace(/\n/g, '↵');
+  for (const [id, excerpt] of [['outputCompareLeft', result.left], ['outputCompareRight', result.right]]) {
+    const mark = document.createElement('mark');
+    mark.textContent = excerpt.char === null ? '⟨结束⟩' : visible(excerpt.char);
+    $(id).replaceChildren(visible(excerpt.before), mark, visible(excerpt.after));
+  }
+}
+
+function openOutputComparison(testCase) {
+  if (testCase) {
+    $('outputExpected').value = testCase.expected;
+    $('outputActual').value = testCase.actual;
+    $('outputCompareMode').value = 'judge';
+    renderOutputComparison();
+  }
+  $('outputCompare').showModal();
+}
+
 function showResult(res, kind) {
   state.lastResult = res;
   aiUpdateContext();
   const v = res.verdict || 'none';
-  $('verdict').textContent = verdictText(v);
-  $('verdict').className = 'verdict ' + verdictClass(v);
+  const vEl = $('verdict');
+  vEl.textContent = verdictText(v);
+  vEl.className = 'verdict ' + verdictClass(v);
+  fxReplay(vEl, 'fx-pop');
+  const rp = $('resultPanel');
+  if (rp) {
+    rp.classList.remove('fx-glow-ok', 'fx-glow-bad');
+    void rp.offsetWidth;
+    if (v === 'AC') rp.classList.add('fx-glow-ok');
+    else if (v !== 'none' && v !== 'OK' && v !== 'NO_TEST') rp.classList.add('fx-glow-bad');
+  }
 
   if (kind === 'self') {
     $('resultSum').innerHTML = `运行完成 · 用时 <b>${res.time || 0}</b> ms`;
@@ -4127,10 +4771,13 @@ function showResult(res, kind) {
   $('resultSum').innerHTML = `通过 <b>${acn}</b> / <b>${cases.length}</b> · 总用时 <b>${res.time || 0}</b> ms`;
   let html = `<div class="case-strip">`;
   for (const c of cases) {
-    html += `<div class="case-pill ${c.status}" data-case="${c.index}"><span class="cd"></span>#${c.index} ${c.status} <span style="color:#98a39d">${c.time}ms</span></div>`;
+    html += `<div class="case-pill ${c.status}" data-case="${c.index}"><span class="cd"></span>#${c.index} ${c.status} <span class="case-time">${c.time}ms</span></div>`;
   }
   html += '</div><div id="caseDetail"></div>';
   $('resultBody').innerHTML = html;
+  $('resultBody').querySelectorAll('.case-pill').forEach((el, i) => {
+    if (i < 24) el.style.setProperty('--i', i);
+  });
 
   const pills = $('resultBody').querySelectorAll('.case-pill');
   const showCase = (idx) => {
@@ -4144,29 +4791,38 @@ function showResult(res, kind) {
     if (c.stderr) d += `<div class="row"><h5>stderr</h5><pre class="err">${esc(c.stderr)}</pre></div>`;
     if (!d) d = '<div class="row"><h5>说明</h5><pre>该用例已通过。</pre></div>';
     $('caseDetail').innerHTML = `<div class="detail">${d}</div>`;
+    if (typeof c.expected === 'string' && typeof c.actual === 'string') {
+      const compare = document.createElement('button');
+      compare.type = 'button';
+      compare.className = 'btn ghost case-compare';
+      compare.textContent = '对比输出';
+      compare.onclick = () => openOutputComparison(c);
+      $('caseDetail').prepend(compare);
+    }
   };
   pills.forEach((el) => { el.onclick = () => showCase(Number(el.dataset.case)); });
   const firstBad = cases.find((c) => c.status !== 'AC');
   if (firstBad) showCase(firstBad.index);
   else if (cases.length) showCase(cases[0].index);
-  expandResult(v !== 'AC');
+  expandResult(true);
 }
 
 function expandResult(on) {
-  $('resultPanel').classList.toggle('expanded', !!on);
-  $('resultToggle').textContent = on ? '收起' : '展开';
+  workspace.dock(on ? 'result' : '');
+  if (on) workspace.pane(true);
 }
 
 async function submit() {
   if (state.busy || !state.current) return;
   const p = state.current;
+  if (p.mode === 'fill') { toast('本题是结果填空题，请直接提交答案'); submitFill(false); return; }
   if (!(p.test_count > 0)) { toast(p.kind === 'reading' || p.kind === 'think' ? '本题为阅读/思考题，无需提交' : '本题暂无判题数据'); return; }
   const code = $('code').value;
   if (!code.trim()) { toast('代码是空的'); return; }
   const wasAC = !!(state.progress[p.id] && state.progress[p.id].status === 'AC');
-  state.busy = true;
+  const view = state.problemView;
+  setJudgeActivity('submit');
   hideAiDebugSuggest();
-  $('btnSubmit').disabled = true;
   $('verdict').textContent = '评测中…';
   $('verdict').className = 'verdict none';
   $('resultSum').textContent = '正在调用本机 g++ 编译并运行全部用例';
@@ -4179,36 +4835,45 @@ async function submit() {
       body: JSON.stringify({ id: p.id, code }),
     });
     const res = await r.json();
-    if (res.error) { toast(res.error); resetResult(); return; }
-    showResult(res, 'submit');
+    if (!r.ok || res.error) throw new Error(res.error || '请重试');
+    if (state.problemView === view) {
+      state.lastResultCode = code;
+      state.lastResultKind = 'submit';
+      showResult(res, 'submit');
+      maybeShowDebugSuggest('submit', res);
+    }
     statsState.loaded = false;
-    if ($('historyPanel') && !$('historyPanel').classList.contains('hide')) {
+    if (state.problemView === view && !$('historyPanel').classList.contains('hide')) {
       historyState.pid = '';
       toggleProblemHistory(p.id);
     }
     await refreshProgress();
+    syncHeadStatus(state.current);
     rpgAfterSubmit(p, res, wasAC);
     if (typeof arenaOnSubmit === 'function') arenaOnSubmit(p, res);
-    maybeShowDebugSuggest('submit', res);
   } catch (e) {
-    toast('请求失败：' + e.message);
+    if (state.problemView === view) {
+      resetResult();
+      $('verdict').textContent = '评测请求失败';
+      $('resultSum').textContent = e.message;
+      expandResult(true);
+    }
   } finally {
-    state.busy = false;
-    $('btnSubmit').disabled = false;
+    setJudgeActivity('');
   }
 }
 
 async function selfRun() {
   if (state.busy || !state.current) return;
   const p = state.current;
+  if (p.mode === 'fill') { toast('本题是结果填空题，不需要运行代码'); return; }
   const code = $('code').value;
   if (!code.trim()) { toast('代码是空的'); return; }
   const input = $('selfInput').value;
   showConsole(true);
-  state.busy = true;
+  const view = state.problemView;
+  setJudgeActivity('run');
   hideAiDebugSuggest();
-  $('btnRun').disabled = true;
-  $('btnRun').textContent = '运行中…';
   setConsoleStatus('编译并运行中…');
   setConsoleOut('正在调用本机 g++ 编译，然后用左边的输入跑一遍…', 'muted');
   try {
@@ -4218,13 +4883,16 @@ async function selfRun() {
       body: JSON.stringify({ id: p.id, code, input }),
     });
     const res = await r.json();
-    if (res.error) {
+    if (state.problemView !== view) return;
+    if (!r.ok || res.error) {
       setConsoleStatus('运行失败');
       setConsoleOut(res.error, 'err');
       toast(res.error);
       hideAiDebugSuggest();
       return;
     }
+    state.lastResultCode = code;
+    state.lastResultKind = 'self';
     if (res.verdict === 'CE') {
       setConsoleStatus('编译错误');
       setConsoleOut(res.message || '编译失败', 'err');
@@ -4246,15 +4914,16 @@ async function selfRun() {
     if (!out) out = '(程序没有输出)';
     if (c.stderr) out += '\n\n[stderr]\n' + c.stderr;
     setConsoleOut(out, st === 'OK' ? '' : 'err');
+    if (st === 'OK') workspace.checkSample(p, input, c.actual || '');
     state.lastResult = res;
     aiUpdateContext();
   } catch (e) {
-    setConsoleStatus('请求失败');
-    setConsoleOut('请求失败：' + e.message, 'err');
+    if (state.problemView === view) {
+      setConsoleStatus('请求失败');
+      setConsoleOut('请求失败：' + e.message, 'err');
+    }
   } finally {
-    state.busy = false;
-    $('btnRun').disabled = false;
-    $('btnRun').textContent = '运行自测';
+    setJudgeActivity('');
   }
 }
 
@@ -4269,31 +4938,38 @@ async function refreshProgress() {
 }
 
 function bind() {
+  $('outputCompareOpen').onclick = () => openOutputComparison();
+  $('outputCompareRun').onclick = renderOutputComparison;
+  $('outputCompareClear').onclick = () => {
+    $('outputExpected').value = $('outputActual').value = '';
+    $('outputCompareResult').hidden = true;
+    $('outputExpected').focus();
+  };
+  for (const id of ['outputExpected', 'outputActual', 'outputCompareMode']) {
+    $(id).addEventListener('input', () => { $('outputCompareResult').hidden = true; });
+  }
+  $('outputCompare').addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.key === 'Escape') e.stopPropagation();
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      renderOutputComparison();
+    }
+  });
+
   $('searchInput').addEventListener('input', (e) => {
     state.q = e.target.value;
     $('clearSearch').style.display = state.q ? 'block' : 'none';
     renderSidebar();
   });
+  $('problemFiltersReset').onclick = () => { clearProblemFilters(); renderSidebar(); $('searchInput').focus(); };
   $('clearSearch').onclick = () => {
     $('searchInput').value = '';
     state.q = '';
     $('clearSearch').style.display = 'none';
     renderSidebar();
   };
-  $('filterChips').addEventListener('click', (e) => {
-    const b = e.target.closest('.chip');
-    if (!b) return;
-    state.filter = b.dataset.filter;
-    document.querySelectorAll('#filterChips .chip').forEach((c) => c.classList.toggle('on', c === b));
-    renderSidebar();
-  });
-  $('sortSeg').addEventListener('click', (e) => {
-    const b = e.target.closest('.seg-btn');
-    if (!b) return;
-    state.sort = b.dataset.sort;
-    document.querySelectorAll('#sortSeg .seg-btn').forEach((x) => x.classList.toggle('on', x === b));
-    renderSidebar();
-  });
+  $('filterChips').onchange = e => { state.filter = e.target.value; renderSidebar(); };
+  $('sortSeg').onchange = e => { state.sort = e.target.value; renderSidebar(); };
   if ($('btnDaily')) $('btnDaily').onclick = openDailyProblem;
   if ($('btnRandom')) $('btnRandom').onclick = openRandomProblem;
 
@@ -4303,20 +4979,11 @@ function bind() {
   $('btnRun').onclick = selfRun;
   $('btnConsoleRun').onclick = selfRun;
   $('btnSelf').onclick = () => {
-    const box = $('consoleBox');
-    box.classList.toggle('hide');
-    const open = !box.classList.contains('hide');
-    $('btnSelf').textContent = open ? '收起控制台' : '控制台';
+    const open = $('consoleBox').classList.contains('hide');
+    showConsole(open);
     if (open) $('selfInput').focus();
   };
-  $('btnFillSample').onclick = () => {
-    if (state.current && state.current.samples && state.current.samples[0]) {
-      $('selfInput').value = state.current.samples[0].in;
-      updateInputLines();
-      $('selfInput').focus();
-      toast('已填入样例输入');
-    } else toast('本题没有样例');
-  };
+  $('btnFillSample').onclick = () => useSample(Number($('samplePick').value));
   $('btnClearInput').onclick = () => {
     $('selfInput').value = '';
     updateInputLines();
@@ -4330,13 +4997,19 @@ function bind() {
   $('btnScrollTop').onclick = () => { $('selfInput').scrollTop = 0; };
   $('selfInput').addEventListener('input', updateInputLines);
   updateInputLines();
-  $('btnTemplate').onclick = () => { setCode(TEMPLATE); toast('已插入基础模板'); };
+  $('btnTemplate').onclick = () => {
+    const draft = $('code').value;
+    if (draft.trim() && draft !== TEMPLATE && !confirm('用基础模板替换当前代码？')) return;
+    setCode(TEMPLATE);
+    $('code').focus();
+    toast('已载入基础模板');
+  };
   $('btnImport').onclick = () => $('fileInput').click();
   $('btnSaveCode').onclick = saveCodeFile;
   $('fileInput').onchange = (e) => {
     const f = e.target.files && e.target.files[0];
     e.target.value = '';
-    importCodeFile(f, true);
+    importCodeFile(f);
   };
   const editorWrap = document.querySelector('.editor-wrap');
   if (editorWrap) {
@@ -4351,33 +5024,49 @@ function bind() {
       stop(e);
       editorWrap.classList.remove('dragging');
       const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-      importCodeFile(f, false);
+      importCodeFile(f);
     });
   }
   $('btnResetCode').onclick = () => {
-    if (!state.current) return;
-    setCode(templateFor(state.current));
+    if (!$('code').value.trim() || !confirm('清空当前代码？')) return;
+    setCode('');
+    $('code').focus();
     toast('已清空代码');
   };
   $('resultHead').onclick = () => expandResult(!$('resultPanel').classList.contains('expanded'));
-  $('btnRun').onclick = selfRun;
+  setJudgeActivity('');
 
   $('resetProgress').onclick = async () => {
     if (!confirm('确定清空本机的做题记录吗？（代码草稿保留）')) return;
-    await fetch('/api/progress/reset', { method: 'POST' });
-    state.progress = {};
-    updateProgressBar();
-    renderSidebar();
-    toast('进度已清空');
+    const button = $('resetProgress');
+    button.disabled = true;
+    try {
+      const response = await fetch('/api/progress/reset', { method: 'POST' });
+      if (!response.ok) throw new Error('重置失败');
+      await refreshProgress();
+      syncHeadStatus(state.current);
+      await loadStats(true);
+      toast('进度已清空');
+    } catch (e) {
+      toast('进度重置失败，请重试');
+    } finally {
+      button.disabled = false;
+    }
   };
 
   document.addEventListener('keydown', (e) => {
+    if (currentView !== 'oj' || e.defaultPrevented || e.repeat || e.isComposing) return;
+    if (e.target.closest('dialog, [role="dialog"], #problemBank, #themePanel') ||
+        document.querySelector('.layout .main').inert) return;
     if (e.ctrlKey && e.shiftKey && (e.key === 's' || e.key === 'S')) {
       e.preventDefault();
       saveCodeFile();
       return;
     }
-    if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); submit(); }
+    if (e.ctrlKey && e.key === 'Enter') {
+      e.preventDefault();
+      if (state.current && state.current.mode === 'fill') submitFill(false); else submit();
+    }
     if (e.ctrlKey && (e.key === 's' || e.key === 'S')) { e.preventDefault(); selfRun(); }
   });
 
@@ -4390,6 +5079,7 @@ function bind() {
   aiDebugBind();
   bookBind();
   rpgBind();
+  if (typeof mapBind === 'function') mapBind();
   bindStats();
 }
 
@@ -4416,9 +5106,13 @@ async function boot() {
   renderSidebar();
   const m = location.hash.match(/#p=([\w-]+)/);
   if (m && state.byId[m[1]]) selectProblem(m[1], false);
-  else if (state.problems.length) selectProblem(state.problems[0].id, false);
+  else if (state.problems.length) {
+    const last = workspace.lastProblem();
+    selectProblem(state.byId[last]?.id || state.problems[0].id, false);
+  }
   if (typeof arenaAfterData === 'function') arenaAfterData();
   if (typeof grammarAfterData === 'function') grammarAfterData();
+  if (typeof mapAfterData === 'function') mapAfterData();
   bookLoadManifest().catch(() => {});
 }
 

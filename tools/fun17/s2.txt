@@ -1,0 +1,341 @@
+[[PAGE 1]]
+The 17th UESTC Fun Programming Contest Round 2                   参考题解
+
+
+A. No More, Only Three per Hour
+
+  按输入顺序模拟。用h 记录当前小时，cnt 记录当前小时内内容恰好为laizhiniukeniang 的
+消息数。由于hi 单调不降，当hi̸ = h 时，令h ←hi 且cnt ←0。
+   只有内容与laizhiniukeniang 完全相同的消息才计数；匹配区分大小写，且不能有多余字符。
+对这样的消息，先把cnt 加一，再按cnt 回复：
+
+ • cnt ≤3：回复photo；
+
+ • cnt = 4：回复meiyoula；
+
+ • cnt ≥5：回复none。
+
+其余消息不计入cnt，一律回复none。最后按输入顺序输出每条消息的编号和回复。
+                                P
+  输入总长度可达2 × 106，建议使用较快的读入方式。时间复杂度O(n +  |si|)，额外空间复杂
+度O(1)。
+
+
+
+
+
+                                               1
+
+[[PAGE 2]]
+The 17th UESTC Fun Programming Contest Round 2                   参考题解
+
+
+B. Alice and the Dolls
+
+  设第i 个娃娃在k 次操作中被选中xi 次。每次被选中时高度+1，未被选中时高度−1，因此
+总变化量为
+                                  di = bi −ai = xi −(k −xi) = 2xi −k.
+
+反解得
+                                                      di + k
+                                             xi =           .
+                                             2
+于是只需对每个娃娃检查：
+
+ • di + k 是偶数；
+
+ • 0 ≤xi ≤k。
+
+若所有娃娃都满足，输出YES，否则输出NO。
+  条件也是充分的：第j 次操作选择所有满足xi ≥j 的娃娃，则第i 个娃娃恰好被选中xi 次。
+每次操作可以选择任意子集，因此不同娃娃之间没有额外约束。
+     di 的绝对值可达2 × 109，需要使用64 位整数。总时间复杂度O(P n)。
+
+
+
+
+
+                                               2
+
+[[PAGE 3]]
+The 17th UESTC Fun Programming Contest Round 2                   参考题解
+
+
+C. Frogs Are Afraid at Night
+
+   按列xi 排序后，只需考虑纵坐标y1, . . . , yn。设第i 只青蛙最终停在高度hi。青蛙只能向y 减小
+的方向跳，所以hi ≤yi；相邻两列的高度差不能超过1，所以|hi −hi+1| ≤1。总消耗为P(yi −hi)，
+因此应让每个hi 在可行范围内尽量大。
+  从左到右令hi ←min(hi, hi−1 + 1)，再从右到左令hi ←min(hi, hi+1 + 1)。两遍扫描后
+
+                                       hi = min  yj + |i −j|  .
+                                      1≤j≤n
+
+对于任意可行方案，由相邻差不超过1 可得hi ≤yj + |i −j|，所以上式给出的就是每个位置能取到
+的最大高度。它同时满足所有约束，故总消耗P(yi −hi) 最小。
+  排序复杂度O(n log n)，两遍扫描O(n)，总复杂度O(n log n)，空间复杂度O(n)。
+   拓展. 若把相邻列换成树上的边，约束变为|hu −hv| ≤1。链上的两遍扫描对应树上先从儿子
+到父亲、再从父亲到儿子的两次DFS。
+
+
+
+
+
+                                               3
+
+[[PAGE 4]]
+ The 17th UESTC Fun Programming Contest Round 2                   参考题解
+
+
+ D. Slacking Off with Git
+
+   本题只需按非样例参数实现：n = 600，m = 40，k = 20。样例参数不同，题目说明无需处理。
+ 程序根据第一行是alice 还是bob 分别执行发送和接收流程。
+
+   把s 分成20 组，每组30 个字符；每组传递消息中的两个字母。字母a 到z 对应0 到25，组
+内下标也从0 开始。设某组要传递的两个整数为a, b ∈[0, 25]，Alice 至多修改该组的一个位置：
+
+  • 若b > 0：把组内下标为a 的字符循环增加b；
+
+  • 若b = 0 且a > 0：把组内下标为26 的字符循环增加a；
+
+  • 若a = b = 0：不修改。
+
+“循环增加d”指把字符改为(c + d) mod 26 对应的字母；组内下标27 到29 不使用。
+    Bob 比较s 与t，在每组中找到被修改的位置p 和增加量d = (tp −sp +26) mod 26。若p ≤25，
+ 还原为(a, b) = (p, d)；若p = 26，还原为(d, 0)；若没有修改，还原为(0, 0)。
+
+  三种情况不会混淆：前两种情况的d 都在1 到25 之间，必然产生实际修改，且可按位置是否
+ 为26 区分；第三种情况没有修改。每组至多修改一个字符，总共至多20 ≤k 个，所有字符仍为小
+ 写字母。时间复杂度O(n + m)。
+
+
+
+
+
+                                                4
+
+[[PAGE 5]]
+The 17th UESTC Fun Programming Contest Round 2                   参考题解
+
+
+E. Pensive Xiao Zhou
+
+  需要把n 个二元组(ai, bi) 排到第1 到n 天，最小化
+
+                             max  apj + j bpj  .
+                                    1≤j≤n
+
+二分答案X，判断是否存在排列使所有ai + jbi ≤X。
+  固定X 后，每个二元组可放的天数是一个区间：
+
+ • bi > 0：j ≤⌊(X −ai)/bi⌋，可用前缀[1, ri]；
+
+ • bi < 0：j ≥⌈(X −ai)/bi⌉，可用后缀[li, n]；
+
+ • bi = 0：若ai ≤X 则每天可放，否则无解。
+
+把bi = 0 且ai ≤X 的二元组归入前缀组（令ri = n）。设前缀组为P，后缀组为S，则|P|+|S| = n。
+  X 可行的充要条件是
+                                    ∀t,   {i ∈P  : ri ≤t} ≤t,
+
+                                    ∀t,   {i ∈S : li ≥t} ≤n −t + 1.
+
+必要性：截止日不超过t 的前缀任务必须占用前t 天；最早可用日不小于t 的后缀任务必须占用后
+n −t + 1 天。
+  充分性：把P 按ri 从小到大放进最前面的|P| 天，把S 按li 从大到小放进最后面的|S| 天。
+第一条条件保证P 中每个任务都在截止日前完成，第二条条件保证S 中每个任务都在最早可用日
+之后安排；又因为|P| + |S| = n，两段天数恰好不重叠。
+   二分区间取[−1018, 1018]，答案在64 位整数范围内。每次检查O(n)，总复杂度O(n log V )，其
+中V ≈2 × 1014，约50 次检查。实现时注意bi < 0 时除法的取整方向。
+
+
+
+
+
+                                               5
+
+[[PAGE 6]]
+The 17th UESTC Fun Programming Contest Round 2                   参考题解
+
+
+F. Kamui
+
+  记                   
+                                                                        k,   pi = 0,
+                                             di =
+                                                                       x,   pi = 1,
+
+为在时刻i 使用神威的持续时间。定义dpq(i) 为：从时刻i 开始，在双方都能行动、玩家未处于虚
+化且神威已冷却的前提下，至多使用q 次神威，到时刻n 能造成的最大伤害；i > n 时dpq(i) = 0。
+  在时刻i 有三种选择。
+
+    1. 不使用神威。玩家被机器人命中，双方在时刻i + t 恢复：
+
+                                         dpq(i) ≥dpq(i + t).
+
+    2. 使用神威并攻击。虚化覆盖[i, i+di −1]，令Ri = min(n, i+di −1)。玩家可在任意j ∈[i, Ri]
+攻击，造成aj 伤害，随后双方在j + t 恢复：
+
+                                 dpq(i) ≥max  aj + dpq−1(j + t)  .
+                                        i≤j≤Ri
+
+    3. 使用神威但不攻击。虚化在时刻i + di 结束。若di ≥c，神威已冷却，下一次决策在i + di；
+若di < c，玩家会在i + di 被命中，下一次决策在i + di + t。令
+                    
+                                                                           i + di,       di ≥c,
+                                Ei =
+                                                                           i + di + t,   di < c,
+
+则
+                                         dpq(i) ≥dpq−1(Ei).
+
+  合并得
+                 dpq(i) = max dpq(i + t), i≤j≤Ri{ajmax   + dpq−1(j + t)}, dpq−1(Ei)  .
+
+  由于c ≤t，上述三种转移到达下一决策时刻时神威都已冷却，因此状态定义自洽。答案是使
+dpq(1) ≥m 的最小q；若q ≤⌈n/c⌉都不行，输出−1。
+  直接枚举j 的复杂度为O(n2Q)，其中Q = ⌈n/c⌉。注意攻击转移只依赖本层固定的数组
+
+                                wj = aj + dpq−1(j + t),
+
+它要求在长度k 或x 的滑动窗口内取最大值：pi = 0 时窗口为[i, i+k −1]，pi = 1 时为[i, i+x−1]。
+下面给出两种实现：multiset 维护窗口（单层O(n log n)）与单调队列维护窗口（单层O(n)）。
+
+
+
+
+
+                                               6
+
+[[PAGE 7]]
+The 17th UESTC Fun Programming Contest Round 2                   参考题解
+
+
+参考代码1：multiset（O(nQ log n)）
+
+ #include <bits/stdc++.h>
+ using namespace std;
+ using ll = long long;
+
+
+ int main() {
+     ios::sync_with_stdio(false);
+     cin.tie(nullptr);
+     int n, k, x, t, c;
+     ll m;
+     cin >> n >> m >> k >> x >> t >> c;
+     vector<ll> a(n + 1);
+     for (int i = 1; i <= n; ++i) cin >> a[i];
+     string p;
+     cin >> p;
+
+
+     int S = n + x + t + 9;
+     vector<ll> f(S + 1, 0), g(S + 1, 0), w(n + 2, 0);
+     int Q = (n + c - 1) / c;
+
+
+     for (int q = 1; q <= Q; ++q) {
+         fill(g.begin(), g.end(), 0);
+         for (int i = 1; i <= n; ++i) w[i] = a[i] + f[i + t];
+
+
+         multiset<ll> u, v;  // windows of length k and x
+         for (int i = n; i >= 1; --i) {
+             u.insert(w[i]);
+             v.insert(w[i]);
+             if (i + k <= n) u.erase(u.find(w[i + k]));
+             if (i + x <= n) v.erase(v.find(w[i + x]));
+
+
+             int d = (p[i - 1] == '1' ? x : k);
+             g[i] = g[i + t];  // do not use the shield
+             if (p[i - 1] == '0') g[i] = max(g[i], *u.rbegin());
+             else g[i] = max(g[i], *v.rbegin());
+             int j = i + d + (d < c ? t : 0);
+             g[i] = max(g[i], f[j]);  // use the shield, do not attack
+         }
+
+
+         if (g[1] >= m) {
+             cout << q << '\n';
+             return 0;
+         }
+         f.swap(g);
+     }
+     cout << -1 << '\n';
+ }
+
+
+
+
+
+                                               7
+
+[[PAGE 8]]
+The 17th UESTC Fun Programming Contest Round 2                   参考题解
+
+
+参考代码2：单调队列（O(nQ)）
+
+ #include <bits/stdc++.h>
+ using namespace std;
+ using ll = long long;
+
+
+ int main() {
+     ios::sync_with_stdio(false);
+     cin.tie(nullptr);
+     int n, k, x, t, c;
+     ll m;
+     cin >> n >> m >> k >> x >> t >> c;
+     vector<ll> a(n + 1);
+     for (int i = 1; i <= n; ++i) cin >> a[i];
+     string p;
+     cin >> p;
+
+
+     int S = n + x + t + 9;
+     vector<ll> f(S + 1, 0), g(S + 1, 0), w(n + 2, 0);
+     int Q = (n + c - 1) / c;
+
+
+     for (int q = 1; q <= Q; ++q) {
+         fill(g.begin(), g.end(), 0);
+         for (int i = 1; i <= n; ++i) w[i] = a[i] + f[i + t];
+
+
+         deque<pair<int, ll>> u, v;   // windows of length k and x
+         for (int i = n; i >= 1; --i) {
+             while (!u.empty() && u.front().first >= i + k) u.pop_front();
+             while (!v.empty() && v.front().first >= i + x) v.pop_front();
+             while (!u.empty() && u.back().second <= w[i]) u.pop_back();
+             while (!v.empty() && v.back().second <= w[i]) v.pop_back();
+             u.push_back({i, w[i]});
+             v.push_back({i, w[i]});
+
+
+             int d = (p[i - 1] == '1' ? x : k);
+             g[i] = g[i + t];  // do not use the shield
+             g[i] = max(g[i], (p[i - 1] == '0' ? u.front().second
+                                                : v.front().second));
+             int j = i + d + (d < c ? t : 0);
+             g[i] = max(g[i], f[j]);  // use the shield, do not attack
+         }
+
+
+         if (g[1] >= m) {
+             cout << q << '\n';
+             return 0;
+         }
+         f.swap(g);
+     }
+     cout << -1 << '\n';
+ }
+
+
+
+
+
+                                               8

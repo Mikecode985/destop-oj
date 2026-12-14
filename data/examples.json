@@ -1,0 +1,4106 @@
+[
+ {
+  "id": "ex-01-01",
+  "kind": "example",
+  "chapter": 1,
+  "chapter_title": "从\"会语法\"到\"能做题\"",
+  "label": "例题 1-1",
+  "title": "求和会不会溢出",
+  "difficulty": 2,
+  "statement_md": "输入 n 个整数，输出它们的和。",
+  "input_md": "第一行一个整数 n（1 ≤ n ≤ 10^5）；第二行 n 个整数 a[i]（|a[i]| ≤ 10^9）。",
+  "output_md": "一行一个整数，表示这 n 个数的和。",
+  "constraints_md": "1 ≤ n ≤ 10^5，|a[i]| ≤ 10^9。注意：n 个 10^9 相加最大约 10^14，**`int` 装不下**。",
+  "samples": [
+   {
+    "in": "3\n1000000000 1000000000 1000000000",
+    "out": "3000000000"
+   }
+  ],
+  "tests": [
+   {
+    "in": "3\n1000000000 1000000000 1000000000",
+    "out": "3000000000"
+   },
+   {
+    "in": "1\n-1000000000",
+    "out": "-1000000000"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch01_ex3.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    long long sum = 0;              // 10^14 量级，必须用 long long\n    for (int i = 1; i <= n; i++) {\n        long long x;\n        cin >> x;\n        sum += x;\n    }\n    cout << sum << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 1-1",
+  "solution": "solutions/ex-01-01.cpp",
+  "solution_name": "ch01_ex3.cpp"
+ },
+ {
+  "id": "ex-02-01",
+  "kind": "example",
+  "chapter": 2,
+  "chapter_title": "C++ 基础补课",
+  "label": "例题 2-1",
+  "title": "地铁客流与票价总额（先转类型，再相乘）",
+  "difficulty": 2,
+  "statement_md": "贵阳地铁某站连续 n 天的进站客流是 a[1] 到 a[n]（单位：人次），简化的平均票价是 p 元/人次。求 n 天的总票款，以及单日最高客流。",
+  "input_md": "第一行两个整数 n 和 p。第二行 n 个整数 a[i]。",
+  "output_md": "第一行总票款，第二行单日最高客流。",
+  "constraints_md": "1 ≤ n ≤ 10^5，1 ≤ a[i] ≤ 10^5，1 ≤ p ≤ 10^4。",
+  "samples": [
+   {
+    "in": "5 4\n120 300 260 410 390",
+    "out": "5920\n410"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5 4\n120 300 260 410 390",
+    "out": "5920\n410"
+   },
+   {
+    "in": "1 7\n88",
+    "out": "616\n88"
+   },
+   {
+    "in": "3 10000\n100000 100000 100000",
+    "out": "3000000000\n100000"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch02_ex1.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 100005;   // 多开 5 个，给写错的下标留余量\nint a[MAXN];               // 全局数组：空间大，而且自动清零\n\nint main() {\n    ios::sync_with_stdio(false);   // 关掉与 C 输入的同步\n    cin.tie(nullptr);              // 读入前不再刷新输出\n\n    int n;\n    long long p;                   // 票价也用 long long，防止以后改题面\n    cin >> n >> p;\n\n    long long total = 0;           // 总票款会到 10^14，int 装不下\n    int best = 0;                  // 单日最高客流\n\n    for (int i = 1; i <= n; i++) {\n        cin >> a[i];\n        total += (long long)a[i] * p;   // 先转 64 位，再相乘\n        if (a[i] > best) best = a[i];\n    }\n\n    cout << total << \"\\n\";\n    cout << best << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 2-1",
+  "solution": "solutions/ex-02-01.cpp",
+  "solution_name": "ch02_ex1.cpp"
+ },
+ {
+  "id": "ex-02-02",
+  "kind": "example",
+  "chapter": 2,
+  "chapter_title": "C++ 基础补课",
+  "label": "例题 2-2",
+  "title": "青云市集小吃按价格排序（结构体数组 + 手写排序）",
+  "difficulty": 2,
+  "statement_md": "青云市集有 m 个摊位，每个摊位只卖一种小吃。给出摊位名称和单价，按单价从低到高输出。",
+  "input_md": "第一行一个整数 m。接下来 m 行，每行一个不含空格的名称和一个整数价格。",
+  "output_md": "m 行，每行\"名称 价格\"，按价格升序排列。",
+  "constraints_md": "1 ≤ m ≤ 100，1 ≤ 价格 ≤ 1000，每个摊位的价格互不相同。",
+  "samples": [
+   {
+    "in": "6\n丝娃娃 18\n肠旺面 12\n烤脑花 25\n恋爱豆腐果 8\n牛肉粉 13\n酸汤鱼 68",
+    "out": "恋爱豆腐果 8\n肠旺面 12\n牛肉粉 13\n丝娃娃 18\n烤脑花 25\n酸汤鱼 68"
+   }
+  ],
+  "tests": [
+   {
+    "in": "6\n丝娃娃 18\n肠旺面 12\n烤脑花 25\n恋爱豆腐果 8\n牛肉粉 13\n酸汤鱼 68",
+    "out": "恋爱豆腐果 8\n肠旺面 12\n牛肉粉 13\n丝娃娃 18\n烤脑花 25\n酸汤鱼 68"
+   },
+   {
+    "in": "2\n酸汤鱼 68\n恋爱豆腐果 8",
+    "out": "恋爱豆腐果 8\n酸汤鱼 68"
+   },
+   {
+    "in": "1\n牛肉粉 13",
+    "out": "牛肉粉 13"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch02_ex2.cpp",
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Stall {\n    string name;   // 摊位名（不含空格）\n    int price;     // 单价\n};\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int m;\n    cin >> m;\n\n    const int MAXN = 105;\n    Stall a[MAXN];\n    for (int i = 1; i <= m; i++) {\n        cin >> a[i].name >> a[i].price;\n    }\n\n    // 选择排序：每轮挑出价格最低的摊位，换到当前位置\n    for (int i = 1; i <= m; i++) {\n        int best = i;\n        for (int j = i + 1; j <= m; j++) {\n            if (a[j].price < a[best].price) best = j;\n        }\n        if (best != i) {\n            Stall t = a[i];       // 结构体整体交换，三行不能省\n            a[i] = a[best];\n            a[best] = t;\n        }\n    }\n\n    for (int i = 1; i <= m; i++) {\n        cout << a[i].name << \" \" << a[i].price << \"\\n\";\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 2-2",
+  "solution": "solutions/ex-02-02.cpp",
+  "solution_name": "ch02_ex2.cpp"
+ },
+ {
+  "id": "ex-02-03",
+  "kind": "example",
+  "chapter": 2,
+  "chapter_title": "C++ 基础补课",
+  "label": "例题 2-3",
+  "title": "读入一整行带空格的地名（getline 的正确用法）",
+  "difficulty": 2,
+  "statement_md": "老周要整理配送点。输入 n 个地点名称，名称里可能有空格。请按输入顺序倒着输出。",
+  "input_md": "第一行一个整数 n。接下来 n 行，每行一个地点名称（可能含空格）。",
+  "output_md": "n 行，按输入倒序输出。",
+  "constraints_md": "1 ≤ n ≤ 100，每行不超过 50 个字符。",
+  "samples": [
+   {
+    "in": "3\n喷水池 地铁站\n青岩古镇 北门\n花溪公园 正门",
+    "out": "花溪公园 正门\n青岩古镇 北门\n喷水池 地铁站"
+   }
+  ],
+  "tests": [
+   {
+    "in": "3\n喷水池 地铁站\n青岩古镇 北门\n花溪公园 正门",
+    "out": "花溪公园 正门\n青岩古镇 北门\n喷水池 地铁站"
+   },
+   {
+    "in": "1\n贵阳北站",
+    "out": "贵阳北站"
+   },
+   {
+    "in": "2\n甲秀楼 南明河畔\n观山湖公园 西门",
+    "out": "观山湖公园 西门\n甲秀楼 南明河畔"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch02_ex3.cpp",
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    cin.ignore();                  // 吃掉 n 后面的换行，否则第一行读成空串\n\n    const int MAXN = 105;\n    string name[MAXN];\n    for (int i = 1; i <= n; i++) {\n        getline(cin, name[i]);     // 整行读入，空格原样保留\n    }\n\n    for (int i = n; i >= 1; i--) {\n        cout << name[i] << \"\\n\";\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 2-3",
+  "solution": "solutions/ex-02-03.cpp",
+  "solution_name": "ch02_ex3.cpp"
+ },
+ {
+  "id": "ex-03-01",
+  "kind": "example",
+  "chapter": 3,
+  "chapter_title": "STL 速成",
+  "label": "例题 3-1",
+  "title": "青云市集摊位排序与统计（vector + sort + 多关键字）",
+  "difficulty": 2,
+  "statement_md": "青云市集有 m 个摊位，给出摊位名称和单价。请按单价从低到高排序输出；单价相同时按名称的字典序排列。最后输出所有摊位的单价之和，以及\"平价摊位\"（单价不超过 20 元）的个数。",
+  "input_md": "第一行一个整数 m。接下来 m 行，每行一个不含空格的名称和一个整数单价。",
+  "output_md": "先输出 m 行排好序的\"名称 单价\"，再输出两行：`total 总价` 和 `cheap 个数`。",
+  "constraints_md": "1 ≤ m ≤ 10^5，1 ≤ 单价 ≤ 10^4，名称不含空格且长度不超过 20。",
+  "samples": [
+   {
+    "in": "6\n丝娃娃 18\n肠旺面 12\n烤脑花 25\n恋爱豆腐果 8\n牛肉粉 13\n酸汤鱼 68",
+    "out": "恋爱豆腐果 8\n肠旺面 12\n牛肉粉 13\n丝娃娃 18\n烤脑花 25\n酸汤鱼 68\ntotal 144\ncheap 4"
+   }
+  ],
+  "tests": [
+   {
+    "in": "6\n丝娃娃 18\n肠旺面 12\n烤脑花 25\n恋爱豆腐果 8\n牛肉粉 13\n酸汤鱼 68",
+    "out": "恋爱豆腐果 8\n肠旺面 12\n牛肉粉 13\n丝娃娃 18\n烤脑花 25\n酸汤鱼 68\ntotal 144\ncheap 4"
+   },
+   {
+    "in": "1\n牛肉粉 13",
+    "out": "牛肉粉 13\ntotal 13\ncheap 1"
+   },
+   {
+    "in": "2\n酸汤鱼 68\n恋爱豆腐果 8",
+    "out": "恋爱豆腐果 8\n酸汤鱼 68\ntotal 76\ncheap 1"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch03_ex1.cpp",
+    "code": "#include <iostream>\n#include <algorithm>\n#include <string>\n#include <vector>\nusing namespace std;\n\nstruct Stall {\n    string name;   // 摊位名\n    int price;     // 单价\n};\n\nbool cmp(const Stall &a, const Stall &b) {\n    if (a.price != b.price) return a.price < b.price;   // 第一关键字：价格\n    return a.name < b.name;                             // 第二关键字：名称\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int m;\n    cin >> m;\n    vector<Stall> stalls(m);\n    for (int i = 0; i < m; i++) {\n        cin >> stalls[i].name >> stalls[i].price;\n    }\n\n    sort(stalls.begin(), stalls.end(), cmp);   // 一行完成多关键字排序\n\n    long long total = 0;\n    int cheap = 0;\n    for (const auto &s : stalls) {\n        cout << s.name << \" \" << s.price << \"\\n\";\n        total += s.price;\n        if (s.price <= 20) cheap++;\n    }\n    cout << \"total \" << total << \"\\n\";\n    cout << \"cheap \" << cheap << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 3-1",
+  "solution": "solutions/ex-03-01.cpp",
+  "solution_name": "ch03_ex1.cpp"
+ },
+ {
+  "id": "ex-03-02",
+  "kind": "example",
+  "chapter": 3,
+  "chapter_title": "STL 速成",
+  "label": "例题 3-2",
+  "title": "地铁站名索引（map 的查找）",
+  "difficulty": 2,
+  "statement_md": "贵阳地铁有 n 个站点，每个站点属于一条线路（练习题里先这样简化：换乘站也只记一条线）。接下来有 q 次查询，每次给一个站名，输出它所属的线路号；查不到输出 `NO`。",
+  "input_md": "第一行一个整数 n。接下来 n 行，每行一个不含空格的站名和一个整数线路号。然后一行一个整数 q。接下来 q 行，每行一个站名。",
+  "output_md": "q 行，每行一个整数或 `NO`。",
+  "constraints_md": "1 ≤ n, q ≤ 10^5，站名长度不超过 20。",
+  "samples": [
+   {
+    "in": "5\n喷水池 1\n贵阳北站 1\n北京路 1\n林城西路 2\n龙洞堡机场 2\n3\n贵阳北站\n林城西路\n甲秀楼",
+    "out": "1\n2\nNO"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5\n喷水池 1\n贵阳北站 1\n北京路 1\n林城西路 2\n龙洞堡机场 2\n3\n贵阳北站\n林城西路\n甲秀楼",
+    "out": "1\n2\nNO"
+   },
+   {
+    "in": "1\n贵阳北站 1\n1\n贵阳北站",
+    "out": "1"
+   },
+   {
+    "in": "3\n喷水池 1\n北京路 1\n林城西路 2\n2\n望城坡\n林城西路",
+    "out": "NO\n2"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch03_ex2.cpp",
+    "code": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    map<string, int> lineOf;          // 站名 -> 线路号\n    for (int i = 1; i <= n; i++) {\n        string name;\n        int line;\n        cin >> name >> line;\n        lineOf[name] = line;\n    }\n\n    int q;\n    cin >> q;\n    for (int i = 1; i <= q; i++) {\n        string name;\n        cin >> name;\n        auto it = lineOf.find(name);   // 查找，找不到返回 end()\n        if (it != lineOf.end()) {\n            cout << it->second << \"\\n\";\n        } else {\n            cout << \"NO\\n\";\n        }\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 3-2",
+  "solution": "solutions/ex-03-02.cpp",
+  "solution_name": "ch03_ex2.cpp"
+ },
+ {
+  "id": "ex-03-03",
+  "kind": "example",
+  "chapter": 3,
+  "chapter_title": "STL 速成",
+  "label": "例题 3-3",
+  "title": "去重与第 k 小（sort + unique + erase）",
+  "difficulty": 2,
+  "statement_md": "给 n 个整数，先去重，再求第 k 小的数。如果去重后的个数不足 k，输出 `NO`。",
+  "input_md": "第一行两个整数 n 和 k。第二行 n 个整数。",
+  "output_md": "一个整数，或 `NO`。",
+  "constraints_md": "1 ≤ n ≤ 10^5，1 ≤ k ≤ n，|a[i]| ≤ 10^9。",
+  "samples": [
+   {
+    "in": "6 3\n5 2 5 1 2 8",
+    "out": "5"
+   }
+  ],
+  "tests": [
+   {
+    "in": "6 3\n5 2 5 1 2 8",
+    "out": "5"
+   },
+   {
+    "in": "3 4\n1 1 1",
+    "out": "NO"
+   },
+   {
+    "in": "1 1\n7",
+    "out": "7"
+   },
+   {
+    "in": "5 2\n-3 0 -3 7 0",
+    "out": "0"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch03_ex3.cpp",
+    "code": "#include <iostream>\n#include <algorithm>\n#include <vector>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, k;\n    cin >> n >> k;\n\n    vector<int> a(n);\n    for (int i = 0; i < n; i++) {\n        cin >> a[i];\n    }\n\n    sort(a.begin(), a.end());                            // 1. 排序\n    a.erase(unique(a.begin(), a.end()), a.end());        // 2. 去重\n\n    if (k >= 1 && k <= (int)a.size()) {\n        cout << a[k - 1] << \"\\n\";       // 第 k 小在 0-indexed 的 k-1 处\n    } else {\n        cout << \"NO\\n\";\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 3-3",
+  "solution": "solutions/ex-03-03.cpp",
+  "solution_name": "ch03_ex3.cpp"
+ },
+ {
+  "id": "ex-04-01",
+  "kind": "example",
+  "chapter": 4,
+  "chapter_title": "复杂度：为什么程序会超时",
+  "label": "例题 4-1",
+  "title": "同一道题的两种做法（数一数差多少）",
+  "difficulty": 2,
+  "statement_md": "给 n 个整数。数一数有多少对 `(i, j)` 满足 `i < j` 且 `a[i] + a[j]` 是偶数。同时输出两种做法各自做的比较次数。",
+  "input_md": "第一行一个整数 n。第二行 n 个整数。",
+  "output_md": "第一行两个整数：暴力法得到的对数、优化法得到的对数（两者应当相同）。第二行两个整数：暴力法的比较次数、优化法的比较次数。",
+  "constraints_md": "1 ≤ n ≤ 10^5，|a[i]| ≤ 10^9。",
+  "samples": [
+   {
+    "in": "5\n1 2 3 4 5",
+    "out": "4 4\n10 5"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5\n1 2 3 4 5",
+    "out": "4 4\n10 5"
+   },
+   {
+    "in": "1\n7",
+    "out": "0 0\n0 1"
+   },
+   {
+    "in": "4\n2 4 6 8",
+    "out": "6 6\n6 4"
+   },
+   {
+    "in": "3\n-2 0 1",
+    "out": "1 1\n3 3"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch04_ex1.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 100005;\nint a[MAXN];               // 全局数组，10^5 个 int 约 400KB，放栈上偏大\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    for (int i = 1; i <= n; i++) cin >> a[i];\n\n    // 方案一：每一对都试一遍，O(n^2)\n    long long pairs1 = 0, ops1 = 0;\n    for (int i = 1; i <= n; i++) {\n        for (int j = i + 1; j <= n; j++) {\n            ops1++;\n            if ((a[i] + a[j]) % 2 == 0) pairs1++;\n        }\n    }\n\n    // 方案二：只数奇偶，再算组合数，O(n)\n    long long even = 0, odd = 0, ops2 = 0;\n    for (int i = 1; i <= n; i++) {\n        ops2++;\n        if (a[i] % 2 == 0) even++;\n        else odd++;\n    }\n    long long pairs2 = even * (even - 1) / 2 + odd * (odd - 1) / 2;\n\n    cout << pairs1 << \" \" << pairs2 << \"\\n\";\n    cout << ops1 << \" \" << ops2 << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 4-1",
+  "solution": "solutions/ex-04-01.cpp",
+  "solution_name": "ch04_ex1.cpp"
+ },
+ {
+  "id": "ex-04-02",
+  "kind": "example",
+  "chapter": 4,
+  "chapter_title": "复杂度：为什么程序会超时",
+  "label": "例题 4-2",
+  "title": "内存估算器（先算字节数，再判断）",
+  "difficulty": 2,
+  "statement_md": "内存限制 256MB。给定要开的 `int` 数组元素个数 n，输出它占多少字节，并判断能不能放得下。",
+  "input_md": "一行一个整数 n。",
+  "output_md": "第一行占用字节数，第二行 `YES` 或 `NO`。",
+  "constraints_md": "1 ≤ n ≤ 10^15。",
+  "samples": [
+   {
+    "in": "1000000",
+    "out": "4000000\nYES"
+   }
+  ],
+  "tests": [
+   {
+    "in": "1000000",
+    "out": "4000000\nYES"
+   },
+   {
+    "in": "67108864",
+    "out": "268435456\nYES"
+   },
+   {
+    "in": "67108865",
+    "out": "268435460\nNO"
+   },
+   {
+    "in": "1",
+    "out": "4\nYES"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch04_ex2.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    long long n;\n    cin >> n;\n\n    const long long LIMIT = 256LL * 1024 * 1024;   // 256 MB 换成字节\n    long long bytes = n * 4;                        // 每个 int 占 4 字节\n\n    cout << bytes << \"\\n\";\n    if (bytes <= LIMIT) {\n        cout << \"YES\\n\";\n    } else {\n        cout << \"NO\\n\";\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 4-2",
+  "solution": "solutions/ex-04-02.cpp",
+  "solution_name": "ch04_ex2.cpp"
+ },
+ {
+  "id": "ex-04-03",
+  "kind": "example",
+  "chapter": 4,
+  "chapter_title": "复杂度：为什么程序会超时",
+  "label": "例题 4-3",
+  "title": "数一数 push_back 到底搬了多少次",
+  "difficulty": 2,
+  "statement_md": "模拟一个 `vector` 从空开始连续插入 n 个元素。容量不足时，新容量是原来的两倍（第一次扩容到 1）。输出累计拷贝元素的总次数和扩容的总次数。",
+  "input_md": "一行一个整数 n。",
+  "output_md": "一行两个整数：总拷贝次数、扩容次数。",
+  "constraints_md": "1 ≤ n ≤ 10^6。",
+  "samples": [
+   {
+    "in": "5",
+    "out": "7 4"
+   }
+  ],
+  "tests": [
+   {
+    "in": "1",
+    "out": "0 1"
+   },
+   {
+    "in": "5",
+    "out": "7 4"
+   },
+   {
+    "in": "10",
+    "out": "15 5"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch04_ex3.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    long long capacity = 0;   // 当前容量\n    long long copies = 0;     // 累计拷贝的元素个数\n    long long grows = 0;      // 扩容次数\n\n    for (int i = 1; i <= n; i++) {\n        if ((long long)i - 1 == capacity) {   // 装满了，需要扩容\n            if (capacity == 0) capacity = 1;\n            else capacity *= 2;\n            copies += (long long)i - 1;       // 旧元素全部搬到新空间\n            grows++;\n        }\n    }\n\n    cout << copies << \" \" << grows << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 4-3",
+  "solution": "solutions/ex-04-03.cpp",
+  "solution_name": "ch04_ex3.cpp"
+ },
+ {
+  "id": "ex-05-01",
+  "kind": "example",
+  "chapter": 5,
+  "chapter_title": "模拟：把生活翻译成代码",
+  "label": "例题 5-1",
+  "title": "地铁分段计费（分类讨论 + 向上取整）",
+  "difficulty": 2,
+  "statement_md": "为练习分类讨论，本题使用一套简化的计费规则（不是真实票价）：里程 d 公里以内（含）收费如下——4 公里以内 2 元；4 到 8 公里 3 元；8 到 12 公里 4 元；12 到 18 公里 5 元；超过 18 公里，每多 8 公里加 1 元，不足 8 公里按 8 公里算。",
+  "input_md": "第一行一个整数 T，表示询问次数。接下来 T 行，每行一个整数 d（公里）。",
+  "output_md": "T 行，每行一个整数，表示票价。",
+  "constraints_md": "1 ≤ T ≤ 1000，1 ≤ d ≤ 1000。",
+  "samples": [
+   {
+    "in": "6\n3\n4\n5\n18\n19\n100",
+    "out": "2\n2\n3\n5\n6\n16"
+   }
+  ],
+  "tests": [
+   {
+    "in": "6\n3\n4\n5\n18\n19\n100",
+    "out": "2\n2\n3\n5\n6\n16"
+   },
+   {
+    "in": "1\n1",
+    "out": "2"
+   },
+   {
+    "in": "3\n8\n12\n26",
+    "out": "3\n4\n6"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch05_ex1.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\n// 按简化规则计算票价：分段递减，超过 18 公里后每 8 公里加 1 元\nint fare(int d) {\n    if (d <= 4) return 2;\n    if (d <= 8) return 3;\n    if (d <= 12) return 4;\n    if (d <= 18) return 5;\n    int extra = (d - 18 + 7) / 8;   // 向上取整：不足 8 公里也算 1 元\n    return 5 + extra;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int T;\n    cin >> T;\n    for (int i = 1; i <= T; i++) {\n        int d;\n        cin >> d;\n        cout << fare(d) << \"\\n\";\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 5-1",
+  "solution": "solutions/ex-05-01.cpp",
+  "solution_name": "ch05_ex1.cpp"
+ },
+ {
+  "id": "ex-05-02",
+  "kind": "example",
+  "chapter": 5,
+  "chapter_title": "模拟：把生活翻译成代码",
+  "label": "例题 5-2",
+  "title": "数博会倒计时（第几天）",
+  "difficulty": 2,
+  "statement_md": "输入一个日期（年、月、日），输出这一天是这一年的第几天。",
+  "input_md": "一行三个整数 year、month、day，保证是合法日期。",
+  "output_md": "一个整数。",
+  "constraints_md": "1 ≤ year ≤ 9999。",
+  "samples": [
+   {
+    "in": "2024 2 29",
+    "out": "60"
+   }
+  ],
+  "tests": [
+   {
+    "in": "2024 2 29",
+    "out": "60"
+   },
+   {
+    "in": "2023 3 1",
+    "out": "60"
+   },
+   {
+    "in": "2024 12 31",
+    "out": "366"
+   },
+   {
+    "in": "1 1 1",
+    "out": "1"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch05_ex2.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nbool isLeap(int y) {\n    return (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int year, month, day;\n    cin >> year >> month >> day;\n\n    const int days[13] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};\n\n    int ans = 0;\n    for (int m = 1; m < month; m++) {\n        ans += days[m];\n        if (m == 2 && isLeap(year)) ans += 1;   // 闰年的二月多一天\n    }\n    ans += day;\n\n    cout << ans << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 5-2",
+  "solution": "solutions/ex-05-02.cpp",
+  "solution_name": "ch05_ex2.cpp"
+ },
+ {
+  "id": "ex-05-03",
+  "kind": "example",
+  "chapter": 5,
+  "chapter_title": "模拟：把生活翻译成代码",
+  "label": "例题 5-3",
+  "title": "青岩古镇石板路（按指令行走）",
+  "difficulty": 2,
+  "statement_md": "给一张 n 行 m 列的网格地图，`.` 表示可以走，`#` 表示走不过去。你从 (1, 1) 出发，按字符串 s 里的指令移动，`U` 上、`D` 下、`L` 左、`R` 右。如果下一步会越界或踩到 `#`，就停在原地，这一步作废。输出最终位置和实际移动的步数。",
+  "input_md": "第一行两个整数 n 和 m。接下来 n 行，每行 m 个字符。最后一行一个指令字符串 s。",
+  "output_md": "一行三个整数：最终行号、最终列号、实际移动步数。",
+  "constraints_md": "1 ≤ n, m ≤ 100，1 ≤ |s| ≤ 1000，起点保证是 `.`。",
+  "samples": [
+   {
+    "in": "3 4\n....\n.##.\n....\nRRDD",
+    "out": "3 3 3"
+   }
+  ],
+  "tests": [
+   {
+    "in": "3 4\n....\n.##.\n....\nRRDRRD",
+    "out": "2 4 4"
+   },
+   {
+    "in": "1 3\n...\nRRR",
+    "out": "1 3 2"
+   },
+   {
+    "in": "2 2\n..\n.#\nLD",
+    "out": "2 1 1"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch05_ex3.cpp",
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m;\n    cin >> n >> m;\n\n    const int MAXN = 105;\n    char g[MAXN][MAXN];\n    for (int i = 1; i <= n; i++) {\n        string row;\n        cin >> row;                       // 每行没有空格，整行读入\n        for (int j = 1; j <= m; j++) {\n            g[i][j] = row[j - 1];         // 字符串下标从 0 开始\n        }\n    }\n\n    string s;\n    cin >> s;\n\n    int r = 1, c = 1, moved = 0;\n    for (char op : s) {\n        int nr = r, nc = c;\n        if (op == 'U') nr--;\n        else if (op == 'D') nr++;\n        else if (op == 'L') nc--;\n        else nc++;                        // 剩下的按 'R' 处理\n\n        // 先判断再访问：越界或撞墙就停在原地\n        if (nr >= 1 && nr <= n && nc >= 1 && nc <= m && g[nr][nc] == '.') {\n            r = nr;\n            c = nc;\n            moved++;\n        }\n    }\n\n    cout << r << \" \" << c << \" \" << moved << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 5-3",
+  "solution": "solutions/ex-05-03.cpp",
+  "solution_name": "ch05_ex3.cpp"
+ },
+ {
+  "id": "ex-06-01",
+  "kind": "example",
+  "chapter": 6,
+  "chapter_title": "枚举：先能算对，再算快",
+  "label": "例题 6-1",
+  "title": "青云市集买配料（三层循环变两层）",
+  "difficulty": 2,
+  "statement_md": "青云市集调料摊上，大袋辣椒面 5 元一袋，折耳根 3 元一把，小葱 3 把 1 元。小黔带了 n 元，想正好买 n 件（袋或把），且每种至少买 1 件。请输出所有方案，并先输出方案数。",
+  "input_md": "一行一个整数 n。",
+  "output_md": "第一行方案数。接下来每行三个整数：辣椒面、折耳根、小葱的件数，按辣椒面件数从小到大排列。",
+  "constraints_md": "1 ≤ n ≤ 1000。",
+  "samples": [
+   {
+    "in": "100",
+    "out": "3\n4 18 78\n8 11 81\n12 4 84"
+   }
+  ],
+  "tests": [
+   {
+    "in": "100",
+    "out": "3\n4 18 78\n8 11 81\n12 4 84"
+   },
+   {
+    "in": "20",
+    "out": "0"
+   },
+   {
+    "in": "120",
+    "out": "4\n4 23 93\n8 16 96\n12 9 99\n16 2 102"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch06_ex1.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;                                 // n 元买 n 件\n\n    const int MAXANS = 100005;\n    int ra[MAXANS], rb[MAXANS], rc[MAXANS];\n    int ans = 0;\n\n    // 只枚举前两种，小葱由“总数 n”直接算出来\n    for (int a = 1; a <= n / 5; a++) {\n        for (int b = 1; b <= (n - 5 * a) / 3; b++) {\n            int c = n - a - b;                // 小葱件数\n            if (c < 1) continue;              // 每种至少 1 件\n            if (c % 3 != 0) continue;         // 小葱 3 把一组\n            if (5 * a + 3 * b + c / 3 != n) continue;\n            ra[ans] = a;\n            rb[ans] = b;\n            rc[ans] = c;\n            ans++;\n        }\n    }\n\n    cout << ans << \"\\n\";\n    for (int i = 0; i < ans; i++) {\n        cout << ra[i] << \" \" << rb[i] << \" \" << rc[i] << \"\\n\";\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 6-1",
+  "solution": "solutions/ex-06-01.cpp",
+  "solution_name": "ch06_ex1.cpp"
+ },
+ {
+  "id": "ex-06-02",
+  "kind": "example",
+  "chapter": 6,
+  "chapter_title": "枚举：先能算对，再算快",
+  "label": "例题 6-2",
+  "title": "丝娃娃的辣度组合（二进制枚举子集）",
+  "difficulty": 2,
+  "statement_md": "桌上有 n 样菜，第 i 样的辣度是 a[i]。每样菜要么放、要么不放，一种搭配的辣度是所放菜辣度之和。问有多少种搭配的辣度恰好等于 S。空搭配（什么都不放）也算一种。",
+  "input_md": "第一行两个整数 n 和 S。第二行 n 个整数 a[i]。",
+  "output_md": "一个整数，表示方案数。",
+  "constraints_md": "1 ≤ n ≤ 20，0 ≤ a[i] ≤ 100，0 ≤ S ≤ 2000。",
+  "samples": [
+   {
+    "in": "5 5\n1 2 3 4 5",
+    "out": "3"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5 5\n1 2 3 4 5",
+    "out": "3"
+   },
+   {
+    "in": "1 0\n7",
+    "out": "1"
+   },
+   {
+    "in": "3 10\n1 2 3",
+    "out": "0"
+   },
+   {
+    "in": "4 6\n2 2 2 2",
+    "out": "4"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch06_ex2.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, s;\n    cin >> n >> s;\n\n    const int MAXN = 25;\n    int a[MAXN];\n    for (int i = 0; i < n; i++) cin >> a[i];\n\n    long long ans = 0;\n    // mask 的第 i 个二进制位为 1，表示选第 i 样菜\n    for (int mask = 0; mask < (1 << n); mask++) {\n        int sum = 0;\n        for (int i = 0; i < n; i++) {\n            if (mask & (1 << i)) sum += a[i];\n        }\n        if (sum == s) ans++;\n    }\n\n    cout << ans << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 6-2",
+  "solution": "solutions/ex-06-02.cpp",
+  "solution_name": "ch06_ex2.cpp"
+ },
+ {
+  "id": "ex-06-03",
+  "kind": "example",
+  "chapter": 6,
+  "chapter_title": "枚举：先能算对，再算快",
+  "label": "例题 6-3",
+  "title": "数一数有多少段和等于 k（枚举 + 前缀和 + 计数）",
+  "difficulty": 2,
+  "statement_md": "给 n 个整数（可能为负）和一个整数 k，问有多少个连续子段的和恰好等于 k。",
+  "input_md": "第一行两个整数 n 和 k。第二行 n 个整数。",
+  "output_md": "一个整数，表示子段个数。",
+  "constraints_md": "1 ≤ n ≤ 10^5，|a[i]| ≤ 10^4，|k| ≤ 10^9。答案保证不超过 10^18。",
+  "samples": [
+   {
+    "in": "5 3\n1 2 3 4 5",
+    "out": "2"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5 3\n1 2 3 4 5",
+    "out": "2"
+   },
+   {
+    "in": "3 5\n5 5 5",
+    "out": "3"
+   },
+   {
+    "in": "1 1\n2",
+    "out": "0"
+   },
+   {
+    "in": "4 0\n1 -1 1 -1",
+    "out": "4"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch06_ex3.cpp",
+    "code": "#include <iostream>\n#include <map>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    long long k;\n    cin >> n >> k;\n\n    map<long long, long long> cnt;   // 前缀和 -> 出现次数\n    cnt[0] = 1;                      // 空的前缀，子段从第 1 个数开始时会用到\n\n    long long prefix = 0, ans = 0;\n    for (int i = 1; i <= n; i++) {\n        long long x;\n        cin >> x;\n        prefix += x;\n        // 前面出现过多少次 prefix - k，就有多少个以 i 结尾、和为 k 的子段\n        auto it = cnt.find(prefix - k);\n        if (it != cnt.end()) ans += it->second;\n        cnt[prefix]++;\n    }\n\n    cout << ans << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 6-3",
+  "solution": "solutions/ex-06-03.cpp",
+  "solution_name": "ch06_ex3.cpp"
+ },
+ {
+  "id": "ex-07-01",
+  "kind": "example",
+  "chapter": 7,
+  "chapter_title": "排序与二分",
+  "label": "例题 7-1",
+  "title": "查找第一个不小于 x 的数（手写二分和 STL 对照）",
+  "difficulty": 2,
+  "statement_md": "给一个长度为 n 的升序数组 `a[1..n]`，再给 q 次询问。每次询问一个整数 x，输出第一个满足 `a[i] >= x` 的下标；如果不存在，输出 `n + 1`。要求手写二分求一次，再用 `lower_bound` 求一次，两个答案放在同一行，方便对照。",
+  "input_md": "第一行 n 和 q。第二行 n 个整数，保证升序。接下来 q 行，每行一个整数 x。",
+  "output_md": "q 行，每行两个整数，分别是手写二分和 `lower_bound` 求出的下标。",
+  "constraints_md": "1 ≤ n, q ≤ 10^5，-10^9 ≤ a[i], x ≤ 10^9。",
+  "samples": [
+   {
+    "in": "5 3\n1 3 5 7 9\n3 4 10",
+    "out": "2 2\n3 3\n6 6"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5 3\n1 3 5 7 9\n3 4 10",
+    "out": "2 2\n3 3\n6 6"
+   },
+   {
+    "in": "1 3\n5\n1\n5\n6",
+    "out": "1 1\n1 1\n2 2"
+   },
+   {
+    "in": "4 3\n2 2 4 4\n2\n3\n4",
+    "out": "1 1\n3 3\n3 3"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch07_ex1.cpp",
+    "code": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nint a[MAXN];\n\n// 返回第一个满足 a[i] >= x 的下标；不存在返回 n + 1\nint lowerBound(int n, int x) {\n    int l = 1, r = n, ans = n + 1;\n    while (l <= r) {\n        int mid = l + (r - l) / 2;   // 不写 (l + r) / 2，防溢出\n        if (a[mid] >= x) {\n            ans = mid;               // 记下候选答案\n            r = mid - 1;             // 再往左找更靠前的\n        } else {\n            l = mid + 1;             // a[mid] 太小，答案在右边\n        }\n    }\n    return ans;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, q;\n    cin >> n >> q;\n    for (int i = 1; i <= n; i++) cin >> a[i];\n\n    while (q--) {\n        int x;\n        cin >> x;\n        int mine = lowerBound(n, x);\n        // STL 版返回迭代器，减去 a 得到 1-indexed 下标\n        int stl = int(lower_bound(a + 1, a + n + 1, x) - a);\n        cout << mine << \" \" << stl << \"\\n\";\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 7-1",
+  "solution": "solutions/ex-07-01.cpp",
+  "solution_name": "ch07_ex1.cpp"
+ },
+ {
+  "id": "ex-07-02",
+  "kind": "example",
+  "chapter": 7,
+  "chapter_title": "排序与二分",
+  "label": "例题 7-2",
+  "title": "分巧克力（猜一个边长，看够不够分）",
+  "difficulty": 2,
+  "statement_md": "小黔在青岩古镇买了一大板巧克力，一共 n 块，第 i 块是 `h[i] × w[i]` 的长方形。他想切出 k 块同样大小的正方形巧克力分给同学。每块巧克力只能沿网格线切，边长为 x 时，一块 `h × w` 的巧克力最多能切出 `(h / x) × (w / x)` 块。求最大的整数边长 x；一块都切不出来就输出 0。",
+  "input_md": "第一行 n 和 k。接下来 n 行，每行两个整数 h 和 w。",
+  "output_md": "一个整数，表示最大边长。",
+  "constraints_md": "1 ≤ n ≤ 10^5，1 ≤ k ≤ 10^9，1 ≤ h[i], w[i] ≤ 10^5。",
+  "samples": [
+   {
+    "in": "2 10\n6 5\n5 6",
+    "out": "2"
+   }
+  ],
+  "tests": [
+   {
+    "in": "2 10\n6 5\n5 6",
+    "out": "2"
+   },
+   {
+    "in": "1 100\n3 3",
+    "out": "0"
+   },
+   {
+    "in": "3 4\n1 1\n2 2\n100000 100000",
+    "out": "50000"
+   },
+   {
+    "in": "1 1\n1 1",
+    "out": "1"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch07_ex2.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 100005;\nint n;\nlong long k;                 // 最多 10^9 块，用 long long 更稳\nint h[MAXN], w[MAXN];\n\n// 边长 x 时，所有巧克力能不能切够 k 块\nbool check(int x) {\n    long long cnt = 0;\n    for (int i = 1; i <= n; i++) {\n        cnt += 1LL * (h[i] / x) * (w[i] / x);\n        if (cnt >= k) return true;      // 够了就提前结束\n    }\n    return false;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    cin >> n >> k;\n    int maxSide = 0;\n    for (int i = 1; i <= n; i++) {\n        cin >> h[i] >> w[i];\n        if (h[i] > maxSide) maxSide = h[i];\n        if (w[i] > maxSide) maxSide = w[i];\n    }\n\n    int l = 1, r = maxSide, ans = 0;    // 答案范围 0 到最大边长\n    while (l <= r) {\n        int mid = l + (r - l) / 2;\n        if (check(mid)) {\n            ans = mid;                  // mid 行，再试试更大的\n            l = mid + 1;\n        } else {\n            r = mid - 1;                // mid 不行，往小找\n        }\n    }\n    cout << ans << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 7-2",
+  "solution": "solutions/ex-07-02.cpp",
+  "solution_name": "ch07_ex2.cpp"
+ },
+ {
+  "id": "ex-07-03",
+  "kind": "example",
+  "chapter": 7,
+  "chapter_title": "排序与二分",
+  "label": "例题 7-3",
+  "title": "数博会签到统计（离散化 + 前缀和）",
+  "difficulty": 2,
+  "statement_md": "有 n 个签到位，第 i 个位的坐标是 `pos[i]`，有 `w[i]` 名志愿者在那里签到。给出 m 次询问，每次给 L 和 R，输出坐标落在 `[L, R]` 内的志愿者总人数。坐标值可能很大，也可能重复。",
+  "input_md": "第一行 n 和 m。接下来 n 行，每行两个整数 pos 和 w。接下来 m 行，每行两个整数 L 和 R。",
+  "output_md": "m 行，每行一个整数。",
+  "constraints_md": "1 ≤ n, m ≤ 10^5，0 ≤ pos, L, R ≤ 10^9，1 ≤ w ≤ 10^4。",
+  "samples": [
+   {
+    "in": "5 3\n1000000000 5\n3 2\n100000000 7\n3 1\n50 4\n1 100\n3 3\n0 1000000000",
+    "out": "7\n3\n19"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5 3\n1000000000 5\n3 2\n100000000 7\n3 1\n50 4\n1 100\n3 3\n0 1000000000",
+    "out": "7\n3\n19"
+   },
+   {
+    "in": "3 3\n5 10\n5 20\n5 30\n0 4\n5 5\n6 100",
+    "out": "0\n60\n0"
+   },
+   {
+    "in": "1 2\n0 7\n0 0\n1 1000000000",
+    "out": "7\n0"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch07_ex3.cpp",
+    "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m;\n    cin >> n >> m;\n    vector<long long> pos(n + 1), w(n + 1);\n    vector<long long> xs;\n    xs.reserve(n);\n    for (int i = 1; i <= n; i++) {\n        cin >> pos[i] >> w[i];\n        xs.push_back(pos[i]);\n    }\n\n    sort(xs.begin(), xs.end());\n    xs.erase(unique(xs.begin(), xs.end()), xs.end());   // 去重，k 个不同坐标\n    int k = int(xs.size());\n\n    vector<long long> sum(k, 0);        // 0-indexed：压缩后的坐标\n    for (int i = 1; i <= n; i++) {\n        int id = int(lower_bound(xs.begin(), xs.end(), pos[i]) - xs.begin());\n        sum[id] += w[i];                // 同一坐标的人合并\n    }\n    vector<long long> pre(k + 1, 0);    // pre[i] = 前 i 个坐标的人数\n    for (int i = 0; i < k; i++) pre[i + 1] = pre[i] + sum[i];\n\n    while (m--) {\n        long long L, R;\n        cin >> L >> R;\n        int l = int(lower_bound(xs.begin(), xs.end(), L) - xs.begin());   // 第一个 >= L\n        int r = int(upper_bound(xs.begin(), xs.end(), R) - xs.begin());   // 第一个 > R\n        cout << pre[r] - pre[l] << \"\\n\";\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 7-3",
+  "solution": "solutions/ex-07-03.cpp",
+  "solution_name": "ch07_ex3.cpp"
+ },
+ {
+  "id": "ex-08-01",
+  "kind": "example",
+  "chapter": 8,
+  "chapter_title": "贪心：眼前的便宜该不该占",
+  "label": "例题 8-1",
+  "title": "花溪公园一日游（最多参加几个活动）",
+  "difficulty": 2,
+  "statement_md": "花溪公园今天有 n 个活动，第 i 个活动从 `s[i]` 开始、到 `e[i]` 结束。小黔同一时刻只能参加一个活动，一个活动结束的瞬间可以马上开始下一个。求他今天最多能参加几个活动。",
+  "input_md": "第一行一个整数 n。接下来 n 行，每行两个整数 s 和 e。",
+  "output_md": "一个整数，表示最多能参加的活动数。",
+  "constraints_md": "1 ≤ n ≤ 10^5，0 ≤ s < e ≤ 10^9。",
+  "samples": [
+   {
+    "in": "4\n0 3\n2 5\n4 6\n6 8",
+    "out": "3"
+   }
+  ],
+  "tests": [
+   {
+    "in": "4\n0 3\n2 5\n4 6\n6 8",
+    "out": "3"
+   },
+   {
+    "in": "3\n0 10\n1 2\n3 4",
+    "out": "2"
+   },
+   {
+    "in": "1\n5 9",
+    "out": "1"
+   },
+   {
+    "in": "5\n1 2\n2 3\n3 4\n4 5\n0 10",
+    "out": "4"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch08_ex1.cpp",
+    "code": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nstruct Act {\n    int s, e;               // 开始时间、结束时间\n} a[MAXN];\n\n// 结束早的排前面；结束时间相同，开始早的排前面（让结果稳定）\nbool cmp(const Act &x, const Act &y) {\n    if (x.e != y.e) return x.e < y.e;\n    return x.s < y.s;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    for (int i = 1; i <= n; i++) cin >> a[i].s >> a[i].e;\n    sort(a + 1, a + n + 1, cmp);     // 关键：按结束时间排序\n\n    int cnt = 0, lastEnd = -1;       // lastEnd：上一场选中活动的结束时间\n    for (int i = 1; i <= n; i++) {\n        if (a[i].s >= lastEnd) {     // 上一场结束后才能开始这一场\n            cnt++;\n            lastEnd = a[i].e;\n        }\n    }\n    cout << cnt << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 8-1",
+  "solution": "solutions/ex-08-01.cpp",
+  "solution_name": "ch08_ex1.cpp"
+ },
+ {
+  "id": "ex-08-02",
+  "kind": "example",
+  "chapter": 8,
+  "chapter_title": "贪心：眼前的便宜该不该占",
+  "label": "例题 8-2",
+  "title": "合并果子（每次合并最小的两堆）",
+  "difficulty": 2,
+  "statement_md": "有 n 堆果子，第 i 堆有 `a[i]` 个。每次可以合并任意两堆，消耗的体力等于两堆果子数量之和，合并后的新堆放回原处。要把所有果子合并成一堆，最少消耗多少体力？",
+  "input_md": "第一行一个整数 n。第二行 n 个整数，表示每堆果子的数量。",
+  "output_md": "一个整数，表示最小总体力。",
+  "constraints_md": "1 ≤ n ≤ 2000，1 ≤ a[i] ≤ 10^4。",
+  "samples": [
+   {
+    "in": "3\n1 2 9",
+    "out": "15"
+   }
+  ],
+  "tests": [
+   {
+    "in": "3\n1 2 9",
+    "out": "15"
+   },
+   {
+    "in": "4\n1 2 3 4",
+    "out": "19"
+   },
+   {
+    "in": "2\n5 7",
+    "out": "12"
+   },
+   {
+    "in": "1\n100",
+    "out": "0"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch08_ex2.cpp",
+    "code": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 2005;\nint a[MAXN];\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    for (int i = 1; i <= n; i++) cin >> a[i];\n    sort(a + 1, a + n + 1);          // 从小到大\n\n    int m = n;                       // 当前还剩几堆\n    long long total = 0;\n    for (int step = 1; step <= n - 1; step++) {\n        long long sum = a[1] + a[2]; // 最小的两堆\n        total += sum;\n        for (int i = 3; i <= m; i++) a[i - 2] = a[i];   // 去掉前两堆\n        m -= 2;\n        int pos = m + 1;             // 把新堆插回有序位置\n        while (pos > 1 && a[pos - 1] > sum) {\n            a[pos] = a[pos - 1];\n            pos--;\n        }\n        a[pos] = (int)sum;\n        m++;\n    }\n    cout << total << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 8-2",
+  "solution": "solutions/ex-08-02.cpp",
+  "solution_name": "ch08_ex2.cpp"
+ },
+ {
+  "id": "ex-08-03",
+  "kind": "example",
+  "chapter": 8,
+  "chapter_title": "贪心：眼前的便宜该不该占",
+  "label": "例题 8-3",
+  "title": "排队接水（总等待时间最小）",
+  "difficulty": 2,
+  "statement_md": "n 个人在饮水机前排成一队，第 i 个人接水需要 `t[i]` 分钟。第 i 个人的等待时间，是他前面所有人接水时间之和（自己接水的时间不算）。请安排接水顺序，使所有人的等待时间总和最小，输出这个最小值。",
+  "input_md": "第一行一个整数 n。第二行 n 个整数，表示每个人的接水时间。",
+  "output_md": "一个整数，表示最小等待时间总和。",
+  "constraints_md": "1 ≤ n ≤ 10^5，1 ≤ t[i] ≤ 10^4。",
+  "samples": [
+   {
+    "in": "3\n3 1 2",
+    "out": "4"
+   }
+  ],
+  "tests": [
+   {
+    "in": "3\n3 1 2",
+    "out": "4"
+   },
+   {
+    "in": "1\n7",
+    "out": "0"
+   },
+   {
+    "in": "4\n4 3 2 1",
+    "out": "10"
+   },
+   {
+    "in": "5\n5 5 5 5 5",
+    "out": "50"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch08_ex3.cpp",
+    "code": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nint t[MAXN];\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    for (int i = 1; i <= n; i++) cin >> t[i];\n    sort(t + 1, t + n + 1);          // 接水快的先上\n\n    long long wait = 0;              // 总等待时间\n    long long prefix = 0;            // 前面所有人接水花的时间\n    for (int i = 1; i <= n; i++) {\n        wait += prefix;              // 第 i 个人要等 prefix 分钟\n        prefix += t[i];\n    }\n    cout << wait << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 8-3",
+  "solution": "solutions/ex-08-03.cpp",
+  "solution_name": "ch08_ex3.cpp"
+ },
+ {
+  "id": "ex-09-01",
+  "kind": "example",
+  "chapter": 9,
+  "chapter_title": "递归：把大问题变小",
+  "label": "例题 9-1",
+  "title": "爬黔灵山台阶（有多少种走法）",
+  "difficulty": 2,
+  "statement_md": "从山脚到弘福寺一共 n 级台阶，一次可以迈 1 级或 2 级。问爬完这 n 级台阶一共有多少种不同的走法。",
+  "input_md": "一个整数 n。",
+  "output_md": "一个整数，表示走法总数。",
+  "constraints_md": "1 ≤ n ≤ 30。",
+  "samples": [
+   {
+    "in": "4",
+    "out": "5"
+   }
+  ],
+  "tests": [
+   {
+    "in": "1",
+    "out": "1"
+   },
+   {
+    "in": "2",
+    "out": "2"
+   },
+   {
+    "in": "4",
+    "out": "5"
+   },
+   {
+    "in": "30",
+    "out": "1346269"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch09_ex1.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\n// f(n)：还剩 n 级台阶时的走法数\nlong long climb(int n) {\n    if (n <= 1) return 1;                 // 终止条件：0 级或 1 级都只有 1 种\n    return climb(n - 1) + climb(n - 2);   // 递推关系：最后一步迈 1 级或 2 级\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    cout << climb(n) << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 9-1",
+  "solution": "solutions/ex-09-01.cpp",
+  "solution_name": "ch09_ex1.cpp"
+ },
+ {
+  "id": "ex-09-02",
+  "kind": "example",
+  "chapter": 9,
+  "chapter_title": "递归：把大问题变小",
+  "label": "例题 9-2",
+  "title": "汉诺塔（打印移动步数）",
+  "difficulty": 2,
+  "statement_md": "有三根柱子 A、B、C，A 柱上从下到上摞着 n 个大小不同的圆盘（小盘在上）。每次只能移动一个盘子，而且大盘不能压在小盘上。要把所有盘子从 A 柱移到 C 柱，最少需要移动多少步？",
+  "input_md": "一个整数 n，表示盘子数。",
+  "output_md": "一个整数，表示最少移动步数。",
+  "constraints_md": "1 ≤ n ≤ 20。",
+  "samples": [
+   {
+    "in": "3",
+    "out": "7"
+   }
+  ],
+  "tests": [
+   {
+    "in": "1",
+    "out": "1"
+   },
+   {
+    "in": "3",
+    "out": "7"
+   },
+   {
+    "in": "10",
+    "out": "1023"
+   },
+   {
+    "in": "20",
+    "out": "1048575"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch09_ex2.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\n// 把 n 个盘子从 from 移到 to，借助 aux，返回移动步数\nlong long hanoi(int n, char from, char aux, char to) {\n    if (n == 0) return 0;                       // 没有盘子，不用动\n    long long cnt = 0;\n    cnt += hanoi(n - 1, from, to, aux);         // 上面 n-1 个先挪到中转站\n    cnt += 1;                                   // 最大的那个挪一步\n    cnt += hanoi(n - 1, aux, from, to);         // 再把这 n-1 个挪到终点\n    return cnt;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    cout << hanoi(n, 'A', 'B', 'C') << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 9-2",
+  "solution": "solutions/ex-09-02.cpp",
+  "solution_name": "ch09_ex2.cpp"
+ },
+ {
+  "id": "ex-09-03",
+  "kind": "example",
+  "chapter": 9,
+  "chapter_title": "递归：把大问题变小",
+  "label": "例题 9-3",
+  "title": "递归求最大公约数（欧几里得算法）",
+  "difficulty": 2,
+  "statement_md": "给两个非负整数 a 和 b（不同时为 0），求它们的最大公约数。",
+  "input_md": "一行两个整数 a 和 b。",
+  "output_md": "一个整数，表示最大公约数。",
+  "constraints_md": "0 ≤ a, b ≤ 10^18，a 和 b 不同时为 0。",
+  "samples": [
+   {
+    "in": "12 18",
+    "out": "6"
+   }
+  ],
+  "tests": [
+   {
+    "in": "12 18",
+    "out": "6"
+   },
+   {
+    "in": "7 13",
+    "out": "1"
+   },
+   {
+    "in": "100 0",
+    "out": "100"
+   },
+   {
+    "in": "1071 462",
+    "out": "21"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch09_ex3.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\n// gcd(a, b) = gcd(b, a % b)，b 为 0 时答案是 a\nlong long gcd(long long a, long long b) {\n    if (b == 0) return a;          // 终止条件\n    return gcd(b, a % b);          // 递推关系\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    long long a, b;\n    cin >> a >> b;\n    cout << gcd(a, b) << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 9-3",
+  "solution": "solutions/ex-09-03.cpp",
+  "solution_name": "ch09_ex3.cpp"
+ },
+ {
+  "id": "ex-10-01",
+  "kind": "example",
+  "chapter": 10,
+  "chapter_title": "分治：分开算，再合并",
+  "label": "例题 10-1",
+  "title": "归并排序（把数组从小到大排好）",
+  "difficulty": 2,
+  "statement_md": "给 n 个整数，请把它们从小到大排序后输出。",
+  "input_md": "第一行一个整数 n。第二行 n 个整数。",
+  "output_md": "一行 n 个整数，从小到大排列，相邻两个数之间一个空格。",
+  "constraints_md": "1 ≤ n ≤ 10^5，-10^9 ≤ a[i] ≤ 10^9。",
+  "samples": [
+   {
+    "in": "5\n5 1 4 2 3",
+    "out": "1 2 3 4 5"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5\n5 1 4 2 3",
+    "out": "1 2 3 4 5"
+   },
+   {
+    "in": "1\n7",
+    "out": "7"
+   },
+   {
+    "in": "6\n2 -1 3 -1 0 2",
+    "out": "-1 -1 0 2 2 3"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch10_ex1.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 100005;\nint a[MAXN], tmp[MAXN];\n\nvoid mergeSort(int l, int r) {\n    if (l >= r) return;                  // 最多一个元素，天然有序\n    int mid = l + (r - l) / 2;\n\n    mergeSort(l, mid);                   // 分：排好左半段\n    mergeSort(mid + 1, r);               // 分：排好右半段\n\n    int i = l, j = mid + 1, k = l;       // 合：两个有序段拉链式合并\n    while (i <= mid && j <= r) {\n        if (a[i] <= a[j]) tmp[k++] = a[i++];   // 相等先取左边，保证稳定\n        else tmp[k++] = a[j++];\n    }\n    while (i <= mid) tmp[k++] = a[i++];        // 左段剩下的一股脑接上\n    while (j <= r) tmp[k++] = a[j++];          // 右段剩下的一股脑接上\n\n    for (int p = l; p <= r; p++) a[p] = tmp[p];   // 写回原数组\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    for (int i = 1; i <= n; i++) cin >> a[i];\n    mergeSort(1, n);\n\n    for (int i = 1; i <= n; i++) cout << a[i] << (i == n ? '\\n' : ' ');\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 10-1",
+  "solution": "solutions/ex-10-01.cpp",
+  "solution_name": "ch10_ex1.cpp"
+ },
+ {
+  "id": "ex-10-02",
+  "kind": "example",
+  "chapter": 10,
+  "chapter_title": "分治：分开算，再合并",
+  "label": "例题 10-2",
+  "title": "逆序对计数（贵阳房价的下跌对）",
+  "difficulty": 2,
+  "statement_md": "给 n 个整数，表示某小区连续 n 天的成交价。求有多少对下标 `(i, j)` 满足 `i < j` 且 `a[i] > a[j]`。",
+  "input_md": "第一行一个整数 n。第二行 n 个整数。",
+  "output_md": "一个整数，表示逆序对的数量。",
+  "constraints_md": "1 ≤ n ≤ 10^5，-10^9 ≤ a[i] ≤ 10^9。",
+  "samples": [
+   {
+    "in": "5\n5 1 4 2 3",
+    "out": "6"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5\n5 1 4 2 3",
+    "out": "6"
+   },
+   {
+    "in": "5\n5 4 3 2 1",
+    "out": "10"
+   },
+   {
+    "in": "4\n1 2 3 4",
+    "out": "0"
+   },
+   {
+    "in": "1\n100",
+    "out": "0"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch10_ex2.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 100005;\nint a[MAXN], tmp[MAXN];\nlong long invCnt = 0;                    // 逆序对可能到 5e9，用 long long\n\nvoid mergeSort(int l, int r) {\n    if (l >= r) return;\n    int mid = l + (r - l) / 2;\n    mergeSort(l, mid);\n    mergeSort(mid + 1, r);\n\n    int i = l, j = mid + 1, k = l;\n    while (i <= mid && j <= r) {\n        if (a[i] <= a[j]) {\n            tmp[k++] = a[i++];\n        } else {\n            // a[j] 比左段剩下的 mid-i+1 个都小，一次数完\n            invCnt += mid - i + 1;\n            tmp[k++] = a[j++];\n        }\n    }\n    while (i <= mid) tmp[k++] = a[i++];\n    while (j <= r) tmp[k++] = a[j++];\n    for (int p = l; p <= r; p++) a[p] = tmp[p];\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    for (int i = 1; i <= n; i++) cin >> a[i];\n    mergeSort(1, n);\n    cout << invCnt << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 10-2",
+  "solution": "solutions/ex-10-02.cpp",
+  "solution_name": "ch10_ex2.cpp"
+ },
+ {
+  "id": "ex-10-03",
+  "kind": "example",
+  "chapter": 10,
+  "chapter_title": "分治：分开算，再合并",
+  "label": "例题 10-3",
+  "title": "快速选择：找第 k 小",
+  "difficulty": 2,
+  "statement_md": "给 n 个整数，求其中第 k 小的数（相同的数算不同的位置，比如 `1 2 2 3` 的第 2 小是 2）。",
+  "input_md": "第一行 n 和 k。第二行 n 个整数。",
+  "output_md": "一个整数，表示第 k 小的数。",
+  "constraints_md": "1 ≤ n ≤ 10^5，1 ≤ k ≤ n，-10^9 ≤ a[i] ≤ 10^9。",
+  "samples": [
+   {
+    "in": "5 3\n5 1 4 2 3",
+    "out": "3"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5 3\n5 1 4 2 3",
+    "out": "3"
+   },
+   {
+    "in": "1 1\n7",
+    "out": "7"
+   },
+   {
+    "in": "4 2\n3 1 3 2",
+    "out": "2"
+   },
+   {
+    "in": "6 6\n9 8 7 6 5 4",
+    "out": "9"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch10_ex3.cpp",
+    "code": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nint a[MAXN];\n\n// 在 a[l..r] 中找整个数组第 k 小的数（k 从 1 开始）\nint quickSelect(int l, int r, int k) {\n    if (l == r) return a[l];\n    int pivot = a[l + (r - l) / 2];      // 取中间值当基准，避开最坏情况\n    int i = l, j = r;\n    while (i <= j) {\n        while (a[i] < pivot) i++;        // 左边找第一个 >= 基准的\n        while (a[j] > pivot) j--;        // 右边找第一个 <= 基准的\n        if (i <= j) {\n            swap(a[i], a[j]);\n            i++;\n            j--;\n        }\n    }\n    // 此时 a[l..j] <= 基准 <= a[i..r]\n    if (k <= j) return quickSelect(l, j, k);        // 答案在左段\n    if (k >= i) return quickSelect(i, r, k);        // 答案在右段\n    return a[k];                                    // 答案就是基准这一层\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, k;\n    cin >> n >> k;\n    for (int i = 1; i <= n; i++) cin >> a[i];\n    cout << quickSelect(1, n, k) << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 10-3",
+  "solution": "solutions/ex-10-03.cpp",
+  "solution_name": "ch10_ex3.cpp"
+ },
+ {
+  "id": "ex-11-01",
+  "kind": "example",
+  "chapter": 11,
+  "chapter_title": "深度优先搜索",
+  "label": "例题 11-1",
+  "title": "迷宫可达性（能不能走到出口）",
+  "difficulty": 2,
+  "statement_md": "给一个 n 行 m 列的迷宫，`.` 表示可以走，`#` 表示墙。给起点 `(sx, sy)` 和终点 `(ex, ey)`，判断从起点能不能走到终点。每次只能上下左右走一格。",
+  "input_md": "第一行 n 和 m。接下来 n 行，每行 m 个字符（`.` 或 `#`）。最后一行四个整数 sx、sy、ex、ey（下标从 1 开始）。",
+  "output_md": "能走到输出 `YES`，否则输出 `NO`。",
+  "constraints_md": "1 ≤ n, m ≤ 100，起点和终点都在地图内，可能重合。",
+  "samples": [
+   {
+    "in": "3 3\n...\n.#.\n...\n1 1 3 3",
+    "out": "YES"
+   }
+  ],
+  "tests": [
+   {
+    "in": "3 3\n...\n.#.\n...\n1 1 3 3",
+    "out": "YES"
+   },
+   {
+    "in": "3 3\n...\n###\n...\n1 1 3 3",
+    "out": "NO"
+   },
+   {
+    "in": "2 2\n..\n..\n1 1 1 1",
+    "out": "YES"
+   },
+   {
+    "in": "1 5\n..#..\n1 1 1 5",
+    "out": "NO"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch11_ex1.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 105;\nint n, m, sx, sy, ex, ey;\nchar g[MAXN][MAXN];\nbool vis[MAXN][MAXN];\nint dx[4] = {-1, 1, 0, 0};       // 上、下、左、右\nint dy[4] = {0, 0, -1, 1};\n\nbool dfs(int x, int y) {\n    if (x < 1 || x > n || y < 1 || y > m) return false;   // 出界\n    if (g[x][y] == '#' || vis[x][y]) return false;        // 墙或走过\n    if (x == ex && y == ey) return true;                  // 到终点了\n    vis[x][y] = true;                                     // 打记号，防止绕圈\n    for (int k = 0; k < 4; k++) {\n        if (dfs(x + dx[k], y + dy[k])) return true;       // 找到一条就够了\n    }\n    return false;                                         // 四个方向都走不通\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    cin >> n >> m;\n    for (int i = 1; i <= n; i++)\n        for (int j = 1; j <= m; j++) cin >> g[i][j];\n    cin >> sx >> sy >> ex >> ey;\n\n    cout << (dfs(sx, sy) ? \"YES\" : \"NO\") << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 11-1",
+  "solution": "solutions/ex-11-01.cpp",
+  "solution_name": "ch11_ex1.cpp"
+ },
+ {
+  "id": "ex-11-02",
+  "kind": "example",
+  "chapter": 11,
+  "chapter_title": "深度优先搜索",
+  "label": "例题 11-2",
+  "title": "花溪公园的草坪（连通块计数）",
+  "difficulty": 2,
+  "statement_md": "花溪公园有一片 n 行 m 列的地图，`.` 表示草坪，`#` 表示灌木。上下左右相邻的草坪属于同一块。问草坪一共分成多少块。",
+  "input_md": "第一行 n 和 m。接下来 n 行，每行 m 个字符。",
+  "output_md": "一个整数，表示草坪的块数。",
+  "constraints_md": "1 ≤ n, m ≤ 100。",
+  "samples": [
+   {
+    "in": "3 3\n.#.\n#.#\n.#.",
+    "out": "5"
+   }
+  ],
+  "tests": [
+   {
+    "in": "3 3\n.#.\n#.#\n.#.",
+    "out": "5"
+   },
+   {
+    "in": "2 2\n..\n..",
+    "out": "1"
+   },
+   {
+    "in": "2 3\n###\n###",
+    "out": "0"
+   },
+   {
+    "in": "3 4\n.#..\n####\n...#",
+    "out": "3"
+   },
+   {
+    "in": "1 5\n.#.#.",
+    "out": "3"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch11_ex2.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 105;\nint n, m;\nchar g[MAXN][MAXN];\nint dx[4] = {-1, 1, 0, 0};\nint dy[4] = {0, 0, -1, 1};\n\nvoid dfs(int x, int y) {\n    if (x < 1 || x > n || y < 1 || y > m) return;   // 出界\n    if (g[x][y] != '.') return;                     // 不是草坪（或已访问）\n    g[x][y] = '#';                                  // 淹掉，兼作访问标记\n    for (int k = 0; k < 4; k++) dfs(x + dx[k], y + dy[k]);\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    cin >> n >> m;\n    for (int i = 1; i <= n; i++)\n        for (int j = 1; j <= m; j++) cin >> g[i][j];\n\n    int cnt = 0;\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= m; j++) {\n            if (g[i][j] == '.') {\n                cnt++;              // 新的一块\n                dfs(i, j);          // 把整块淹掉\n            }\n        }\n    }\n    cout << cnt << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 11-2",
+  "solution": "solutions/ex-11-02.cpp",
+  "solution_name": "ch11_ex2.cpp"
+ },
+ {
+  "id": "ex-11-03",
+  "kind": "example",
+  "chapter": 11,
+  "chapter_title": "深度优先搜索",
+  "label": "例题 11-3",
+  "title": "全排列（n 个数的所有排法）",
+  "difficulty": 2,
+  "statement_md": "给 n，输出 1 到 n 的所有全排列，每种排列一行，按字典序从小到大输出。",
+  "input_md": "一个整数 n。",
+  "output_md": "每个排列一行，数字之间一个空格。",
+  "constraints_md": "1 ≤ n ≤ 8。",
+  "samples": [
+   {
+    "in": "3",
+    "out": "1 2 3\n1 3 2\n2 1 3\n2 3 1\n3 1 2\n3 2 1"
+   }
+  ],
+  "tests": [
+   {
+    "in": "1",
+    "out": "1"
+   },
+   {
+    "in": "2",
+    "out": "1 2\n2 1"
+   },
+   {
+    "in": "3",
+    "out": "1 2 3\n1 3 2\n2 1 3\n2 3 1\n3 1 2\n3 2 1"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch11_ex3.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nint n;\nint path[10];              // 当前选出的序列\nbool used[10];             // 数字 i 有没有被用过\n\nvoid dfs(int depth) {      // 已经选好了 depth 个数\n    if (depth == n) {      // 选满了，输出一种排列\n        for (int i = 0; i < n; i++) cout << path[i] << (i == n - 1 ? '\\n' : ' ');\n        return;\n    }\n    for (int x = 1; x <= n; x++) {\n        if (used[x]) continue;      // 这个数已经用过了\n        used[x] = true;             // 做出选择\n        path[depth] = x;\n        dfs(depth + 1);             // 往下走一层\n        used[x] = false;            // 回溯：撤销选择\n    }\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    cin >> n;\n    dfs(0);\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 11-3",
+  "solution": "solutions/ex-11-03.cpp",
+  "solution_name": "ch11_ex3.cpp"
+ },
+ {
+  "id": "ex-12-01",
+  "kind": "example",
+  "chapter": 12,
+  "chapter_title": "广度优先搜索",
+  "label": "例题 12-1",
+  "title": "迷宫最少步数（从 S 到 E 最少走几步）",
+  "difficulty": 2,
+  "statement_md": "给定一个 n×m 的迷宫，`#` 表示墙，`.` 表示空地，`S` 是起点，`E` 是终点。求从 S 到 E 的最少步数；走不到则输出 -1。",
+  "input_md": "第一行两个整数 n、m；接下来 n 行，每行 m 个字符，只含 `.`、`#`、`S`、`E`。",
+  "output_md": "一个整数，表示最少步数或 -1。",
+  "constraints_md": "1 ≤ n, m ≤ 100。",
+  "samples": [
+   {
+    "in": "5 5\nS...#\n.#.#.\n.#...\n.###.\n...E.",
+    "out": "7"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5 5\nS...#\n.#.#.\n.#...\n.###.\n...E.",
+    "out": "7"
+   },
+   {
+    "in": "2 2\nSE\n..",
+    "out": "1"
+   },
+   {
+    "in": "3 3\nS#.\n###\n..E",
+    "out": "-1"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch12_ex1.cpp",
+    "code": "#include <iostream>\n#include <queue>\nusing namespace std;\n\nconst int MAXN = 105;\nchar g[MAXN][MAXN];\nint dist[MAXN][MAXN];\nint n, m, sx, sy, ex, ey;\nint dx[4] = {-1, 1, 0, 0};\nint dy[4] = {0, 0, -1, 1};\n\nint bfs() {\n    for (int i = 1; i <= n; i++)          // 初始化：-1 表示没访问过\n        for (int j = 1; j <= m; j++) dist[i][j] = -1;\n    queue<pair<int, int>> q;\n    dist[sx][sy] = 0;                     // 起点距离为 0，别忘了这一句\n    q.push({sx, sy});\n    while (!q.empty()) {\n        int x = q.front().first;\n        int y = q.front().second;\n        q.pop();\n        if (x == ex && y == ey) return dist[x][y];   // 第一次到终点就是最短\n        for (int k = 0; k < 4; k++) {\n            int nx = x + dx[k];\n            int ny = y + dy[k];\n            if (nx < 1 || nx > n || ny < 1 || ny > m) continue;  // 先判越界\n            if (g[nx][ny] == '#' || dist[nx][ny] != -1) continue;\n            dist[nx][ny] = dist[x][y] + 1;\n            q.push({nx, ny});\n        }\n    }\n    return -1;                            // 队列空了还没到，就是走不通\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    cin >> n >> m;\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= m; j++) {\n            cin >> g[i][j];\n            if (g[i][j] == 'S') { sx = i; sy = j; }\n            if (g[i][j] == 'E') { ex = i; ey = j; }\n        }\n    }\n    cout << bfs() << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 12-1",
+  "solution": "solutions/ex-12-01.cpp",
+  "solution_name": "ch12_ex1.cpp"
+ },
+ {
+  "id": "ex-12-02",
+  "kind": "example",
+  "chapter": 12,
+  "chapter_title": "广度优先搜索",
+  "label": "例题 12-2",
+  "title": "火灾蔓延（每个格子最早第几分钟起火）",
+  "difficulty": 2,
+  "statement_md": "n×m 的地图上，`#` 是墙，`.` 是空地，`F` 是火源。每一分钟，火会向上下左右四个方向蔓延一格，遇到墙停下。求每个格子最早起火的时间；墙和永远烧不到的地方输出 -1。",
+  "input_md": "第一行两个整数 n、m；接下来 n 行，每行 m 个字符，只含 `.`、`#`、`F`。",
+  "output_md": "n 行，每行 m 个整数，用空格隔开。",
+  "constraints_md": "1 ≤ n, m ≤ 100，地图上的火源不超过 n×m 个（一个都没有也要能正常运行）。",
+  "samples": [
+   {
+    "in": "3 5\n.F.#.\n.#...\n...#.",
+    "out": "1 0 1 -1 5\n2 -1 2 3 4\n3 4 3 -1 5"
+   }
+  ],
+  "tests": [
+   {
+    "in": "3 5\n.F.#.\n.#...\n...#.",
+    "out": "1 0 1 -1 5\n2 -1 2 3 4\n3 4 3 -1 5"
+   },
+   {
+    "in": "3 3\nF..\n.#.\n..F",
+    "out": "0 1 2\n1 -1 1\n2 1 0"
+   },
+   {
+    "in": "2 2\n..\n..",
+    "out": "-1 -1\n-1 -1"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch12_ex2.cpp",
+    "code": "#include <iostream>\n#include <queue>\nusing namespace std;\n\nconst int MAXN = 105;\nchar g[MAXN][MAXN];\nint fireTime[MAXN][MAXN];\nint n, m;\nint dx[4] = {-1, 1, 0, 0};\nint dy[4] = {0, 0, -1, 1};\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    cin >> n >> m;\n    queue<pair<int, int>> q;\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= m; j++) {\n            cin >> g[i][j];\n            fireTime[i][j] = -1;          // -1：还没烧到\n            if (g[i][j] == 'F') {\n                fireTime[i][j] = 0;       // 关键：所有火源一起入队\n                q.push({i, j});\n            }\n        }\n    }\n    while (!q.empty()) {\n        int x = q.front().first;\n        int y = q.front().second;\n        q.pop();\n        for (int k = 0; k < 4; k++) {\n            int nx = x + dx[k];\n            int ny = y + dy[k];\n            if (nx < 1 || nx > n || ny < 1 || ny > m) continue;\n            if (g[nx][ny] == '#' || fireTime[nx][ny] != -1) continue;\n            fireTime[nx][ny] = fireTime[x][y] + 1;\n            q.push({nx, ny});\n        }\n    }\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= m; j++) {\n            if (j > 1) cout << \" \";\n            cout << fireTime[i][j];\n        }\n        cout << \"\\n\";\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 12-2",
+  "solution": "solutions/ex-12-02.cpp",
+  "solution_name": "ch12_ex2.cpp"
+ },
+ {
+  "id": "ex-12-03",
+  "kind": "example",
+  "chapter": 12,
+  "chapter_title": "广度优先搜索",
+  "label": "例题 12-3",
+  "title": "倒水问题（两个桶量出 c 升最少几步）",
+  "difficulty": 2,
+  "statement_md": "两个桶容量分别是 a 升和 b 升，开始时都是空的。每次可以装满任意一桶、倒空任意一桶、把一桶倒进另一桶（倒到源桶空或目标桶满为止）。问最少几步能让某个桶里正好有 c 升水；做不到输出 -1。",
+  "input_md": "一行三个整数 a、b、c。",
+  "output_md": "一个整数，表示最少步数或 -1。",
+  "constraints_md": "1 ≤ a, b ≤ 100，0 ≤ c ≤ max(a, b)。",
+  "samples": [
+   {
+    "in": "3 5 4",
+    "out": "6"
+   }
+  ],
+  "tests": [
+   {
+    "in": "3 5 4",
+    "out": "6"
+   },
+   {
+    "in": "5 5 3",
+    "out": "-1"
+   },
+   {
+    "in": "4 3 0",
+    "out": "0"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch12_ex3.cpp",
+    "code": "#include <iostream>\n#include <queue>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 105;\nbool vis[MAXN][MAXN];       // 状态 (x, y)：0 升也合法，所以从 0 开始编号\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int a, b, c;\n    cin >> a >> b >> c;\n\n    queue<pair<int, int>> q;\n    vis[0][0] = true;\n    q.push({0, 0});\n    int step = 0;\n    while (!q.empty()) {\n        int sz = q.size();            // 记下这一层有多少个状态\n        while (sz--) {\n            int x = q.front().first;\n            int y = q.front().second;\n            q.pop();\n            if (x == c || y == c) {   // 目标可能出现在 B 桶，别只判一个桶\n                cout << step << \"\\n\";\n                return 0;\n            }\n            int pourXY = min(x, b - y);   // A 倒给 B：受两个上限约束\n            int pourYX = min(y, a - x);   // B 倒给 A\n            int nx[6] = {a, x, 0, x, x - pourXY, x + pourYX};\n            int ny[6] = {y, b, y, 0, y + pourXY, y - pourYX};\n            for (int k = 0; k < 6; k++) {\n                if (!vis[nx[k]][ny[k]]) {\n                    vis[nx[k]][ny[k]] = true;\n                    q.push({nx[k], ny[k]});\n                }\n            }\n        }\n        step++;                       // 这一层处理完，步数加一\n    }\n    cout << -1 << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 12-3",
+  "solution": "solutions/ex-12-03.cpp",
+  "solution_name": "ch12_ex3.cpp"
+ },
+ {
+  "id": "ex-13-01",
+  "kind": "example",
+  "chapter": 13,
+  "chapter_title": "回溯与剪枝",
+  "label": "例题 13-1",
+  "title": "八皇后（n 皇后有多少种摆法）",
+  "difficulty": 2,
+  "statement_md": "在 n×n 的棋盘上放 n 个皇后，要求任意两个皇后不在同一行、同一列、同一条对角线上。问一共有多少种摆法。",
+  "input_md": "一个整数 n。",
+  "output_md": "一个整数，表示摆法总数。",
+  "constraints_md": "1 ≤ n ≤ 8。",
+  "samples": [
+   {
+    "in": "8",
+    "out": "92"
+   }
+  ],
+  "tests": [
+   {
+    "in": "8",
+    "out": "92"
+   },
+   {
+    "in": "4",
+    "out": "2"
+   },
+   {
+    "in": "1",
+    "out": "1"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch13_ex1.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nint n, ans = 0;\nbool col[20], diag1[40], diag2[40];\n\nvoid dfs(int row) {                       // 准备放第 row 行的皇后\n    if (row > n) {                        // n 行都放好了，是一个合法方案\n        ans++;\n        return;\n    }\n    for (int c = 1; c <= n; c++) {\n        int d1 = row - c + n;             // 主对角线编号，加 n 防负数\n        int d2 = row + c;                 // 副对角线编号\n        if (col[c] || diag1[d1] || diag2[d2]) continue;   // 冲突，换一列\n        col[c] = diag1[d1] = diag2[d2] = true;            // 做选择\n        dfs(row + 1);\n        col[c] = diag1[d1] = diag2[d2] = false;           // 撤销选择\n    }\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    cin >> n;\n    dfs(1);\n    cout << ans << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 13-1",
+  "solution": "solutions/ex-13-01.cpp",
+  "solution_name": "ch13_ex1.cpp"
+ },
+ {
+  "id": "ex-13-02",
+  "kind": "example",
+  "chapter": 13,
+  "chapter_title": "回溯与剪枝",
+  "label": "例题 13-2",
+  "title": "组合总和（挑出和等于 target 的所有组合）",
+  "difficulty": 2,
+  "statement_md": "给定 n 个正整数和一个目标值 target，从这 n 个数里挑出若干个（每个数最多用一次），使它们的和正好等于 target。输出所有不重复的组合，每组内数字按从小到大排列；最后输出组合个数。",
+  "input_md": "第一行两个整数 n、target；第二行 n 个正整数。",
+  "output_md": "每行一组组合（数字间用空格隔开），最后一行一个整数表示组合个数；没有组合时只输出 0。",
+  "constraints_md": "1 ≤ n ≤ 20，1 ≤ target ≤ 1000，1 ≤ a[i] ≤ 100。",
+  "samples": [
+   {
+    "in": "6 8\n10 1 2 7 6 1",
+    "out": "1 1 6\n1 7\n2 6\n3"
+   }
+  ],
+  "tests": [
+   {
+    "in": "6 8\n10 1 2 7 6 1",
+    "out": "1 1 6\n1 7\n2 6\n3"
+   },
+   {
+    "in": "3 2\n1 1 1",
+    "out": "1 1\n1"
+   },
+   {
+    "in": "3 5\n2 2 2",
+    "out": "0"
+   },
+   {
+    "in": "1 7\n7",
+    "out": "7\n1"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch13_ex2.cpp",
+    "code": "#include <iostream>\n#include <algorithm>\n#include <vector>\nusing namespace std;\n\nconst int MAXN = 105;\nint a[MAXN], n, target, cnt = 0;\nvector<int> path;\n\nvoid dfs(int start, int remain) {\n    if (remain == 0) {                    // 正好凑够，输出一组\n        for (size_t i = 0; i < path.size(); i++) {\n            if (i > 0) cout << \" \";\n            cout << path[i];\n        }\n        cout << \"\\n\";\n        cnt++;\n        return;\n    }\n    for (int i = start; i <= n; i++) {\n        if (a[i] > remain) break;         // 已排序：后面的更大，直接剪枝\n        if (i > start && a[i] == a[i - 1]) continue;  // 同层跳过重复值\n        path.push_back(a[i]);             // 做选择\n        dfs(i + 1, remain - a[i]);        // 每个数最多用一次，从 i+1 继续\n        path.pop_back();                  // 撤销选择\n    }\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    cin >> n >> target;\n    for (int i = 1; i <= n; i++) cin >> a[i];\n    sort(a + 1, a + n + 1);\n    dfs(1, target);\n    cout << cnt << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 13-2",
+  "solution": "solutions/ex-13-02.cpp",
+  "solution_name": "ch13_ex2.cpp"
+ },
+ {
+  "id": "ex-13-03",
+  "kind": "example",
+  "chapter": 13,
+  "chapter_title": "回溯与剪枝",
+  "label": "例题 13-3",
+  "title": "数独（9×9 入门版）",
+  "difficulty": 2,
+  "statement_md": "给一个 9×9 的数独盘面，0 表示空格，1～9 表示已填数字。把它补全成合法的数独：每行、每列、每个 3×3 宫内 1～9 各出现一次。保证有唯一解。",
+  "input_md": "9 行，每行 9 个字符。",
+  "output_md": "9 行，每行 9 个数字，数字间用空格隔开。",
+  "constraints_md": "固定 9×9，题目保证有唯一解。",
+  "samples": [
+   {
+    "in": "530070000\n600195000\n098000060\n800060003\n400803001\n700020006\n060000280\n000419005\n000080079",
+    "out": "5 3 4 6 7 8 9 1 2\n6 7 2 1 9 5 3 4 8\n1 9 8 3 4 2 5 6 7\n8 5 9 7 6 1 4 2 3\n4 2 6 8 5 3 7 9 1\n7 1 3 9 2 4 8 5 6\n9 6 1 5 3 7 2 8 4\n2 8 7 4 1 9 6 3 5\n3 4 5 2 8 6 1 7 9"
+   }
+  ],
+  "tests": [
+   {
+    "in": "530070000\n600195000\n098000060\n800060003\n400803001\n700020006\n060000280\n000419005\n000080079",
+    "out": "5 3 4 6 7 8 9 1 2\n6 7 2 1 9 5 3 4 8\n1 9 8 3 4 2 5 6 7\n8 5 9 7 6 1 4 2 3\n4 2 6 8 5 3 7 9 1\n7 1 3 9 2 4 8 5 6\n9 6 1 5 3 7 2 8 4\n2 8 7 4 1 9 6 3 5\n3 4 5 2 8 6 1 7 9"
+   },
+   {
+    "in": "003020600\n900305001\n001806400\n008102900\n700000008\n006708200\n002609500\n800203009\n005010300",
+    "out": "4 8 3 9 2 1 6 5 7\n9 6 7 3 4 5 8 2 1\n2 5 1 8 7 6 4 9 3\n5 4 8 1 3 2 9 7 6\n7 2 9 5 6 4 1 3 8\n1 3 6 7 9 8 2 4 5\n3 7 2 6 8 9 5 1 4\n8 1 4 2 5 3 7 6 9\n6 9 5 4 1 7 3 8 2"
+   },
+   {
+    "in": "534678912\n672195348\n198342567\n859761423\n426853791\n713924856\n961537284\n287419635\n345286179",
+    "out": "5 3 4 6 7 8 9 1 2\n6 7 2 1 9 5 3 4 8\n1 9 8 3 4 2 5 6 7\n8 5 9 7 6 1 4 2 3\n4 2 6 8 5 3 7 9 1\n7 1 3 9 2 4 8 5 6\n9 6 1 5 3 7 2 8 4\n2 8 7 4 1 9 6 3 5\n3 4 5 2 8 6 1 7 9"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch13_ex3.cpp",
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint a[10][10];\nbool row[10][10], col[10][10], box[10][10];\n\nint boxId(int r, int c) {                    // 3×3 宫编号 1..9\n    return (r - 1) / 3 * 3 + (c - 1) / 3 + 1;\n}\n\nbool solve(int pos) {                        // pos：0..80，按行优先扫描\n    if (pos == 81) return true;              // 81 格全部填完\n    int r = pos / 9 + 1, c = pos % 9 + 1;\n    if (a[r][c] != 0) return solve(pos + 1); // 题目给的数，直接下一格\n    for (int v = 1; v <= 9; v++) {\n        int b = boxId(r, c);\n        if (row[r][v] || col[c][v] || box[b][v]) continue;  // 三个条件都不许\n        a[r][c] = v;                          // 做选择\n        row[r][v] = col[c][v] = box[b][v] = true;\n        if (solve(pos + 1)) return true;      // 一旦找到解就收工\n        a[r][c] = 0;                          // 撤销选择\n        row[r][v] = col[c][v] = box[b][v] = false;\n    }\n    return false;                             // 1～9 都放不了，这格无解\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    for (int i = 1; i <= 9; i++) {\n        string line;\n        cin >> line;                          // 读一整行 9 个字符\n        for (int j = 1; j <= 9; j++) {\n            int v = line[j - 1] - '0';\n            a[i][j] = v;\n            if (v != 0) {                     // 题目给的数，记进三个标记数组\n                int b = boxId(i, j);\n                row[i][v] = col[j][v] = box[b][v] = true;\n            }\n        }\n    }\n    solve(0);\n    for (int i = 1; i <= 9; i++) {\n        for (int j = 1; j <= 9; j++) {\n            if (j > 1) cout << \" \";\n            cout << a[i][j];\n        }\n        cout << \"\\n\";\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 13-3",
+  "solution": "solutions/ex-13-03.cpp",
+  "solution_name": "ch13_ex3.cpp"
+ },
+ {
+  "id": "ex-14-01",
+  "kind": "example",
+  "chapter": 14,
+  "chapter_title": "栈、队列与单调结构",
+  "label": "例题 14-1",
+  "title": "括号匹配（这串括号合不合法）",
+  "difficulty": 2,
+  "statement_md": "给定一个只由 `()`、`[]`、`{}` 组成的字符串，判断括号是否完全匹配。",
+  "input_md": "一行字符串，长度不超过 10^5。",
+  "output_md": "匹配输出 `YES`，不匹配输出 `NO`。",
+  "constraints_md": "1 ≤ 字符串长度 ≤ 10^5。",
+  "samples": [
+   {
+    "in": "{[()]}",
+    "out": "YES"
+   }
+  ],
+  "tests": [
+   {
+    "in": "{[()]}",
+    "out": "YES"
+   },
+   {
+    "in": "([)]",
+    "out": "NO"
+   },
+   {
+    "in": "(((",
+    "out": "NO"
+   },
+   {
+    "in": "]",
+    "out": "NO"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch14_ex1.cpp",
+    "code": "#include <iostream>\n#include <stack>\n#include <string>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    string s;\n    cin >> s;\n    stack<char> st;\n    bool ok = true;\n    for (char ch : s) {\n        if (ch == '(' || ch == '[' || ch == '{') {\n            st.push(ch);                     // 左括号先存着，等它的右括号\n        } else {\n            if (st.empty()) {                // 没有左括号可配\n                ok = false;\n                break;\n            }\n            char top = st.top();\n            if ((ch == ')' && top != '(') ||\n                (ch == ']' && top != '[') ||\n                (ch == '}' && top != '{')) {\n                ok = false;                  // 配错款了\n                break;\n            }\n            st.pop();                        // 配对成功，一起消掉\n        }\n    }\n    if (!st.empty()) ok = false;             // 左括号剩下了，没配完\n    cout << (ok ? \"YES\" : \"NO\") << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 14-1",
+  "solution": "solutions/ex-14-01.cpp",
+  "solution_name": "ch14_ex1.cpp"
+ },
+ {
+  "id": "ex-14-02",
+  "kind": "example",
+  "chapter": 14,
+  "chapter_title": "栈、队列与单调结构",
+  "label": "例题 14-2",
+  "title": "下一个更大元素（每个数右边第一个更大值）",
+  "difficulty": 2,
+  "statement_md": "给定 n 个整数，对每个数输出它右边第一个比它大的数；不存在则输出 -1。",
+  "input_md": "第一行一个整数 n；第二行 n 个整数。",
+  "output_md": "一行 n 个整数，用空格隔开。",
+  "constraints_md": "1 ≤ n ≤ 10^5，1 ≤ a[i] ≤ 10^9。",
+  "samples": [
+   {
+    "in": "5\n2 1 5 3 4",
+    "out": "5 5 -1 4 -1"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5\n2 1 5 3 4",
+    "out": "5 5 -1 4 -1"
+   },
+   {
+    "in": "3\n5 4 3",
+    "out": "-1 -1 -1"
+   },
+   {
+    "in": "1\n7",
+    "out": "-1"
+   },
+   {
+    "in": "4\n3 3 2 4",
+    "out": "4 4 4 -1"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch14_ex2.cpp",
+    "code": "#include <iostream>\n#include <stack>\nusing namespace std;\n\nconst int MAXN = 100005;\nint a[MAXN], ans[MAXN];          // ans[i] 存\"i 右边第一个更大元素的下标\"\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n;\n    cin >> n;\n    for (int i = 1; i <= n; i++) cin >> a[i];\n    stack<int> st;               // 存下标；对应数值从栈底到栈顶递减\n    for (int i = 1; i <= n; i++) {\n        while (!st.empty() && a[st.top()] < a[i]) {\n            ans[st.top()] = i;   // 栈顶那个人终于等到比他高的\n            st.pop();\n        }\n        st.push(i);\n    }\n    while (!st.empty()) {        // 栈里剩下的，右边没有更大的了\n        ans[st.top()] = 0;\n        st.pop();\n    }\n    for (int i = 1; i <= n; i++) {\n        if (i > 1) cout << \" \";\n        cout << (ans[i] == 0 ? -1 : a[ans[i]]);\n    }\n    cout << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 14-2",
+  "solution": "solutions/ex-14-02.cpp",
+  "solution_name": "ch14_ex2.cpp"
+ },
+ {
+  "id": "ex-14-03",
+  "kind": "example",
+  "chapter": 14,
+  "chapter_title": "栈、队列与单调结构",
+  "label": "例题 14-3",
+  "title": "滑动窗口最大值（每个窗口里最大的数）",
+  "difficulty": 2,
+  "statement_md": "给定 n 个数和一个窗口大小 k，窗口从左到右每次滑动一格，输出每个窗口中的最大值。",
+  "input_md": "第一行两个整数 n、k；第二行 n 个整数。",
+  "output_md": "一行，共 n-k+1 个整数，用空格隔开。",
+  "constraints_md": "1 ≤ k ≤ n ≤ 10^5，-10^9 ≤ a[i] ≤ 10^9。",
+  "samples": [
+   {
+    "in": "8 3\n1 3 -1 -3 5 3 6 7",
+    "out": "3 3 5 5 6 7"
+   }
+  ],
+  "tests": [
+   {
+    "in": "8 3\n1 3 -1 -3 5 3 6 7",
+    "out": "3 3 5 5 6 7"
+   },
+   {
+    "in": "1 1\n9",
+    "out": "9"
+   },
+   {
+    "in": "4 4\n4 2 8 1",
+    "out": "8"
+   },
+   {
+    "in": "5 2\n7 7 7 7 7",
+    "out": "7 7 7 7"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch14_ex3.cpp",
+    "code": "#include <iostream>\n#include <deque>\nusing namespace std;\n\nconst int MAXN = 100005;\nint a[MAXN];\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n, k;\n    cin >> n >> k;\n    for (int i = 1; i <= n; i++) cin >> a[i];\n    deque<int> dq;                       // 存下标；对应值从队头到队尾递减\n    for (int i = 1; i <= n; i++) {\n        while (!dq.empty() && dq.front() <= i - k) dq.pop_front();  // 挤出窗口\n        while (!dq.empty() && a[dq.back()] <= a[i]) dq.pop_back();  // 更小的没用了\n        dq.push_back(i);\n        if (i >= k) {                    // 第一个完整窗口出现了\n            if (i > k) cout << \" \";\n            cout << a[dq.front()];       // 队头就是窗口内的最大值\n        }\n    }\n    cout << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 14-3",
+  "solution": "solutions/ex-14-03.cpp",
+  "solution_name": "ch14_ex3.cpp"
+ },
+ {
+  "id": "ex-15-01",
+  "kind": "example",
+  "chapter": 15,
+  "chapter_title": "哈希、集合与映射",
+  "label": "例题 15-1",
+  "title": "两数之和（哪两个数加起来等于 target）",
+  "difficulty": 2,
+  "statement_md": "给定 n 个整数和目标值 target，找出两个数，使它们的和等于 target。题目保证恰有一组解。输出这两个数的下标（从 1 开始，小的在前）。",
+  "input_md": "第一行两个整数 n、target；第二行 n 个整数。",
+  "output_md": "两个整数，表示下标；无解输出 -1。",
+  "constraints_md": "2 ≤ n ≤ 10^5，-10^9 ≤ a[i], target ≤ 10^9。",
+  "samples": [
+   {
+    "in": "5 9\n2 7 11 15 4",
+    "out": "1 2"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5 9\n2 7 11 15 4",
+    "out": "1 2"
+   },
+   {
+    "in": "2 3\n1 2",
+    "out": "1 2"
+   },
+   {
+    "in": "4 2\n5 -3 6 1",
+    "out": "1 2"
+   },
+   {
+    "in": "3 0\n-5 5 7",
+    "out": "1 2"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch15_ex1.cpp",
+    "code": "#include <iostream>\n#include <unordered_map>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n;\n    long long target;\n    cin >> n >> target;\n    unordered_map<long long, int> pos;   // 值 → 第一次出现的下标\n    for (int j = 1; j <= n; j++) {\n        long long x;\n        cin >> x;\n        auto it = pos.find(target - x);  // 先查补数，再存自己\n        if (it != pos.end()) {\n            cout << it->second << \" \" << j << \"\\n\";\n            return 0;                    // 题目保证唯一解，找到就收工\n        }\n        if (pos.find(x) == pos.end()) pos[x] = j;  // 只记第一次出现\n    }\n    cout << -1 << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 15-1",
+  "solution": "solutions/ex-15-01.cpp",
+  "solution_name": "ch15_ex1.cpp"
+ },
+ {
+  "id": "ex-15-02",
+  "kind": "example",
+  "chapter": 15,
+  "chapter_title": "哈希、集合与映射",
+  "label": "例题 15-2",
+  "title": "单词计数（按字典序输出每个词出现几次）",
+  "difficulty": 2,
+  "statement_md": "给定 n 个单词（只含小写字母），统计每个单词出现的次数，按字典序输出。",
+  "input_md": "第一行一个整数 n；接下来 n 行，每行一个单词。",
+  "output_md": "每行一个单词和它的出现次数，中间用空格隔开，按字典序排列。",
+  "constraints_md": "1 ≤ n ≤ 10^5，单词长度不超过 20。",
+  "samples": [
+   {
+    "in": "6\napple\nbanana\napple\ncherry\nbanana\napple",
+    "out": "apple 3\nbanana 2\ncherry 1"
+   }
+  ],
+  "tests": [
+   {
+    "in": "6\napple\nbanana\napple\ncherry\nbanana\napple",
+    "out": "apple 3\nbanana 2\ncherry 1"
+   },
+   {
+    "in": "1\nzzz",
+    "out": "zzz 1"
+   },
+   {
+    "in": "5\na\na\na\nb\nb",
+    "out": "a 3\nb 2"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch15_ex2.cpp",
+    "code": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n;\n    cin >> n;\n    map<string, int> cnt;            // 键自动按字典序排好\n    for (int i = 1; i <= n; i++) {\n        string w;\n        cin >> w;\n        cnt[w]++;                    // 不存在则新建并置 0，再自增\n    }\n    for (const auto &kv : cnt) {     // 有序遍历，直接就是字典序\n        cout << kv.first << \" \" << kv.second << \"\\n\";\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 15-2",
+  "solution": "solutions/ex-15-02.cpp",
+  "solution_name": "ch15_ex2.cpp"
+ },
+ {
+  "id": "ex-15-03",
+  "kind": "example",
+  "chapter": 15,
+  "chapter_title": "哈希、集合与映射",
+  "label": "例题 15-3",
+  "title": "子串相等查询（滚动哈希版）",
+  "difficulty": 2,
+  "statement_md": "给定一个长度不超过 10^5 的字符串（只含小写字母）和 q 次询问，每次给出两个子串的左右端点，判断这两个子串是否完全相同。",
+  "input_md": "第一行一个字符串 s；第二行一个整数 q；接下来 q 行，每行四个整数 l1、r1、l2、r2（下标从 1 开始）。",
+  "output_md": "每次询问输出一行 `YES` 或 `NO`。",
+  "constraints_md": "1 ≤ |s| ≤ 10^5，1 ≤ q ≤ 10^5。",
+  "samples": [
+   {
+    "in": "abacaba\n4\n1 3 5 7\n1 2 4 5\n2 4 3 5\n7 7 1 1",
+    "out": "YES\nNO\nNO\nYES"
+   }
+  ],
+  "tests": [
+   {
+    "in": "abacaba\n4\n1 3 5 7\n1 2 4 5\n2 4 3 5\n7 7 1 1",
+    "out": "YES\nNO\nNO\nYES"
+   },
+   {
+    "in": "aaaaa\n2\n1 3 2 4\n1 1 5 5",
+    "out": "YES\nYES"
+   },
+   {
+    "in": "z\n1\n1 1 1 1",
+    "out": "YES"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch15_ex3.cpp",
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\nusing ull = unsigned long long;\n\nconst int MAXN = 100005;\null h[MAXN], pw[MAXN];           // h：前缀哈希；pw：base 的幂\nconst ull BASE = 131;            // 比字符集大的质数，冲突概率低\n\null getHash(int l, int r) {      // 子串 s[l..r] 的哈希（1-indexed）\n    return h[r] - h[l - 1] * pw[r - l + 1];   // 无符号溢出 = 对 2^64 取模\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    string s;\n    cin >> s;\n    int n = (int)s.size();\n    pw[0] = 1;\n    for (int i = 1; i <= n; i++) {\n        h[i] = h[i - 1] * BASE + (ull)s[i - 1];  // 逐位\"进位\"求前缀哈希\n        pw[i] = pw[i - 1] * BASE;\n    }\n    int q;\n    cin >> q;\n    while (q--) {\n        int l1, r1, l2, r2;\n        cin >> l1 >> r1 >> l2 >> r2;\n        if (getHash(l1, r1) == getHash(l2, r2)) cout << \"YES\\n\";\n        else cout << \"NO\\n\";\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 15-3",
+  "solution": "solutions/ex-15-03.cpp",
+  "solution_name": "ch15_ex3.cpp"
+ },
+ {
+  "id": "ex-16-01",
+  "kind": "example",
+  "chapter": 16,
+  "chapter_title": "堆与优先队列",
+  "label": "例题 16-1",
+  "title": "数据流第 k 大（每读一个数就报一次）",
+  "difficulty": 2,
+  "statement_md": "依次输入 n 个整数，每输入一个数，输出\"当前已输入的所有数中第 k 大的数\"；如果输入的数不足 k 个，输出 -1。",
+  "input_md": "第一行两个整数 n、k；第二行 n 个整数。",
+  "output_md": "一行 n 个整数，空格隔开。",
+  "constraints_md": "1 ≤ k ≤ n ≤ 10^5，-10^9 ≤ a[i] ≤ 10^9。",
+  "samples": [
+   {
+    "in": "5 3\n3 1 4 1 5",
+    "out": "-1 -1 1 1 3"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5 3\n3 1 4 1 5",
+    "out": "-1 -1 1 1 3"
+   },
+   {
+    "in": "4 4\n100 20 50 10",
+    "out": "-1 -1 -1 10"
+   },
+   {
+    "in": "3 1\n5 2 8",
+    "out": "5 5 8"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch16_ex1.cpp",
+    "code": "#include <iostream>\n#include <queue>\n#include <vector>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n, k;\n    cin >> n >> k;\n    // 小根堆：堆顶是\"前 k 大\"里最小的那个，也就是第 k 大\n    priority_queue<long long, vector<long long>, greater<long long>> pq;\n    for (int i = 1; i <= n; i++) {\n        long long x;\n        cin >> x;\n        pq.push(x);\n        if ((int)pq.size() > k) pq.pop();   // 超出 k 个，弹掉最小的\n        if (i < k) {\n            if (i > 1) cout << \" \";\n            cout << -1;\n        } else {\n            if (i > 1) cout << \" \";\n            cout << pq.top();\n        }\n    }\n    cout << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 16-1",
+  "solution": "solutions/ex-16-01.cpp",
+  "solution_name": "ch16_ex1.cpp"
+ },
+ {
+  "id": "ex-16-02",
+  "kind": "example",
+  "chapter": 16,
+  "chapter_title": "堆与优先队列",
+  "label": "例题 16-2",
+  "title": "合并果子（最少消耗多少体力）",
+  "difficulty": 2,
+  "statement_md": "有 n 堆果子，每次合并两堆，消耗的体力为两堆重量之和。把所有果子合并成一堆，求最小的总消耗。",
+  "input_md": "第一行一个整数 n；第二行 n 个整数，表示每堆果子的重量。",
+  "output_md": "一个整数，表示最小总消耗。",
+  "constraints_md": "1 ≤ n ≤ 10^4，1 ≤ 每堆重量 ≤ 10^4。",
+  "samples": [
+   {
+    "in": "3\n1 2 9",
+    "out": "15"
+   }
+  ],
+  "tests": [
+   {
+    "in": "3\n1 2 9",
+    "out": "15"
+   },
+   {
+    "in": "4\n1 2 3 4",
+    "out": "19"
+   },
+   {
+    "in": "1\n100",
+    "out": "0"
+   },
+   {
+    "in": "5\n5 5 5 5 5",
+    "out": "60"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch16_ex2.cpp",
+    "code": "#include <iostream>\n#include <queue>\n#include <vector>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n;\n    cin >> n;\n    priority_queue<long long, vector<long long>, greater<long long>> pq;\n    for (int i = 1; i <= n; i++) {\n        long long x;\n        cin >> x;\n        pq.push(x);\n    }\n    long long total = 0;\n    while (pq.size() > 1) {\n        long long a = pq.top();\n        pq.pop();\n        long long b = pq.top();\n        pq.pop();\n        total += a + b;          // 这一趟合并消耗 a+b\n        pq.push(a + b);          // 新堆放回去，参与后面的合并\n    }\n    cout << total << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 16-2",
+  "solution": "solutions/ex-16-02.cpp",
+  "solution_name": "ch16_ex2.cpp"
+ },
+ {
+  "id": "ex-16-03",
+  "kind": "example",
+  "chapter": 16,
+  "chapter_title": "堆与优先队列",
+  "label": "例题 16-3",
+  "title": "动态中位数（每读一个数就报中位数）",
+  "difficulty": 2,
+  "statement_md": "依次输入 n 个整数，每输入一个，输出当前所有数（含刚输入的这个）的中位数。若有偶数个，输出较小的那个中位数。",
+  "input_md": "第一行一个整数 n；第二行 n 个整数。",
+  "output_md": "n 行，每行一个整数。",
+  "constraints_md": "1 ≤ n ≤ 10^5，-10^9 ≤ a[i] ≤ 10^9。",
+  "samples": [
+   {
+    "in": "5\n1 3 2 6 5",
+    "out": "1\n1\n2\n2\n3"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5\n1 3 2 6 5",
+    "out": "1\n1\n2\n2\n3"
+   },
+   {
+    "in": "4\n5 1 9 3",
+    "out": "5\n1\n5\n3"
+   },
+   {
+    "in": "2\n-3 -7",
+    "out": "-3\n-7"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch16_ex3.cpp",
+    "code": "#include <iostream>\n#include <queue>\n#include <vector>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n;\n    cin >> n;\n    priority_queue<long long> lo;          // 左半：大根堆\n    priority_queue<long long, vector<long long>, greater<long long>> hi;  // 右半：小根堆\n    for (int i = 1; i <= n; i++) {\n        long long x;\n        cin >> x;\n        lo.push(x);\n        hi.push(lo.top());                 // 左边最大的挪到右边，保证有序分割\n        lo.pop();\n        if (hi.size() > lo.size()) {       // 左半只允许比右半多 0 或 1 个\n            lo.push(hi.top());\n            hi.pop();\n        }\n        cout << lo.top() << \"\\n\";          // 左堆顶就是中位数\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 16-3",
+  "solution": "solutions/ex-16-03.cpp",
+  "solution_name": "ch16_ex3.cpp"
+ },
+ {
+  "id": "ex-17-01",
+  "kind": "example",
+  "chapter": 17,
+  "chapter_title": "并查集",
+  "label": "例题 17-1",
+  "title": "亲戚关系查询",
+  "difficulty": 2,
+  "statement_md": "n 个人之间有 m 条亲戚关系，亲戚关系可以传递。一共 q 次询问，每次给出两个人，问他们是不是亲戚。",
+  "input_md": "第一行三个整数 n、m、q。接下来 m 行，每行两个整数 a、b，表示 a 和 b 是亲戚；再接下来 q 行，每行两个整数 a、b，表示一次询问。",
+  "output_md": "每个询问输出一行，是亲戚输出 `Yes`，否则输出 `No`。",
+  "constraints_md": "1 ≤ n, m, q ≤ 10^5。",
+  "samples": [
+   {
+    "in": "5 3 4\n1 2\n2 3\n4 5\n1 3\n1 4\n3 2\n4 4",
+    "out": "Yes\nNo\nYes\nYes"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5 3 4\n1 2\n2 3\n4 5\n1 3\n1 4\n3 2\n4 4",
+    "out": "Yes\nNo\nYes\nYes"
+   },
+   {
+    "in": "1 0 1\n1 1",
+    "out": "Yes"
+   },
+   {
+    "in": "3 2 3\n1 1\n2 2\n1 2\n1 1\n3 2",
+    "out": "No\nYes\nNo"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch17_ex1.cpp",
+    "code": "#include <iostream>\n#include <utility>\nusing namespace std;\n\nconst int MAXN = 100005;\nint fa[MAXN], sz[MAXN];\n\nint findRoot(int x) {\n    if (fa[x] == x) return x;\n    return fa[x] = findRoot(fa[x]);        // 路径压缩：回来时直接挂到根上\n}\n\nvoid unite(int a, int b) {\n    int ra = findRoot(a), rb = findRoot(b);\n    if (ra == rb) return;\n    if (sz[ra] < sz[rb]) swap(ra, rb);     // 小树挂到大树下面，控制树高\n    fa[rb] = ra;\n    sz[ra] += sz[rb];\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m, q;\n    cin >> n >> m >> q;\n    for (int i = 1; i <= n; i++) {\n        fa[i] = i;\n        sz[i] = 1;\n    }\n    for (int i = 0; i < m; i++) {\n        int a, b;\n        cin >> a >> b;\n        unite(a, b);\n    }\n    while (q--) {\n        int a, b;\n        cin >> a >> b;\n        cout << (findRoot(a) == findRoot(b) ? \"Yes\" : \"No\") << \"\\n\";\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 17-1",
+  "solution": "solutions/ex-17-01.cpp",
+  "solution_name": "ch17_ex1.cpp"
+ },
+ {
+  "id": "ex-17-02",
+  "kind": "example",
+  "chapter": 17,
+  "chapter_title": "并查集",
+  "label": "例题 17-2",
+  "title": "连通块与修路",
+  "difficulty": 2,
+  "statement_md": "n 个点之间有 m 条无向边，求连通块个数，以及最少还要加几条边才能让所有点连通。",
+  "input_md": "第一行两个整数 n、m。接下来 m 行，每行两个整数 a、b，表示 a 和 b 之间有一条边。",
+  "output_md": "第一行输出连通块个数，第二行输出最少需要加的边数。",
+  "constraints_md": "1 ≤ n ≤ 10^5，0 ≤ m ≤ 2×10^5。",
+  "samples": [
+   {
+    "in": "4 2\n1 2\n3 4",
+    "out": "2\n1"
+   }
+  ],
+  "tests": [
+   {
+    "in": "4 2\n1 2\n3 4",
+    "out": "2\n1"
+   },
+   {
+    "in": "3 3\n1 2\n2 3\n1 3",
+    "out": "1\n0"
+   },
+   {
+    "in": "1 0",
+    "out": "1\n0"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch17_ex2.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 100005;\nint fa[MAXN];\n\nint findRoot(int x) {\n    if (fa[x] == x) return x;\n    return fa[x] = findRoot(fa[x]);\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m;\n    cin >> n >> m;\n    for (int i = 1; i <= n; i++) fa[i] = i;\n    int comp = n;                    // 一开始每个点自成一伙\n    for (int i = 0; i < m; i++) {\n        int a, b;\n        cin >> a >> b;\n        int ra = findRoot(a), rb = findRoot(b);\n        if (ra != rb) {              // 只有真的合并成功，伙数才减一\n            fa[rb] = ra;\n            comp--;\n        }\n    }\n    cout << comp << \"\\n\" << comp - 1 << \"\\n\";   // 第二行：最少加几条边\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 17-2",
+  "solution": "solutions/ex-17-02.cpp",
+  "solution_name": "ch17_ex2.cpp"
+ },
+ {
+  "id": "ex-17-03",
+  "kind": "example",
+  "chapter": 17,
+  "chapter_title": "并查集",
+  "label": "例题 17-3",
+  "title": "食物链",
+  "difficulty": 2,
+  "statement_md": "n 只动物分属 A、B、C 三类，A 吃 B，B 吃 C，C 吃 A。给出 k 句话，每句说\"x 和 y 是同类\"或\"x 吃 y\"，问有多少句是假话。x、y 超出 1 到 n 的话也算假话。",
+  "input_md": "第一行两个整数 n、k。接下来 k 行，每行三个整数 op、x、y：op = 1 表示 x 和 y 同类，op = 2 表示 x 吃 y。",
+  "output_md": "一个整数，表示假话的数量。",
+  "constraints_md": "1 ≤ n ≤ 5×10^4，1 ≤ k ≤ 10^5。",
+  "samples": [
+   {
+    "in": "100 7\n1 101 1\n2 1 2\n2 2 3\n2 3 3\n1 1 3\n2 3 1\n1 5 5",
+    "out": "3"
+   }
+  ],
+  "tests": [
+   {
+    "in": "100 7\n1 101 1\n2 1 2\n2 2 3\n2 3 3\n1 1 3\n2 3 1\n1 5 5",
+    "out": "3"
+   },
+   {
+    "in": "1 2\n1 1 1\n2 1 1",
+    "out": "1"
+   },
+   {
+    "in": "2 1\n2 1 2",
+    "out": "0"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch17_ex3.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 50005;\nint fa[MAXN], rel[MAXN];   // rel：0 同类，1 x 吃上级，2 上级吃 x\n\nint findRoot(int x) {\n    if (fa[x] == x) return x;\n    int p = fa[x];                     // 先存旧上级\n    int root = findRoot(p);\n    rel[x] = (rel[x] + rel[p]) % 3;    // 拼出 x 到根的关系\n    return fa[x] = root;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, k;\n    cin >> n >> k;\n    for (int i = 1; i <= n; i++) {\n        fa[i] = i;\n        rel[i] = 0;\n    }\n    int lie = 0;\n    for (int i = 0; i < k; i++) {\n        int op, x, y;\n        cin >> op >> x >> y;\n        if (x > n || y > n) { lie++; continue; }          // 编号根本不存在\n        if (op == 2 && x == y) { lie++; continue; }        // 自己吃自己，必假\n        int rx = findRoot(x), ry = findRoot(y);\n        int want = (op == 1 ? 0 : 1);                      // 期望的 x 对 y 关系\n        int now = (rel[x] - rel[y] + 3) % 3;               // 现在已知的关系\n        if (rx == ry) {\n            if (now != want) lie++;\n        } else {\n            fa[rx] = ry;\n            rel[rx] = (want - now + 3) % 3;                // 让 rx 对 ry 满足 want\n        }\n    }\n    cout << lie << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 17-3",
+  "solution": "solutions/ex-17-03.cpp",
+  "solution_name": "ch17_ex3.cpp"
+ },
+ {
+  "id": "ex-18-01",
+  "kind": "example",
+  "chapter": 18,
+  "chapter_title": "树状数组与线段树",
+  "label": "例题 18-1",
+  "title": "树状数组求逆序对",
+  "difficulty": 2,
+  "statement_md": "给定一个长度为 n 的整数序列，求逆序对的个数。逆序对是满足 `i < j` 且 `a[i] > a[j]` 的一对数。",
+  "input_md": "第一行一个整数 n。第二行 n 个整数，表示 `a[1]` 到 `a[n]`。",
+  "output_md": "一个整数，表示逆序对个数。",
+  "constraints_md": "1 ≤ n ≤ 10^5，1 ≤ `a[i]` ≤ n。",
+  "samples": [
+   {
+    "in": "5\n3 1 4 5 2",
+    "out": "4"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5\n3 1 4 5 2",
+    "out": "4"
+   },
+   {
+    "in": "1\n1",
+    "out": "0"
+   },
+   {
+    "in": "5\n2 2 2 2 2",
+    "out": "0"
+   },
+   {
+    "in": "6\n6 5 4 3 2 1",
+    "out": "15"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch18_ex1.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 100005;\nint n, tree[MAXN];\n\nvoid add(int pos, int val) {\n    for (; pos <= n; pos += pos & -pos) tree[pos] += val;\n}\n\nint query(int pos) {                        // 求 a[1..pos] 的和\n    int sum = 0;\n    for (; pos > 0; pos -= pos & -pos) sum += tree[pos];\n    return sum;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    cin >> n;\n    long long ans = 0;                      // 逆序对最多约 n^2/2 个，会超过 int\n    for (int i = 1; i <= n; i++) {\n        int x;\n        cin >> x;\n        ans += (i - 1) - query(x);          // 前面比 x 大的数\n        add(x, 1);                          // 把 x 的出现次数加一\n    }\n    cout << ans << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 18-1",
+  "solution": "solutions/ex-18-01.cpp",
+  "solution_name": "ch18_ex1.cpp"
+ },
+ {
+  "id": "ex-18-02",
+  "kind": "example",
+  "chapter": 18,
+  "chapter_title": "树状数组与线段树",
+  "label": "例题 18-2",
+  "title": "线段树求区间最大值",
+  "difficulty": 2,
+  "statement_md": "维护一个非负整数序列，支持两种操作：把第 x 个数改成 y；询问区间 `[l, r]` 的最大值。",
+  "input_md": "第一行两个整数 n、m。第二行 n 个整数。接下来 m 行，每行三个整数 op、x、y：op = 1 表示把第 x 个数改成 y，op = 2 表示询问 `[x, y]` 的最大值。",
+  "output_md": "每个 op = 2 的操作输出一行，表示区间最大值。",
+  "constraints_md": "1 ≤ n, m ≤ 10^5，0 ≤ `a[i]` ≤ 10^9。",
+  "samples": [
+   {
+    "in": "5 4\n3 1 4 1 5\n2 1 5\n1 2 9\n2 2 3\n2 1 5",
+    "out": "5\n9\n9"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5 4\n3 1 4 1 5\n2 1 5\n1 2 9\n2 2 3\n2 1 5",
+    "out": "5\n9\n9"
+   },
+   {
+    "in": "1 3\n42\n2 1 1\n1 1 7\n2 1 1",
+    "out": "42\n7"
+   },
+   {
+    "in": "4 4\n1 1 1 1\n2 2 2\n2 1 4\n1 4 6\n2 3 4",
+    "out": "1\n1\n6"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch18_ex3.cpp",
+    "code": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nint n, m, a[MAXN], tree[MAXN * 4];\n\nvoid build(int o, int l, int r) {\n    if (l == r) { tree[o] = a[l]; return; }\n    int mid = (l + r) / 2;\n    build(o * 2, l, mid);\n    build(o * 2 + 1, mid + 1, r);\n    tree[o] = max(tree[o * 2], tree[o * 2 + 1]);   // pushup：合并左右\n}\n\nvoid modify(int o, int l, int r, int pos, int val) {\n    if (l == r) { tree[o] = val; return; }\n    int mid = (l + r) / 2;\n    if (pos <= mid) modify(o * 2, l, mid, pos, val);\n    else modify(o * 2 + 1, mid + 1, r, pos, val);\n    tree[o] = max(tree[o * 2], tree[o * 2 + 1]);\n}\n\nint query(int o, int l, int r, int ql, int qr) {\n    if (ql <= l && r <= qr) return tree[o];        // 整段被覆盖，直接用\n    int mid = (l + r) / 2, res = 0;\n    if (ql <= mid) res = max(res, query(o * 2, l, mid, ql, qr));\n    if (qr > mid) res = max(res, query(o * 2 + 1, mid + 1, r, ql, qr));\n    return res;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    cin >> n >> m;\n    for (int i = 1; i <= n; i++) cin >> a[i];\n    build(1, 1, n);\n    while (m--) {\n        int op, x, y;\n        cin >> op >> x >> y;\n        if (op == 1) modify(1, 1, n, x, y);        // 把第 x 个数改成 y\n        else cout << query(1, 1, n, x, y) << \"\\n\"; // 问 [x, y] 的最大值\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 18-2",
+  "solution": "solutions/ex-18-02.cpp",
+  "solution_name": "ch18_ex3.cpp"
+ },
+ {
+  "id": "ex-18-03",
+  "kind": "example",
+  "chapter": 18,
+  "chapter_title": "树状数组与线段树",
+  "label": "例题 18-3",
+  "title": "线段树区间加与区间和",
+  "difficulty": 2,
+  "statement_md": "维护一个整数序列，支持两种操作：把区间 `[l, r]` 的每个数都加上 v；询问区间 `[l, r]` 的和。",
+  "input_md": "第一行两个整数 n、m。第二行 n 个整数。接下来 m 行，每行先读一个 op：op = 1 时再读 l、r、v，表示区间加 v；op = 2 时再读 l、r，表示询问区间和。",
+  "output_md": "每个 op = 2 的操作输出一行，表示区间和。",
+  "constraints_md": "1 ≤ n, m ≤ 10^5，|`a[i]`| ≤ 10^9，|v| ≤ 10^9。",
+  "samples": [
+   {
+    "in": "5 4\n1 2 3 4 5\n2 1 5\n1 2 4 10\n2 1 5\n2 2 2",
+    "out": "15\n45\n12"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5 4\n1 2 3 4 5\n2 1 5\n1 2 4 10\n2 1 5\n2 2 2",
+    "out": "15\n45\n12"
+   },
+   {
+    "in": "1 2\n7\n1 1 1 -3\n2 1 1",
+    "out": "4"
+   },
+   {
+    "in": "3 2\n0 0 0\n1 1 3 5\n2 2 3",
+    "out": "10"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch18_ex2.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 100005;\nint n, m;\nlong long a[MAXN], sum[MAXN * 4], lazy[MAXN * 4];\n\nvoid build(int o, int l, int r) {\n    if (l == r) { sum[o] = a[l]; return; }\n    int mid = (l + r) / 2;\n    build(o * 2, l, mid);\n    build(o * 2 + 1, mid + 1, r);\n    sum[o] = sum[o * 2] + sum[o * 2 + 1];\n}\n\nvoid pushdown(int o, int l, int r) {               // 把欠孩子的账还掉\n    if (lazy[o] == 0) return;\n    int mid = (l + r) / 2;\n    sum[o * 2] += lazy[o] * (mid - l + 1);\n    lazy[o * 2] += lazy[o];\n    sum[o * 2 + 1] += lazy[o] * (r - mid);\n    lazy[o * 2 + 1] += lazy[o];\n    lazy[o] = 0;\n}\n\nvoid update(int o, int l, int r, int ql, int qr, long long v) {\n    if (ql <= l && r <= qr) {                      // 整段被覆盖，先欠着\n        sum[o] += v * (r - l + 1);\n        lazy[o] += v;\n        return;\n    }\n    pushdown(o, l, r);\n    int mid = (l + r) / 2;\n    if (ql <= mid) update(o * 2, l, mid, ql, qr, v);\n    if (qr > mid) update(o * 2 + 1, mid + 1, r, ql, qr, v);\n    sum[o] = sum[o * 2] + sum[o * 2 + 1];\n}\n\nlong long query(int o, int l, int r, int ql, int qr) {\n    if (ql <= l && r <= qr) return sum[o];\n    pushdown(o, l, r);\n    int mid = (l + r) / 2;\n    long long res = 0;\n    if (ql <= mid) res += query(o * 2, l, mid, ql, qr);\n    if (qr > mid) res += query(o * 2 + 1, mid + 1, r, ql, qr);\n    return res;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    cin >> n >> m;\n    for (int i = 1; i <= n; i++) cin >> a[i];\n    build(1, 1, n);\n    while (m--) {\n        int op, l, r;\n        cin >> op >> l >> r;\n        if (op == 1) {\n            long long v; cin >> v;                 // 区间 [l, r] 每个数加 v\n            update(1, 1, n, l, r, v);\n        } else {\n            cout << query(1, 1, n, l, r) << \"\\n\";\n        }\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 18-3",
+  "solution": "solutions/ex-18-03.cpp",
+  "solution_name": "ch18_ex2.cpp"
+ },
+ {
+  "id": "ex-19-01",
+  "kind": "example",
+  "chapter": 19,
+  "chapter_title": "图与图的遍历",
+  "label": "例题 19-1",
+  "title": "邻接表建图与 DFS 遍历",
+  "difficulty": 2,
+  "statement_md": "给一张无向图，从 1 号点出发做深度优先搜索，输出访问顺序。为了不把递归爆栈的问题混进来，本题约定 `n ≤ 1000`。",
+  "input_md": "第一行两个整数 n、m。接下来 m 行，每行两个整数 u、v，表示 u 和 v 之间有一条边。",
+  "output_md": "一行，按访问顺序输出能到达的结点编号，用空格分隔。",
+  "constraints_md": "1 ≤ n ≤ 1000，0 ≤ m ≤ n(n-1)/2。",
+  "samples": [
+   {
+    "in": "5 4\n1 2\n1 3\n2 4\n3 5",
+    "out": "1 2 4 3 5"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5 4\n1 2\n1 3\n2 4\n3 5",
+    "out": "1 2 4 3 5"
+   },
+   {
+    "in": "1 0",
+    "out": "1"
+   },
+   {
+    "in": "4 3\n1 2\n2 3\n3 4",
+    "out": "1 2 3 4"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch19_ex1.cpp",
+    "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nconst int MAXN = 100005;\nvector<int> g[MAXN];\nbool vis[MAXN];\n\nvoid dfs(int u) {\n    vis[u] = true;\n    cout << u << \" \";                  // 一到达就输出，这就是访问顺序\n    for (int v : g[u]) {\n        if (!vis[v]) dfs(v);           // 没去过才深入\n    }\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m;\n    cin >> n >> m;\n    for (int i = 0; i < m; i++) {\n        int u, v;\n        cin >> u >> v;\n        g[u].push_back(v);             // 无向边：两个方向都存\n        g[v].push_back(u);\n    }\n    dfs(1);\n    cout << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 19-1",
+  "solution": "solutions/ex-19-01.cpp",
+  "solution_name": "ch19_ex1.cpp"
+ },
+ {
+  "id": "ex-19-02",
+  "kind": "example",
+  "chapter": 19,
+  "chapter_title": "图与图的遍历",
+  "label": "例题 19-2",
+  "title": "BFS 数连通块",
+  "difficulty": 2,
+  "statement_md": "给一张无向图，求连通块的个数。",
+  "input_md": "第一行两个整数 n、m。接下来 m 行，每行两个整数 u、v，表示 u 和 v 之间有一条边。",
+  "output_md": "一个整数，表示连通块个数。",
+  "constraints_md": "1 ≤ n ≤ 10^5，0 ≤ m ≤ 2×10^5。",
+  "samples": [
+   {
+    "in": "5 3\n1 2\n3 4\n4 5",
+    "out": "2"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5 3\n1 2\n3 4\n4 5",
+    "out": "2"
+   },
+   {
+    "in": "1 0",
+    "out": "1"
+   },
+   {
+    "in": "6 0",
+    "out": "6"
+   },
+   {
+    "in": "2 2\n1 1\n2 2",
+    "out": "2"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch19_ex2.cpp",
+    "code": "#include <iostream>\n#include <vector>\n#include <queue>\nusing namespace std;\n\nconst int MAXN = 100005;\nvector<int> g[MAXN];\nbool vis[MAXN];\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m;\n    cin >> n >> m;\n    for (int i = 0; i < m; i++) {\n        int u, v;\n        cin >> u >> v;\n        g[u].push_back(v);\n        g[v].push_back(u);\n    }\n    int comp = 0;\n    for (int s = 1; s <= n; s++) {\n        if (vis[s]) continue;\n        comp++;                          // 发现一个从没访问过的连通块\n        queue<int> q;\n        q.push(s);\n        vis[s] = true;\n        while (!q.empty()) {\n            int u = q.front();\n            q.pop();\n            for (int v : g[u]) {\n                if (!vis[v]) {\n                    vis[v] = true;       // 入队时就标记，避免重复入队\n                    q.push(v);\n                }\n            }\n        }\n    }\n    cout << comp << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 19-2",
+  "solution": "solutions/ex-19-02.cpp",
+  "solution_name": "ch19_ex2.cpp"
+ },
+ {
+  "id": "ex-19-03",
+  "kind": "example",
+  "chapter": 19,
+  "chapter_title": "图与图的遍历",
+  "label": "例题 19-3",
+  "title": "二分图判定（志愿者分两组）",
+  "difficulty": 2,
+  "statement_md": "n 个点、m 条无向边，判断能不能把所有点分成两组，使每条边的两个端点分别在两组里。注意自环（`u == v`）会直接导致矛盾。",
+  "input_md": "第一行两个整数 n、m。接下来 m 行，每行两个整数 u、v，表示 u 和 v 之间有一条边。",
+  "output_md": "能分成两组输出 `Yes`，否则输出 `No`。",
+  "constraints_md": "1 ≤ n ≤ 10^5，0 ≤ m ≤ 2×10^5。",
+  "samples": [
+   {
+    "in": "4 2\n1 2\n3 4",
+    "out": "Yes"
+   }
+  ],
+  "tests": [
+   {
+    "in": "4 2\n1 2\n3 4",
+    "out": "Yes"
+   },
+   {
+    "in": "3 3\n1 2\n2 3\n3 1",
+    "out": "No"
+   },
+   {
+    "in": "2 1\n1 1",
+    "out": "No"
+   },
+   {
+    "in": "5 4\n1 2\n2 3\n3 4\n4 5",
+    "out": "Yes"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch19_ex3.cpp",
+    "code": "#include <iostream>\n#include <vector>\n#include <queue>\nusing namespace std;\n\nconst int MAXN = 100005;\nvector<int> g[MAXN];\nint color[MAXN];                  // -1 未染色，0 和 1 是两组\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m;\n    cin >> n >> m;\n    for (int i = 0; i < m; i++) {\n        int u, v;\n        cin >> u >> v;\n        g[u].push_back(v);\n        g[v].push_back(u);        // 无向边，两个方向都加\n    }\n    for (int i = 1; i <= n; i++) color[i] = -1;\n    bool ok = true;\n    for (int s = 1; s <= n && ok; s++) {\n        if (color[s] != -1) continue;\n        queue<int> q;\n        q.push(s);\n        color[s] = 0;\n        while (!q.empty() && ok) {\n            int u = q.front();\n            q.pop();\n            for (int v : g[u]) {\n                if (color[v] == -1) {\n                    color[v] = color[u] ^ 1;   // 染成相反颜色\n                    q.push(v);\n                } else if (color[v] == color[u]) {\n                    ok = false;                // 相邻两点同色，矛盾\n                    break;\n                }\n            }\n        }\n    }\n    cout << (ok ? \"Yes\" : \"No\") << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 19-3",
+  "solution": "solutions/ex-19-03.cpp",
+  "solution_name": "ch19_ex3.cpp"
+ },
+ {
+  "id": "ex-20-01",
+  "kind": "example",
+  "chapter": 20,
+  "chapter_title": "最短路",
+  "label": "例题 20-1",
+  "title": "堆优化 Dijkstra 与路径输出",
+  "difficulty": 2,
+  "statement_md": "n 个点、m 条双向道路，求起点 s 到终点 t 的最短时间；再输出一条最短路径。走不到输出 -1。",
+  "input_md": "第一行四个整数 n、m、s、t。接下来 m 行，每行三个整数 u、v、w，表示 u 和 v 之间有一条耗时 w 的道路。",
+  "output_md": "第一行输出最短时间；如果能走到，第二行按顺序输出路径上的结点编号，用空格分隔。走不到只输出 -1。",
+  "constraints_md": "1 ≤ n ≤ 10^5，0 ≤ m ≤ 2×10^5，1 ≤ w ≤ 10^9。",
+  "samples": [
+   {
+    "in": "5 6 1 5\n1 2 4\n1 3 2\n3 2 1\n2 4 5\n3 4 8\n4 5 2",
+    "out": "10\n1 3 2 4 5"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5 6 1 5\n1 2 4\n1 3 2\n3 2 1\n2 4 5\n3 4 8\n4 5 2",
+    "out": "10\n1 3 2 4 5"
+   },
+   {
+    "in": "2 1 1 2\n1 2 7",
+    "out": "7\n1 2"
+   },
+   {
+    "in": "3 1 1 3\n1 2 1",
+    "out": "-1"
+   },
+   {
+    "in": "1 0 1 1",
+    "out": "0\n1"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch20_ex1.cpp",
+    "code": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nconst long long INF = (long long)1e18;\nstruct Edge { int to; long long w; };\nvector<Edge> g[MAXN];\nlong long dist[MAXN];\nint pre[MAXN];\nbool done[MAXN];\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m, s, t;\n    cin >> n >> m >> s >> t;\n    for (int i = 0; i < m; i++) {\n        int u, v;\n        long long w;\n        cin >> u >> v >> w;\n        g[u].push_back({v, w});\n        g[v].push_back({u, w});          // 道路双向\n    }\n    for (int i = 1; i <= n; i++) dist[i] = INF;\n    dist[s] = 0;\n    priority_queue<pair<long long, int>,\n                   vector<pair<long long, int>>,\n                   greater<pair<long long, int>>> pq;\n    pq.push({0, s});\n    while (!pq.empty()) {\n        auto [d, u] = pq.top();\n        pq.pop();\n        if (done[u]) continue;           // 已经确定过的点不再处理\n        done[u] = true;\n        for (auto e : g[u]) {\n            if (dist[e.to] > d + e.w) {  // 松弛：借道 u 更近\n                dist[e.to] = d + e.w;\n                pre[e.to] = u;           // 记下从哪来\n                pq.push({dist[e.to], e.to});\n            }\n        }\n    }\n    if (dist[t] == INF) { cout << -1 << \"\\n\"; return 0; }\n    cout << dist[t] << \"\\n\";\n    vector<int> path;\n    for (int x = t; x != s; x = pre[x]) path.push_back(x);\n    path.push_back(s);\n    reverse(path.begin(), path.end());\n    for (int i = 0; i < (int)path.size(); i++) {\n        if (i) cout << \" \";\n        cout << path[i];\n    }\n    cout << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 20-1",
+  "solution": "solutions/ex-20-01.cpp",
+  "solution_name": "ch20_ex1.cpp"
+ },
+ {
+  "id": "ex-20-02",
+  "kind": "example",
+  "chapter": 20,
+  "chapter_title": "最短路",
+  "label": "例题 20-2",
+  "title": "Floyd 多源最短路",
+  "difficulty": 2,
+  "statement_md": "n 个点、m 条双向道路、q 次询问，每次问两点之间的最短时间，走不到输出 -1。",
+  "input_md": "第一行三个整数 n、m、q。接下来 m 行，每行三个整数 u、v、w；再接下来 q 行，每行两个整数 s、t，表示一次询问。",
+  "output_md": "每个询问输出一行，表示最短时间；走不到输出 -1。",
+  "constraints_md": "1 ≤ n ≤ 300，0 ≤ m ≤ n(n-1)/2，1 ≤ q ≤ 10^5，1 ≤ w ≤ 10^9。",
+  "samples": [
+   {
+    "in": "4 5 3\n1 2 2\n2 3 3\n1 3 10\n3 4 1\n2 4 8\n1 4\n2 4\n1 1",
+    "out": "6\n4\n0"
+   }
+  ],
+  "tests": [
+   {
+    "in": "4 5 3\n1 2 2\n2 3 3\n1 3 10\n3 4 1\n2 4 8\n1 4\n2 4\n1 1",
+    "out": "6\n4\n0"
+   },
+   {
+    "in": "2 0 1\n1 2",
+    "out": "-1"
+   },
+   {
+    "in": "3 1 2\n1 2 5\n1 3\n2 1",
+    "out": "-1\n5"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch20_ex2.cpp",
+    "code": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 305;\nconst long long INF = (long long)1e18;\nlong long d[MAXN][MAXN];\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m, q;\n    cin >> n >> m >> q;\n    for (int i = 1; i <= n; i++)\n        for (int j = 1; j <= n; j++)\n            d[i][j] = (i == j ? 0 : INF);\n    for (int i = 0; i < m; i++) {\n        int u, v;\n        long long w;\n        cin >> u >> v >> w;\n        d[u][v] = min(d[u][v], w);       // 重边只留最短的那条\n        d[v][u] = min(d[v][u], w);\n    }\n    for (int k = 1; k <= n; k++)         // k 必须是最外层\n        for (int i = 1; i <= n; i++)\n            for (int j = 1; j <= n; j++)\n                if (d[i][k] < INF && d[k][j] < INF)\n                    d[i][j] = min(d[i][j], d[i][k] + d[k][j]);\n    while (q--) {\n        int s, t;\n        cin >> s >> t;\n        cout << (d[s][t] == INF ? -1 : d[s][t]) << \"\\n\";\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 20-2",
+  "solution": "solutions/ex-20-02.cpp",
+  "solution_name": "ch20_ex2.cpp"
+ },
+ {
+  "id": "ex-20-03",
+  "kind": "example",
+  "chapter": 20,
+  "chapter_title": "最短路",
+  "label": "例题 20-3",
+  "title": "最短路计数",
+  "difficulty": 2,
+  "statement_md": "n 个点、m 条双向道路，问从 1 号点到 n 号点有几条最短路，答案对 `10^9 + 7` 取余。走不到输出 0。",
+  "input_md": "第一行两个整数 n、m。接下来 m 行，每行三个整数 u、v、w。",
+  "output_md": "一个整数，表示最短路条数对 `10^9 + 7` 取余的结果。",
+  "constraints_md": "1 ≤ n ≤ 10^5，0 ≤ m ≤ 2×10^5，1 ≤ w ≤ 10^9。",
+  "samples": [
+   {
+    "in": "4 4\n1 2 1\n1 3 1\n2 4 1\n3 4 1",
+    "out": "2"
+   }
+  ],
+  "tests": [
+   {
+    "in": "4 4\n1 2 1\n1 3 1\n2 4 1\n3 4 1",
+    "out": "2"
+   },
+   {
+    "in": "3 2\n1 2 1\n2 3 2",
+    "out": "1"
+   },
+   {
+    "in": "3 1\n1 2 5",
+    "out": "0"
+   },
+   {
+    "in": "2 2\n1 2 3\n1 2 3",
+    "out": "2"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch20_ex3.cpp",
+    "code": "#include <iostream>\n#include <vector>\n#include <queue>\nusing namespace std;\n\nconst int MAXN = 100005;\nconst long long INF = (long long)1e18;\nconst int MOD = 1000000007;\nstruct Edge { int to; long long w; };\nvector<Edge> g[MAXN];\nlong long dist[MAXN];\nint cnt[MAXN];                       // 到每个点的最短路条数\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m;\n    cin >> n >> m;\n    for (int i = 0; i < m; i++) {\n        int u, v;\n        long long w;\n        cin >> u >> v >> w;\n        g[u].push_back({v, w});\n        g[v].push_back({u, w});\n    }\n    for (int i = 1; i <= n; i++) dist[i] = INF;\n    dist[1] = 0;\n    cnt[1] = 1;                      // 到起点自身有 1 条空路径\n    priority_queue<pair<long long, int>,\n                   vector<pair<long long, int>>,\n                   greater<pair<long long, int>>> pq;\n    pq.push({0, 1});\n    while (!pq.empty()) {\n        auto [d, u] = pq.top();\n        pq.pop();\n        if (d > dist[u]) continue;   // 过期记录\n        for (auto e : g[u]) {\n            long long nd = d + e.w;\n            if (nd < dist[e.to]) {\n                dist[e.to] = nd;\n                cnt[e.to] = cnt[u];              // 换了一条更短的路\n                pq.push({nd, e.to});\n            } else if (nd == dist[e.to]) {\n                cnt[e.to] = (cnt[e.to] + cnt[u]) % MOD;   // 又一条等长的路\n            }\n        }\n    }\n    cout << cnt[n] << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 20-3",
+  "solution": "solutions/ex-20-03.cpp",
+  "solution_name": "ch20_ex3.cpp"
+ },
+ {
+  "id": "ex-21-01",
+  "kind": "example",
+  "chapter": 21,
+  "chapter_title": "最小生成树与拓扑排序",
+  "label": "例题 21-1",
+  "title": "Kruskal 修路",
+  "difficulty": 2,
+  "statement_md": "n 个区县之间有 m 条候选道路，每条道路有一个造价，求把所有区县连通的最小总造价。如果怎么修都连不通，输出 -1。",
+  "input_md": "第一行两个整数 n、m。接下来 m 行，每行三个整数 u、v、w，表示 u 和 v 之间修一条造价为 w 的道路。",
+  "output_md": "一个整数，表示最小总造价；连不通输出 -1。",
+  "constraints_md": "1 ≤ n ≤ 10^5，0 ≤ m ≤ 2×10^5，1 ≤ w ≤ 10^9。",
+  "samples": [
+   {
+    "in": "4 5\n1 2 1\n2 3 2\n3 4 3\n1 4 10\n1 3 5",
+    "out": "6"
+   }
+  ],
+  "tests": [
+   {
+    "in": "4 5\n1 2 1\n2 3 2\n3 4 3\n1 4 10\n1 3 5",
+    "out": "6"
+   },
+   {
+    "in": "1 0",
+    "out": "0"
+   },
+   {
+    "in": "3 1\n1 2 5",
+    "out": "-1"
+   },
+   {
+    "in": "3 3\n1 2 1\n2 3 1\n1 3 1",
+    "out": "2"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch21_ex1.cpp",
+    "code": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005, MAXM = 200005;\nstruct Edge { int u, v; long long w; };\nEdge edges[MAXM];\nbool cmp(const Edge &a, const Edge &b) { return a.w < b.w; }\nint fa[MAXN];\n\nint findRoot(int x) {\n    if (fa[x] == x) return x;\n    return fa[x] = findRoot(fa[x]);\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m;\n    cin >> n >> m;\n    for (int i = 0; i < m; i++)\n        cin >> edges[i].u >> edges[i].v >> edges[i].w;\n    sort(edges, edges + m, cmp);           // 先按造价从低到高\n    for (int i = 1; i <= n; i++) fa[i] = i;\n    long long total = 0;\n    int used = 0;\n    for (int i = 0; i < m && used < n - 1; i++) {\n        int ru = findRoot(edges[i].u), rv = findRoot(edges[i].v);\n        if (ru != rv) {                    // 两端还不通，修它不会成环\n            fa[ru] = rv;\n            total += edges[i].w;\n            used++;\n        }\n    }\n    if (used < n - 1) cout << -1 << \"\\n\";  // 图不连通，没有生成树\n    else cout << total << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 21-1",
+  "solution": "solutions/ex-21-01.cpp",
+  "solution_name": "ch21_ex1.cpp"
+ },
+ {
+  "id": "ex-21-02",
+  "kind": "example",
+  "chapter": 21,
+  "chapter_title": "最小生成树与拓扑排序",
+  "label": "例题 21-2",
+  "title": "拓扑排序判环",
+  "difficulty": 2,
+  "statement_md": "n 门课之间有 m 条先修关系，u 是 v 的先修课。输出一个合法的上课顺序；如果关系里有环，输出 `No`。",
+  "input_md": "第一行两个整数 n、m。接下来 m 行，每行两个整数 u、v，表示 u 是 v 的先修课。",
+  "output_md": "如果能排出顺序，输出一行 n 个整数；如果有环，输出 `No`。",
+  "constraints_md": "1 ≤ n ≤ 10^5，0 ≤ m ≤ 2×10^5。",
+  "samples": [
+   {
+    "in": "3 2\n1 2\n1 3",
+    "out": "1 2 3"
+   }
+  ],
+  "tests": [
+   {
+    "in": "3 2\n1 2\n1 3",
+    "out": "1 2 3"
+   },
+   {
+    "in": "4 3\n1 2\n2 3\n3 4",
+    "out": "1 2 3 4"
+   },
+   {
+    "in": "3 3\n1 2\n2 3\n3 1",
+    "out": "No"
+   },
+   {
+    "in": "5 4\n2 1\n2 3\n4 5\n1 4",
+    "out": "2 1 3 4 5"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch21_ex2.cpp",
+    "code": "#include <iostream>\n#include <vector>\n#include <queue>\nusing namespace std;\n\nconst int MAXN = 100005;\nvector<int> g[MAXN];\nint indeg[MAXN];\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m;\n    cin >> n >> m;\n    for (int i = 0; i < m; i++) {\n        int u, v;\n        cin >> u >> v;                   // u 是 v 的先修课\n        g[u].push_back(v);\n        indeg[v]++;                      // v 多了一门前置课\n    }\n    queue<int> q;\n    for (int i = 1; i <= n; i++)\n        if (indeg[i] == 0) q.push(i);    // 没有先修课的，先排\n    vector<int> order;\n    while (!q.empty()) {\n        int u = q.front();\n        q.pop();\n        order.push_back(u);              // 出队顺序就是拓扑序\n        for (int v : g[u]) {\n            if (--indeg[v] == 0) q.push(v);   // 先修课都排完了\n        }\n    }\n    if ((int)order.size() < n) {         // 还有点在环里，排不出来\n        cout << \"No\\n\";\n        return 0;\n    }\n    for (int i = 0; i < n; i++) {\n        if (i) cout << \" \";\n        cout << order[i];\n    }\n    cout << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 21-2",
+  "solution": "solutions/ex-21-02.cpp",
+  "solution_name": "ch21_ex2.cpp"
+ },
+ {
+  "id": "ex-21-03",
+  "kind": "example",
+  "chapter": 21,
+  "chapter_title": "最小生成树与拓扑排序",
+  "label": "例题 21-3",
+  "title": "DAG 最长路",
+  "difficulty": 2,
+  "statement_md": "n 个点、m 条有向边，每条边有正的边权，求从 1 号点到 n 号点的最长路径长度。走不通输出 -1。",
+  "input_md": "第一行两个整数 n、m。接下来 m 行，每行三个整数 u、v、w，表示一条 u 到 v、权值为 w 的边。",
+  "output_md": "一个整数，表示最长路长度；走不通输出 -1。",
+  "constraints_md": "1 ≤ n ≤ 10^5，0 ≤ m ≤ 2×10^5，1 ≤ w ≤ 10^9。",
+  "samples": [
+   {
+    "in": "4 4\n1 2 3\n1 3 10\n2 4 5\n3 4 1",
+    "out": "11"
+   }
+  ],
+  "tests": [
+   {
+    "in": "4 4\n1 2 3\n1 3 10\n2 4 5\n3 4 1",
+    "out": "11"
+   },
+   {
+    "in": "1 0",
+    "out": "0"
+   },
+   {
+    "in": "3 1\n1 2 5",
+    "out": "-1"
+   },
+   {
+    "in": "3 3\n1 2 1\n2 3 1\n3 2 1",
+    "out": "-1"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch21_ex3.cpp",
+    "code": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nconst long long NEG = (long long)-1e18;\nstruct Edge { int to; long long w; };\nvector<Edge> g[MAXN];\nint indeg[MAXN];\nlong long dp[MAXN];\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m;\n    cin >> n >> m;\n    for (int i = 0; i < m; i++) {\n        int u, v;\n        long long w;\n        cin >> u >> v >> w;\n        g[u].push_back({v, w});\n        indeg[v]++;\n    }\n    queue<int> q;\n    for (int i = 1; i <= n; i++)\n        if (indeg[i] == 0) q.push(i);\n    for (int i = 1; i <= n; i++) dp[i] = NEG;\n    dp[1] = 0;                           // 起点到自己是 0\n    int seen = 0;\n    while (!q.empty()) {\n        int u = q.front();\n        q.pop();\n        seen++;\n        for (auto e : g[u]) {\n            if (dp[u] != NEG)            // 到不了 u，就别用它更新\n                dp[e.to] = max(dp[e.to], dp[u] + e.w);\n            if (--indeg[e.to] == 0) q.push(e.to);\n        }\n    }\n    if (seen < n || dp[n] == NEG) cout << -1 << \"\\n\";\n    else cout << dp[n] << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 21-3",
+  "solution": "solutions/ex-21-03.cpp",
+  "solution_name": "ch21_ex3.cpp"
+ },
+ {
+  "id": "ex-22-01",
+  "kind": "example",
+  "chapter": 22,
+  "chapter_title": "树上的算法",
+  "label": "例题 22-1",
+  "title": "小区里最远的两栋楼（树的直径）",
+  "difficulty": 2,
+  "statement_md": "给定一棵 n 个结点的无向树，边权都是 1，求树的直径（最远两点间的边数）。",
+  "input_md": "第一行一个整数 n。接下来 n-1 行，每行两个整数 u、v，表示 u 和 v 之间有一条边。",
+  "output_md": "一个整数，表示直径。",
+  "constraints_md": "1 ≤ n ≤ 10^5。",
+  "samples": [
+   {
+    "in": "5\n1 2\n2 3\n3 4\n4 5",
+    "out": "4"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5\n1 2\n2 3\n3 4\n4 5",
+    "out": "4"
+   },
+   {
+    "in": "1",
+    "out": "0"
+   },
+   {
+    "in": "4\n1 2\n1 3\n1 4",
+    "out": "2"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch22_ex1.cpp",
+    "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nconst int MAXN = 100005;\nvector<int> g[MAXN];      // 邻接表：g[u] 里是 u 的所有邻居\nint dist[MAXN];           // dist[i] 是从起点到 i 的边数，-1 表示没走到\n\n// 从 start 出发遍历整棵树，返回离 start 最远的结点编号\nint farthestFrom(int start, int n) {\n    for (int i = 1; i <= n; i++) dist[i] = -1;   // 每趟都要清零，别用上一趟的旧值\n    vector<int> stk;\n    stk.push_back(start);\n    dist[start] = 0;\n    int best = start;                             // 目前最远的点\n    while (!stk.empty()) {\n        int u = stk.back();\n        stk.pop_back();\n        if (dist[u] > dist[best]) best = u;       // 边扫边更新最远点\n        for (int v : g[u]) {\n            if (dist[v] == -1) {                  // 没访问过才走，等价于不看父亲\n                dist[v] = dist[u] + 1;\n                stk.push_back(v);\n            }\n        }\n    }\n    return best;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    for (int i = 1; i < n; i++) {\n        int u, v;\n        cin >> u >> v;\n        g[u].push_back(v);\n        g[v].push_back(u);\n    }\n    int a = farthestFrom(1, n);      // 第一趟：从任意点找到直径的一端\n    int b = farthestFrom(a, n);      // 第二趟：从这一端找到另一端\n    cout << dist[b] << \"\\n\";         // 第二趟后 dist 存的是到 a 的距离\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 22-1",
+  "solution": "solutions/ex-22-01.cpp",
+  "solution_name": "ch22_ex1.cpp"
+ },
+ {
+  "id": "ex-22-02",
+  "kind": "example",
+  "chapter": 22,
+  "chapter_title": "树上的算法",
+  "label": "例题 22-2",
+  "title": "两个快递员碰头（倍增 LCA）",
+  "difficulty": 2,
+  "statement_md": "给定一棵以 1 为根的树，q 次询问，每次给两个点 u、v，输出它们的最近公共祖先。",
+  "input_md": "第一行两个整数 n、q。接下来 n-1 行，每行两个整数 u、v，表示一条边。接下来 q 行，每行两个整数 u、v，表示一次询问。",
+  "output_md": "q 行，每行一个整数，表示该次询问的答案。",
+  "constraints_md": "1 ≤ n, q ≤ 10^5。",
+  "samples": [
+   {
+    "in": "5 3\n1 2\n1 3\n2 4\n2 5\n4 5\n3 4\n1 5",
+    "out": "2\n1\n1"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5 3\n1 2\n1 3\n2 4\n2 5\n4 5\n3 4\n1 5",
+    "out": "2\n1\n1"
+   },
+   {
+    "in": "1 1\n1 1",
+    "out": "1"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch22_ex2.cpp",
+    "code": "#include <iostream>\n#include <vector>\n#include <queue>\nusing namespace std;\n\nconst int MAXN = 100005;\nconst int LOG = 17;            // 2^17 = 131072 > 10^5，够跳完任何深度\n\nvector<int> g[MAXN];\nint depth[MAXN];               // 根到该点的边数，根自己为 0\nint up[LOG][MAXN];             // up[k][v]：从 v 往上跳 2^k 步落到的点\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, q;\n    cin >> n >> q;\n    for (int i = 1; i < n; i++) {\n        int u, v;\n        cin >> u >> v;\n        g[u].push_back(v);\n        g[v].push_back(u);\n    }\n\n    // 第一层：BFS 从根 1 出发，算出每个点的深度和父亲\n    vector<bool> vis(n + 1, false);\n    queue<int> que;\n    vis[1] = true;\n    up[0][1] = 0;              // 根没有父亲，记 0 号点\n    que.push(1);\n    while (!que.empty()) {\n        int u = que.front();\n        que.pop();\n        for (int v : g[u]) {\n            if (!vis[v]) {\n                vis[v] = true;\n                depth[v] = depth[u] + 1;\n                up[0][v] = u;\n                que.push(v);\n            }\n        }\n    }\n\n    // 第二层：跳 2^k 步 = 先跳 2^(k-1) 步再跳 2^(k-1) 步\n    for (int k = 1; k < LOG; k++)\n        for (int v = 1; v <= n; v++)\n            up[k][v] = up[k - 1][up[k - 1][v]];\n\n    while (q--) {\n        int a, b;\n        cin >> a >> b;\n        if (depth[a] < depth[b]) swap(a, b);       // 让 a 是更深的那一个\n        int diff = depth[a] - depth[b];\n        for (int k = 0; k < LOG; k++)\n            if (diff >> k & 1) a = up[k][a];       // 按二进制位跳，把深度差抹平\n        if (a == b) { cout << a << \"\\n\"; continue; }   // 浅的那个就是祖先\n        for (int k = LOG - 1; k >= 0; k--)\n            if (up[k][a] != up[k][b]) {            // 没撞上就先跳过去\n                a = up[k][a];\n                b = up[k][b];\n            }\n        cout << up[0][a] << \"\\n\";                  // 停在了 LCA 的两个儿子上\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 22-2",
+  "solution": "solutions/ex-22-02.cpp",
+  "solution_name": "ch22_ex2.cpp"
+ },
+ {
+  "id": "ex-22-03",
+  "kind": "example",
+  "chapter": 22,
+  "chapter_title": "树上的算法",
+  "label": "例题 22-3",
+  "title": "相邻两栋楼不能都装（树上最大独立集）",
+  "difficulty": 2,
+  "statement_md": "给定一棵 n 个结点的树，选出尽量多的结点，要求任意两个被选中的结点之间没有边直接相连，输出最多能选几个。",
+  "input_md": "第一行一个整数 n。接下来 n-1 行，每行两个整数 u、v，表示一条边。",
+  "output_md": "一个整数，表示最多能选的结点数。",
+  "constraints_md": "1 ≤ n ≤ 10^5。",
+  "samples": [
+   {
+    "in": "3\n1 2\n2 3",
+    "out": "2"
+   }
+  ],
+  "tests": [
+   {
+    "in": "3\n1 2\n2 3",
+    "out": "2"
+   },
+   {
+    "in": "1",
+    "out": "1"
+   },
+   {
+    "in": "4\n1 2\n1 3\n1 4",
+    "out": "3"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch22_ex3.cpp",
+    "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nvector<int> g[MAXN];\nint fa[MAXN];                 // 每个点的父亲\nint order[MAXN];              // BFS 访问顺序，倒着扫就是后序\nint dp0[MAXN], dp1[MAXN];     // dp0[u]：u 不选；dp1[u]：u 选\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    for (int i = 1; i < n; i++) {\n        int u, v;\n        cin >> u >> v;\n        g[u].push_back(v);\n        g[v].push_back(u);\n    }\n\n    // BFS 一次：拿到父亲数组和一个\"父亲在前、儿子在后\"的顺序\n    int cnt = 0;\n    order[++cnt] = 1;\n    fa[1] = 0;\n    for (int head = 1; head <= cnt; head++) {\n        int u = order[head];\n        for (int v : g[u]) {\n            if (v != fa[u]) {         // 树里不走回头路\n                fa[v] = u;\n                order[++cnt] = v;\n            }\n        }\n    }\n\n    // 倒着扫：轮到 u 时，它的儿子一定都算完了\n    for (int i = n; i >= 1; i--) {\n        int u = order[i];\n        dp1[u] = 1;                   // u 选了，先把自己记上\n        dp0[u] = 0;\n        for (int v : g[u]) {\n            if (v == fa[u]) continue; // 只看儿子，跳过父亲\n            dp1[u] += dp0[v];         // u 选了，儿子只能不选\n            dp0[u] += max(dp0[v], dp1[v]);   // u 不选，儿子随意\n        }\n    }\n    cout << max(dp0[1], dp1[1]) << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 22-3",
+  "solution": "solutions/ex-22-03.cpp",
+  "solution_name": "ch22_ex3.cpp"
+ },
+ {
+  "id": "ex-23-01",
+  "kind": "example",
+  "chapter": 23,
+  "chapter_title": "从递归到动态规划",
+  "label": "例题 23-1",
+  "title": "同一道题，两种写法（记忆化 vs 递推）",
+  "difficulty": 2,
+  "statement_md": "有 n 级台阶，每次迈 1 级或 2 级，求走到顶的方案数。要求用记忆化搜索和递推各算一遍，输出两行，用来互相对拍。",
+  "input_md": "一个整数 n。",
+  "output_md": "两行。第一行是记忆化搜索的结果，第二行是递推的结果。",
+  "constraints_md": "0 ≤ n ≤ 80。答案会超过 `int`，必须用 `long long`。",
+  "samples": [
+   {
+    "in": "5",
+    "out": "8\n8"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5",
+    "out": "8\n8"
+   },
+   {
+    "in": "1",
+    "out": "1\n1"
+   },
+   {
+    "in": "40",
+    "out": "165580141\n165580141"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch23_ex1.cpp",
+    "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nconst int MAXN = 85;\nlong long memo[MAXN];          // memo[i] = -1 表示这个状态还没算过\n\n// 记忆化搜索：从答案往回问，算过的记下来\nlong long climbMemo(int n) {\n    if (n <= 1) return 1;                  // 0 级和 1 级都只有 1 种走法\n    if (memo[n] != -1) return memo[n];     // 翻本子\n    return memo[n] = climbMemo(n - 1) + climbMemo(n - 2);   // 算完先记账\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    for (int i = 0; i <= n; i++) memo[i] = -1;    // 初始化：全部“没算过”\n\n    long long byMemo = climbMemo(n);\n\n    vector<long long> dp(n + 2, 0);               // 递推：从边界往前推\n    dp[0] = 1;\n    dp[1] = 1;\n    for (int i = 2; i <= n; i++) dp[i] = dp[i - 1] + dp[i - 2];\n\n    cout << byMemo << \"\\n\" << dp[n] << \"\\n\";      // 两种写法必须给出同一个数\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 23-1",
+  "solution": "solutions/ex-23-01.cpp",
+  "solution_name": "ch23_ex1.cpp"
+ },
+ {
+  "id": "ex-23-02",
+  "kind": "example",
+  "chapter": 23,
+  "chapter_title": "从递归到动态规划",
+  "label": "例题 23-2",
+  "title": "数字三角形（从下往上填表）",
+  "difficulty": 2,
+  "statement_md": "给一个 n 层的数字三角形，从顶端出发往下走，每次可以走向左下或右下的相邻格子，求走到底能得到的最大数字和。",
+  "input_md": "第一行一个整数 n。接下来 n 行，第 i 行有 i 个整数。",
+  "output_md": "一个整数，表示最大和。",
+  "constraints_md": "1 ≤ n ≤ 500，每个数的绝对值不超过 1000。",
+  "samples": [
+   {
+    "in": "5\n7\n3 8\n8 1 0\n2 7 4 4\n4 5 2 6 5",
+    "out": "30"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5\n7\n3 8\n8 1 0\n2 7 4 4\n4 5 2 6 5",
+    "out": "30"
+   },
+   {
+    "in": "1\n5",
+    "out": "5"
+   },
+   {
+    "in": "3\n-1\n-2 -3\n-4 -5 -6",
+    "out": "-7"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch23_ex2.cpp",
+    "code": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 505;\nint a[MAXN][MAXN];         // 三角形里的数\nint dp[MAXN][MAXN];        // dp[i][j]：从 (i,j) 走到底能拿到的最大和\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    for (int i = 1; i <= n; i++)\n        for (int j = 1; j <= i; j++)\n            cin >> a[i][j];\n\n    // 边界：最后一行的 dp 就是它自己\n    for (int j = 1; j <= n; j++) dp[n][j] = a[n][j];\n\n    // 从倒数第二行往上推：下一步只能到下面或右下方\n    for (int i = n - 1; i >= 1; i--)\n        for (int j = 1; j <= i; j++)\n            dp[i][j] = a[i][j] + max(dp[i + 1][j], dp[i + 1][j + 1]);\n\n    cout << dp[1][1] << \"\\n\";     // 顶端那一格就是答案\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 23-2",
+  "solution": "solutions/ex-23-02.cpp",
+  "solution_name": "ch23_ex2.cpp"
+ },
+ {
+  "id": "ex-23-03",
+  "kind": "example",
+  "chapter": 23,
+  "chapter_title": "从递归到动态规划",
+  "label": "例题 23-3",
+  "title": "最长上升子序列（状态里带上\"结尾是谁\"）",
+  "difficulty": 2,
+  "statement_md": "给一个长度为 n 的整数序列，求最长上升子序列的长度。上升指严格递增，子序列不要求连续，但要保持原来的先后顺序。",
+  "input_md": "第一行一个整数 n。第二行 n 个整数。",
+  "output_md": "一个整数，表示最长上升子序列的长度。",
+  "constraints_md": "1 ≤ n ≤ 5000，每个数的绝对值不超过 10^9。",
+  "samples": [
+   {
+    "in": "6\n1 5 3 4 6 2",
+    "out": "4"
+   }
+  ],
+  "tests": [
+   {
+    "in": "6\n1 5 3 4 6 2",
+    "out": "4"
+   },
+   {
+    "in": "1\n7",
+    "out": "1"
+   },
+   {
+    "in": "5\n5 4 3 2 1",
+    "out": "1"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch23_ex3.cpp",
+    "code": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 5005;\nint a[MAXN];\nint dp[MAXN];        // dp[i]：以 a[i] 结尾的最长上升子序列长度\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    for (int i = 1; i <= n; i++) cin >> a[i];\n\n    int ans = 0;\n    for (int i = 1; i <= n; i++) {\n        dp[i] = 1;                            // 谁都接不上时，至少自己一个\n        for (int j = 1; j < i; j++)\n            if (a[j] < a[i])                  // 严格小于才能接在后面\n                dp[i] = max(dp[i], dp[j] + 1);\n        ans = max(ans, dp[i]);                // 边算边更新全局答案\n    }\n    cout << ans << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 23-3",
+  "solution": "solutions/ex-23-03.cpp",
+  "solution_name": "ch23_ex3.cpp"
+ },
+ {
+  "id": "ex-24-01",
+  "kind": "example",
+  "chapter": 24,
+  "chapter_title": "背包问题",
+  "label": "例题 24-1",
+  "title": "贵阳特产装箱（0-1 背包）",
+  "difficulty": 2,
+  "statement_md": "有 n 件物品和一个容量为 W 的背包。第 i 件物品重 `w[i]`、价值 `v[i]`，每件最多拿一次。求能装下的最大总价值。",
+  "input_md": "第一行两个整数 n、W。接下来 n 行，每行两个整数 `w[i]`、`v[i]`。",
+  "output_md": "一个整数，表示最大总价值。",
+  "constraints_md": "1 ≤ n ≤ 100，1 ≤ W ≤ 1000，1 ≤ w[i] ≤ W，1 ≤ v[i] ≤ 1000。",
+  "samples": [
+   {
+    "in": "3 10\n5 10\n4 40\n6 30",
+    "out": "70"
+   }
+  ],
+  "tests": [
+   {
+    "in": "3 10\n5 10\n4 40\n6 30",
+    "out": "70"
+   },
+   {
+    "in": "1 1\n2 100",
+    "out": "0"
+   },
+   {
+    "in": "3 5\n1 1\n2 2\n3 3",
+    "out": "5"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch24_ex1.cpp",
+    "code": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 105;\nconst int MAXW = 1005;\nint w[MAXN], v[MAXN];\nint dp[MAXW];             // dp[j]：容量为 j 时能取得的最大价值\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, W;\n    cin >> n >> W;\n    for (int i = 1; i <= n; i++) cin >> w[i] >> v[i];\n\n    for (int i = 1; i <= n; i++)\n        for (int j = W; j >= w[i]; j--)          // 倒序！保证每件只用一次\n            dp[j] = max(dp[j], dp[j - w[i]] + v[i]);\n\n    cout << dp[W] << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 24-1",
+  "solution": "solutions/ex-24-01.cpp",
+  "solution_name": "ch24_ex1.cpp"
+ },
+ {
+  "id": "ex-24-02",
+  "kind": "example",
+  "chapter": 24,
+  "chapter_title": "背包问题",
+  "label": "例题 24-2",
+  "title": "辣椒面管够（完全背包）",
+  "difficulty": 2,
+  "statement_md": "有 n 种物品和一个容量为 W 的背包。第 i 种物品重 `w[i]`、价值 `v[i]`，每种物品有**无限多件**。求能装下的最大总价值。",
+  "input_md": "第一行两个整数 n、W。接下来 n 行，每行两个整数 `w[i]`、`v[i]`。",
+  "output_md": "一个整数，表示最大总价值。",
+  "constraints_md": "1 ≤ n ≤ 100，1 ≤ W ≤ 1000，1 ≤ w[i] ≤ W，1 ≤ v[i] ≤ 1000。",
+  "samples": [
+   {
+    "in": "2 10\n5 10\n6 12",
+    "out": "20"
+   }
+  ],
+  "tests": [
+   {
+    "in": "2 10\n5 10\n6 12",
+    "out": "20"
+   },
+   {
+    "in": "1 3\n4 100",
+    "out": "0"
+   },
+   {
+    "in": "3 8\n3 5\n4 6\n5 7",
+    "out": "12"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch24_ex2.cpp",
+    "code": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 105;\nconst int MAXW = 1005;\nint w[MAXN], v[MAXN];\nint dp[MAXW];\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, W;\n    cin >> n >> W;\n    for (int i = 1; i <= n; i++) cin >> w[i] >> v[i];\n\n    for (int i = 1; i <= n; i++)\n        for (int j = w[i]; j <= W; j++)          // 正序！同一件可以反复拿\n            dp[j] = max(dp[j], dp[j - w[i]] + v[i]);\n\n    cout << dp[W] << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 24-2",
+  "solution": "solutions/ex-24-02.cpp",
+  "solution_name": "ch24_ex2.cpp"
+ },
+ {
+  "id": "ex-24-03",
+  "kind": "example",
+  "chapter": 24,
+  "chapter_title": "背包问题",
+  "label": "例题 24-3",
+  "title": "辣椒面只剩三包（多重背包 + 二进制拆分）",
+  "difficulty": 2,
+  "statement_md": "有 n 种物品和一个容量为 W 的背包。第 i 种物品重 `w[i]`、价值 `v[i]`，**最多拿 `c[i]` 件**。求能装下的最大总价值。",
+  "input_md": "第一行两个整数 n、W。接下来 n 行，每行三个整数 `w[i]`、`v[i]`、`c[i]`。",
+  "output_md": "一个整数，表示最大总价值。",
+  "constraints_md": "1 ≤ n ≤ 100，1 ≤ W ≤ 2000，1 ≤ w[i] ≤ W，1 ≤ v[i] ≤ 1000，1 ≤ c[i] ≤ 100。",
+  "samples": [
+   {
+    "in": "2 10\n2 3 3\n3 4 2",
+    "out": "14"
+   }
+  ],
+  "tests": [
+   {
+    "in": "2 10\n2 3 3\n3 4 2",
+    "out": "14"
+   },
+   {
+    "in": "1 10\n3 5 4",
+    "out": "15"
+   },
+   {
+    "in": "1 5\n6 100 2",
+    "out": "0"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch24_ex3.cpp",
+    "code": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 105;\nconst int MAXW = 2005;\nconst int MAXM = 2005;        // 拆分后最多这么多个“0-1 物品”\nint W2[MAXM], V2[MAXM];       // 每一捆的重量和价值\nint dp[MAXW];\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, W;\n    cin >> n >> W;\n\n    int m = 0;                          // 拆分后的物品个数\n    for (int i = 1; i <= n; i++) {\n        int w, v, c;\n        cin >> w >> v >> c;\n        for (int k = 1; k <= c; k *= 2) {   // 1、2、4、8……\n            W2[++m] = k * w;\n            V2[m] = k * v;\n            c -= k;\n        }\n        if (c > 0) {                    // 剩下的件数单独打成一捆\n            W2[++m] = c * w;\n            V2[m] = c * v;\n        }\n    }\n\n    for (int i = 1; i <= m; i++)\n        for (int j = W; j >= W2[i]; j--)          // 拆分后就是 0-1 背包\n            dp[j] = max(dp[j], dp[j - W2[i]] + V2[i]);\n\n    cout << dp[W] << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 24-3",
+  "solution": "solutions/ex-24-03.cpp",
+  "solution_name": "ch24_ex3.cpp"
+ },
+ {
+  "id": "ex-24-04",
+  "kind": "example",
+  "chapter": 24,
+  "chapter_title": "背包问题",
+  "label": "例题 24-4",
+  "title": "凑零钱有几种凑法（完全背包求方案数）",
+  "difficulty": 2,
+  "statement_md": "有 n 种面额的钱币，每种有无限多枚。问凑出金额 W 一共有多少种方案（不考虑顺序，`1+2` 和 `2+1` 算同一种）。",
+  "input_md": "第一行两个整数 n、W。第二行 n 个整数，表示每种面额。",
+  "output_md": "一个整数，表示方案数。",
+  "constraints_md": "1 ≤ n ≤ 100，0 ≤ W ≤ 1000，1 ≤ 面额 ≤ W。",
+  "samples": [
+   {
+    "in": "3 5\n1 2 5",
+    "out": "4"
+   }
+  ],
+  "tests": [
+   {
+    "in": "3 5\n1 2 5",
+    "out": "4"
+   },
+   {
+    "in": "2 3\n2 3",
+    "out": "1"
+   },
+   {
+    "in": "1 0\n3",
+    "out": "1"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch24_ex4.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 105;\nconst int MAXW = 1005;\nlong long dp[MAXW];         // dp[j]：凑出金额 j 的方案数\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, W;\n    cin >> n >> W;\n    dp[0] = 1;                      // 凑出 0 元：一枚都不拿，算 1 种\n    for (int i = 1; i <= n; i++) {\n        int a;\n        cin >> a;                   // 第 i 种面额\n        for (int j = a; j <= W; j++)        // 正序：每种钱币无限多\n            dp[j] += dp[j - a];\n    }\n    cout << dp[W] << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 24-4",
+  "solution": "solutions/ex-24-04.cpp",
+  "solution_name": "ch24_ex4.cpp"
+ },
+ {
+  "id": "ex-25-01",
+  "kind": "example",
+  "chapter": 25,
+  "chapter_title": "区间 DP 与序列 DP",
+  "label": "例题 25-1",
+  "title": "花溪河边的石头（石子合并）",
+  "difficulty": 2,
+  "statement_md": "n 堆石头排成一排，第 i 堆有 `a[i]` 个。每次合并相邻两堆，代价是两堆石头数之和。求合并成一堆的最小总代价。",
+  "input_md": "第一行一个整数 n。第二行 n 个整数 `a[i]`。",
+  "output_md": "一个整数，表示最小总代价。",
+  "constraints_md": "1 ≤ n ≤ 300，1 ≤ a[i] ≤ 1000。答案在 `int` 范围内。",
+  "samples": [
+   {
+    "in": "4\n1 3 5 2",
+    "out": "22"
+   }
+  ],
+  "tests": [
+   {
+    "in": "4\n1 3 5 2",
+    "out": "22"
+   },
+   {
+    "in": "1\n7",
+    "out": "0"
+   },
+   {
+    "in": "2\n5 6",
+    "out": "11"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch25_ex1.cpp",
+    "code": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 305;\nconst int INF = 0x3f3f3f3f;\nint a[MAXN];\nint pre[MAXN];              // 前缀和：pre[i] = a[1] + ... + a[i]\nint dp[MAXN][MAXN];         // dp[l][r]：把 [l,r] 合成一堆的最小代价\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    for (int i = 1; i <= n; i++) {\n        cin >> a[i];\n        pre[i] = pre[i - 1] + a[i];\n    }\n\n    for (int len = 2; len <= n; len++)               // 第一层：区间长度\n        for (int l = 1; l + len - 1 <= n; l++) {     // 第二层：左端点\n            int r = l + len - 1;\n            dp[l][r] = INF;\n            for (int k = l; k < r; k++)              // 第三层：断点\n                dp[l][r] = min(dp[l][r], dp[l][k] + dp[k + 1][r]);\n            dp[l][r] += pre[r] - pre[l - 1];         // 加上最后合并这一段的代价\n        }\n\n    cout << dp[1][n] << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 25-1",
+  "solution": "solutions/ex-25-01.cpp",
+  "solution_name": "ch25_ex1.cpp"
+ },
+ {
+  "id": "ex-25-02",
+  "kind": "example",
+  "chapter": 25,
+  "chapter_title": "区间 DP 与序列 DP",
+  "label": "例题 25-2",
+  "title": "最长上升子序列（二分提速版）",
+  "difficulty": 2,
+  "statement_md": "给一个长度为 n 的整数序列，求最长上升子序列的长度。",
+  "input_md": "第一行一个整数 n。第二行 n 个整数。",
+  "output_md": "一个整数，表示长度。",
+  "constraints_md": "1 ≤ n ≤ 10^5，每个数的绝对值不超过 10^9。",
+  "samples": [
+   {
+    "in": "6\n1 5 3 4 6 2",
+    "out": "4"
+   }
+  ],
+  "tests": [
+   {
+    "in": "6\n1 5 3 4 6 2",
+    "out": "4"
+   },
+   {
+    "in": "1\n7",
+    "out": "1"
+   },
+   {
+    "in": "5\n5 4 3 2 1",
+    "out": "1"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch25_ex2.cpp",
+    "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> tails;      // tails[k]：长度 k+1 的上升子序列能取到的最小结尾\n    for (int i = 1; i <= n; i++) {\n        int x;\n        cin >> x;\n        // 找第一个 >= x 的位置\n        auto it = lower_bound(tails.begin(), tails.end(), x);\n        if (it == tails.end()) tails.push_back(x);   // 比所有结尾都大，长度加一\n        else *it = x;                                // 用更小的结尾顶掉它\n    }\n    cout << tails.size() << \"\\n\";                    // 数组长度就是答案\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 25-2",
+  "solution": "solutions/ex-25-02.cpp",
+  "solution_name": "ch25_ex2.cpp"
+ },
+ {
+  "id": "ex-25-03",
+  "kind": "example",
+  "chapter": 25,
+  "chapter_title": "区间 DP 与序列 DP",
+  "label": "例题 25-3",
+  "title": "两个地名差几个字（编辑距离）",
+  "difficulty": 2,
+  "statement_md": "给两个只含小写字母的字符串 s、t，允许插入、删除、替换一个字符（每次算 1 步），求把 s 变成 t 的最少步数。",
+  "input_md": "一行两个字符串 s、t，用空格隔开。",
+  "output_md": "一个整数，表示最少步数。",
+  "constraints_md": "1 ≤ |s|, |t| ≤ 1000。",
+  "samples": [
+   {
+    "in": "kitten sitting",
+    "out": "3"
+   }
+  ],
+  "tests": [
+   {
+    "in": "kitten sitting",
+    "out": "3"
+   },
+   {
+    "in": "abc abc",
+    "out": "0"
+   },
+   {
+    "in": "a b",
+    "out": "1"
+   },
+   {
+    "in": "flaw lawn",
+    "out": "2"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch25_ex3.cpp",
+    "code": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 1005;\nint dp[MAXN][MAXN];\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    string s, t;\n    cin >> s >> t;\n    s = \" \" + s;                       // 前面补一个空格，变成 1-indexed\n    t = \" \" + t;\n    int n = (int)s.size() - 1;\n    int m = (int)t.size() - 1;\n\n    // 边界：一边是空串时，只能全删或者全插入\n    for (int i = 0; i <= n; i++) dp[i][0] = i;\n    for (int j = 0; j <= m; j++) dp[0][j] = j;\n\n    for (int i = 1; i <= n; i++)\n        for (int j = 1; j <= m; j++) {\n            if (s[i] == t[j]) {\n                dp[i][j] = dp[i - 1][j - 1];            // 这一位相同，不用动\n            } else {\n                dp[i][j] = 1 + min({dp[i - 1][j - 1],   // 替换\n                                    dp[i - 1][j],       // 删除\n                                    dp[i][j - 1]});     // 插入\n            }\n        }\n\n    cout << dp[n][m] << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 25-3",
+  "solution": "solutions/ex-25-03.cpp",
+  "solution_name": "ch25_ex3.cpp"
+ },
+ {
+  "id": "ex-26-01",
+  "kind": "example",
+  "chapter": 26,
+  "chapter_title": "树形 DP 与状压 DP",
+  "label": "例题 26-1",
+  "title": "没有上司的舞会（树形 DP）",
+  "difficulty": 2,
+  "statement_md": "n 个人组成一棵\"上司树\"，第 i 个人有快乐值 `r[i]`。选出若干人参加舞会，要求任意一对直接上司与下属不能同时被选，求被选人的快乐值之和的最大值。",
+  "input_md": "第一行一个整数 n。第二行 n 个整数 `r[i]`。接下来 n-1 行，每行两个整数 u、v，表示 u 是 v 的直接上司。",
+  "output_md": "一个整数，表示最大快乐值总和。",
+  "constraints_md": "1 ≤ n ≤ 6000，0 ≤ r[i] ≤ 10^3。",
+  "samples": [
+   {
+    "in": "7\n1 1 1 1 1 1 1\n1 2\n1 3\n2 4\n2 5\n3 6\n3 7",
+    "out": "5"
+   }
+  ],
+  "tests": [
+   {
+    "in": "7\n1 1 1 1 1 1 1\n1 2\n1 3\n2 4\n2 5\n3 6\n3 7",
+    "out": "5"
+   },
+   {
+    "in": "1\n5",
+    "out": "5"
+   },
+   {
+    "in": "3\n10 20 30\n1 2\n1 3",
+    "out": "50"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch26_ex1.cpp",
+    "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 6005;\nvector<int> g[MAXN];\nint r[MAXN];                  // 每个人的快乐值\nint fa[MAXN];                 // 直接上司\nint order[MAXN];              // BFS 顺序，倒着扫就是后序\nint dp0[MAXN], dp1[MAXN];     // dp0：不请他；dp1：请他\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    for (int i = 1; i <= n; i++) cin >> r[i];\n    for (int i = 1; i < n; i++) {\n        int u, v;\n        cin >> u >> v;            // u 是 v 的上司\n        g[u].push_back(v);\n        g[v].push_back(u);\n        fa[v] = u;\n    }\n\n    int root = 1;\n    for (int i = 1; i <= n; i++)\n        if (fa[i] == 0) { root = i; break; }     // 没有上司的就是大老板\n\n    int cnt = 0;\n    order[++cnt] = root;\n    fa[root] = 0;\n    for (int head = 1; head <= cnt; head++) {    // 用 order 当队列\n        int u = order[head];\n        for (int v : g[u])\n            if (v != fa[u]) { fa[v] = u; order[++cnt] = v; }\n    }\n\n    for (int i = n; i >= 1; i--) {               // 后序：儿子先算完\n        int u = order[i];\n        dp1[u] = r[u];                           // 请他，先记上他的快乐值\n        dp0[u] = 0;\n        for (int v : g[u]) {\n            if (v == fa[u]) continue;            // 跳过上司，只看下属\n            dp1[u] += dp0[v];                    // 他去了，下属不能去\n            dp0[u] += max(dp0[v], dp1[v]);       // 他不去，下属随意\n        }\n    }\n    cout << max(dp0[root], dp1[root]) << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 26-1",
+  "solution": "solutions/ex-26-01.cpp",
+  "solution_name": "ch26_ex1.cpp"
+ },
+ {
+  "id": "ex-26-02",
+  "kind": "example",
+  "chapter": 26,
+  "chapter_title": "树形 DP 与状压 DP",
+  "label": "例题 26-2",
+  "title": "玉米田（状压 DP 入门）",
+  "difficulty": 2,
+  "statement_md": "一块 n 行 m 列的田地，有些格子能种玉米（输入 1），有些不能（输入 0）。要求任意两块种了玉米的格子不能上下相邻、也不能左右相邻，问一共有多少种种法（一块都不种也算一种）。答案对 100000000 取余。",
+  "input_md": "第一行两个整数 n、m。接下来 n 行，每行 m 个 0 或 1。",
+  "output_md": "一个整数，表示方案数对 100000000 取余的结果。",
+  "constraints_md": "1 ≤ n ≤ 12，1 ≤ m ≤ 12。",
+  "samples": [
+   {
+    "in": "2 3\n1 1 1\n0 1 0",
+    "out": "9"
+   }
+  ],
+  "tests": [
+   {
+    "in": "2 3\n1 1 1\n0 1 0",
+    "out": "9"
+   },
+   {
+    "in": "1 1\n1",
+    "out": "2"
+   },
+   {
+    "in": "2 2\n1 1\n1 1",
+    "out": "7"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch26_ex2.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 15;\nconst int MAXM = 12;\nconst int MOD = 100000000;\nint field[MAXN];              // field[i] 的第 j 位为 1 表示第 i 行第 j 列能种\nint dp[1 << MAXM];            // dp[s]：当前行种成状态 s 的方案数\nint ndp[1 << MAXM];           // 下一行\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m;\n    cin >> n >> m;\n    for (int i = 1; i <= n; i++)\n        for (int j = 0; j < m; j++) {\n            int x;\n            cin >> x;\n            if (x) field[i] |= 1 << j;        // 能种的列记成 1\n        }\n\n    int total = 1 << m;\n    dp[0] = 1;                                  // 第 0 行“什么都没种”算 1 种\n    for (int i = 1; i <= n; i++) {\n        for (int s = 0; s < total; s++) ndp[s] = 0;\n        for (int s = 0; s < total; s++) {\n            if (s & (s << 1)) continue;                 // 行内不能左右相邻\n            if ((s & ~field[i]) != 0) continue;         // 不能种在不能种的地方\n            for (int p = 0; p < total; p++)\n                if ((s & p) == 0)                       // 上下不能同时种\n                    ndp[s] = (ndp[s] + dp[p]) % MOD;\n        }\n        for (int s = 0; s < total; s++) dp[s] = ndp[s];\n    }\n\n    int ans = 0;\n    for (int s = 0; s < total; s++) ans = (ans + dp[s]) % MOD;\n    cout << ans << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 26-2",
+  "solution": "solutions/ex-26-02.cpp",
+  "solution_name": "ch26_ex2.cpp"
+ },
+ {
+  "id": "ex-26-03",
+  "kind": "example",
+  "chapter": 26,
+  "chapter_title": "树形 DP 与状压 DP",
+  "label": "例题 26-3",
+  "title": "数博会巡场（TSP 入门）",
+  "difficulty": 2,
+  "statement_md": "n 个展馆，编号 0 到 n-1。给你两两之间的距离矩阵 `d[i][j]`（`d[i][i] = 0`）。从一个展馆出发，每个展馆恰好走到一次，最后回到出发的展馆，求最短总路程。",
+  "input_md": "第一行一个整数 n。接下来 n 行，每行 n 个整数，表示距离矩阵。",
+  "output_md": "一个整数，表示最短总路程。",
+  "constraints_md": "1 ≤ n ≤ 15，0 ≤ d[i][j] ≤ 10^6。",
+  "samples": [
+   {
+    "in": "4\n0 1 5 3\n1 0 2 4\n5 2 0 1\n3 4 1 0",
+    "out": "7"
+   }
+  ],
+  "tests": [
+   {
+    "in": "4\n0 1 5 3\n1 0 2 4\n5 2 0 1\n3 4 1 0",
+    "out": "7"
+   },
+   {
+    "in": "2\n0 5\n5 0",
+    "out": "10"
+   },
+   {
+    "in": "1\n0",
+    "out": "0"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch26_ex3.cpp",
+    "code": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 15;\nconst int INF = 0x3f3f3f3f;\nint d[MAXN][MAXN];\nint dp[1 << MAXN][MAXN];      // dp[mask][i]：去过 mask 里的城市，现在停在 i\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < n; j++) cin >> d[i][j];\n\n    if (n == 1) {                    // 只有一个城市，不用走\n        cout << 0 << \"\\n\";\n        return 0;\n    }\n\n    int full = 1 << n;\n    for (int mask = 0; mask < full; mask++)\n        for (int i = 0; i < n; i++) dp[mask][i] = INF;\n    dp[1][0] = 0;                    // 只去过 0 号城市，停在 0\n\n    for (int mask = 1; mask < full; mask++) {\n        for (int i = 0; i < n; i++) {\n            if (dp[mask][i] == INF) continue;         // 这个状态到不了\n            if (!(mask >> i & 1)) continue;           // i 必须在集合里\n            for (int j = 0; j < n; j++) {\n                if (mask >> j & 1) continue;          // j 已经去过\n                int nm = mask | (1 << j);\n                dp[nm][j] = min(dp[nm][j], dp[mask][i] + d[i][j]);\n            }\n        }\n    }\n\n    int ans = INF;\n    for (int i = 1; i < n; i++)                       // 最后要回到 0 号城市\n        ans = min(ans, dp[full - 1][i] + d[i][0]);\n    cout << ans << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 26-3",
+  "solution": "solutions/ex-26-03.cpp",
+  "solution_name": "ch26_ex3.cpp"
+ },
+ {
+  "id": "ex-27-01",
+  "kind": "example",
+  "chapter": 27,
+  "chapter_title": "DP 优化入门",
+  "label": "例题 27-1",
+  "title": "黔灵山石阶（区间和型转移）",
+  "difficulty": 2,
+  "statement_md": "一段石阶共 n 级，小黔从第 0 级出发，一步可以迈 1 到 k 级。求走到第 n 级的方案数，答案对 1000000007 取模。",
+  "input_md": "一行两个整数 n 和 k。",
+  "output_md": "一个整数，表示方案数。",
+  "constraints_md": "1 ≤ k ≤ n ≤ 10^6。",
+  "samples": [
+   {
+    "in": "5 2",
+    "out": "8"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5 2",
+    "out": "8"
+   },
+   {
+    "in": "3 1",
+    "out": "1"
+   },
+   {
+    "in": "1 1",
+    "out": "1"
+   },
+   {
+    "in": "10 10",
+    "out": "512"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch27_ex1.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 1000005;\nconst int MOD = 1000000007;\nlong long dp[MAXN];       // dp[i]：走到第 i 级的方案数\nlong long pre[MAXN];      // pre[i]：dp[0] + dp[1] + ... + dp[i]\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, k;\n    cin >> n >> k;\n    dp[0] = 1;            // 站在第 0 级：不动也是一种方案\n    pre[0] = 1;\n    for (int i = 1; i <= n; i++) {\n        int l = i - k;    // 上一步最早从第 l 级迈上来\n        long long sum = pre[i - 1];\n        if (l - 1 >= 0) {\n            sum = (sum - pre[l - 1] + MOD) % MOD;   // 区间和 = 两个前缀和相减\n        }\n        dp[i] = sum;\n        pre[i] = (pre[i - 1] + dp[i]) % MOD;\n    }\n    cout << dp[n] << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 27-1",
+  "solution": "solutions/ex-27-01.cpp",
+  "solution_name": "ch27_ex1.cpp"
+ },
+ {
+  "id": "ex-27-02",
+  "kind": "example",
+  "chapter": 27,
+  "chapter_title": "DP 优化入门",
+  "label": "例题 27-2",
+  "title": "地铁打卡（窗口最值型转移）",
+  "difficulty": 2,
+  "statement_md": "贵阳地铁某条线沿线有 n 个站，小黔从第 0 站出发，每次最多前进 k 站。在第 i 站下车打卡可以得到 `a[i]` 分，同一站不重复得分。他必须最终停在第 n 站，求最大总得分。",
+  "input_md": "第一行两个整数 n 和 k；第二行 n 个整数 `a[1]` 到 `a[n]`。",
+  "output_md": "一个整数，最大总得分。",
+  "constraints_md": "1 ≤ k ≤ n ≤ 10^5，0 ≤ a[i] ≤ 10^9。",
+  "samples": [
+   {
+    "in": "5 2\n1 2 3 4 5",
+    "out": "15"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5 2\n1 2 3 4 5",
+    "out": "15"
+   },
+   {
+    "in": "1 1\n7",
+    "out": "7"
+   },
+   {
+    "in": "4 1\n1 2 3 4",
+    "out": "10"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch27_ex2.cpp",
+    "code": "#include <iostream>\n#include <deque>\nusing namespace std;\n\nconst int MAXN = 1000005;\nlong long a[MAXN];     // 第 i 站的得分\nlong long dp[MAXN];    // dp[i]：停在第 i 站时的最大总分\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, k;\n    cin >> n >> k;\n    for (int i = 1; i <= n; i++) cin >> a[i];\n\n    deque<int> q;              // 存下标，dp 值从队头到队尾递减\n    q.push_back(0);            // 第 0 站是起点，得分 0\n    for (int i = 1; i <= n; i++) {\n        while (!q.empty() && q.front() < i - k) q.pop_front();  // 弹掉过期窗口\n        dp[i] = dp[q.front()] + a[i];                           // 队头即窗口最大值\n        while (!q.empty() && dp[q.back()] <= dp[i]) q.pop_back(); // 又小又旧的留着没用\n        q.push_back(i);\n    }\n    cout << dp[n] << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 27-2",
+  "solution": "solutions/ex-27-02.cpp",
+  "solution_name": "ch27_ex2.cpp"
+ },
+ {
+  "id": "ex-28-01",
+  "kind": "example",
+  "chapter": 28,
+  "chapter_title": "字符串算法",
+  "label": "例题 28-1",
+  "title": "贵阳地名检索（KMP 统计出现次数）",
+  "difficulty": 2,
+  "statement_md": "给一段文本 `s` 和一个模式串 `p`，统计 `p` 在 `s` 中出现了多少次（允许重叠）。",
+  "input_md": "一行两个由小写字母组成的字符串 `s` 和 `p`，用空格隔开。",
+  "output_md": "一个整数，表示出现次数。",
+  "constraints_md": "1 ≤ m ≤ n ≤ 10^6。",
+  "samples": [
+   {
+    "in": "qianlingshan qianling",
+    "out": "1"
+   }
+  ],
+  "tests": [
+   {
+    "in": "qianlingshan qianling",
+    "out": "1"
+   },
+   {
+    "in": "aaaaa aa",
+    "out": "4"
+   },
+   {
+    "in": "abc abcd",
+    "out": "0"
+   },
+   {
+    "in": "jiaxiulou xiu",
+    "out": "1"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch28_ex1.cpp",
+    "code": "#include <iostream>\n#include <cstring>\nusing namespace std;\n\nconst int MAXN = 1000005;\nchar s[MAXN], p[MAXN];   // 从下标 1 开始存\nint nxt[MAXN];           // nxt[i]：p[1..i] 的最长相等真前后缀长度\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    cin >> (s + 1) >> (p + 1);\n    int n = (int)strlen(s + 1), m = (int)strlen(p + 1);\n\n    nxt[1] = 0;\n    for (int i = 2, j = 0; i <= m; i++) {\n        while (j > 0 && p[i] != p[j + 1]) j = nxt[j];\n        if (p[i] == p[j + 1]) j++;\n        nxt[i] = j;\n    }\n\n    int cnt = 0;\n    for (int i = 1, j = 0; i <= n; i++) {\n        while (j > 0 && s[i] != p[j + 1]) j = nxt[j];\n        if (s[i] == p[j + 1]) j++;\n        if (j == m) {\n            cnt++;           // 找到一次完整匹配\n            j = nxt[j];      // 继续找下一处，允许前后重叠\n        }\n    }\n    cout << cnt << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 28-1",
+  "solution": "solutions/ex-28-01.cpp",
+  "solution_name": "ch28_ex1.cpp"
+ },
+ {
+  "id": "ex-28-02",
+  "kind": "example",
+  "chapter": 28,
+  "chapter_title": "字符串算法",
+  "label": "例题 28-2",
+  "title": "输入法联想（Trie 前缀计数）",
+  "difficulty": 2,
+  "statement_md": "先给出 n 个拼音词，再给出 q 次查询，每次给一个前缀，问有多少个词以它开头。",
+  "input_md": "第一行一个整数 n；接下来 n 行每行一个由小写字母组成的词；然后一行一个整数 q；接下来 q 行每行一个前缀。",
+  "output_md": "对每次查询输出一行，一个整数表示答案。",
+  "constraints_md": "1 ≤ n, q ≤ 10^5，每个词和前缀长度不超过 10，所有词的总长度不超过 2×10^5。",
+  "samples": [
+   {
+    "in": "5\njiaxiulou\njiaxiu\njia\nhuaxi\nqingyan\n5\njiaxiu\njia\nhu\nqian\nhua",
+    "out": "2\n3\n1\n0\n1"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5\njiaxiulou\njiaxiu\njia\nhuaxi\nqingyan\n5\njiaxiu\njia\nhu\nqian\nhua",
+    "out": "2\n3\n1\n0\n1"
+   },
+   {
+    "in": "1\na\n2\na\nb",
+    "out": "1\n0"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch28_ex2.cpp",
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nconst int MAXNODE = 200005;\nint ch[MAXNODE][26];   // ch[u][c]：结点 u 经过字母 c 走到的结点编号，0 表示没有\nint pass[MAXNODE];     // pass[u]：有多少个词经过结点 u\nint tot = 0;           // 已经用掉的结点数，根固定是 0\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    while (n--) {\n        string w;\n        cin >> w;\n        int u = 0;\n        for (char c : w) {\n            int k = c - 'a';\n            if (ch[u][k] == 0) ch[u][k] = ++tot;   // 没有这条路就新建一个结点\n            u = ch[u][k];\n            pass[u]++;                            // 这个词经过了 u\n        }\n    }\n\n    int q;\n    cin >> q;\n    while (q--) {\n        string s;\n        cin >> s;\n        int u = 0;\n        bool ok = true;\n        for (char c : s) {\n            int k = c - 'a';\n            if (ch[u][k] == 0) { ok = false; break; }\n            u = ch[u][k];\n        }\n        cout << (ok ? pass[u] : 0) << \"\\n\";\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 28-2",
+  "solution": "solutions/ex-28-02.cpp",
+  "solution_name": "ch28_ex2.cpp"
+ },
+ {
+  "id": "ex-28-03",
+  "kind": "example",
+  "chapter": 28,
+  "chapter_title": "字符串算法",
+  "label": "例题 28-3",
+  "title": "回文子串判断（正反双哈希）",
+  "difficulty": 2,
+  "statement_md": "给一个字符串 `s`，有 q 次询问，每次给 `l` 和 `r`，判断子串 `s[l..r]` 是不是回文。",
+  "input_md": "第一行一个由小写字母组成的字符串 `s`；第二行一个整数 q；接下来 q 行每行两个整数 `l`、`r`。",
+  "output_md": "每次询问输出一行，`YES` 表示是回文，`NO` 表示不是。",
+  "constraints_md": "1 ≤ n ≤ 2×10^5，1 ≤ q ≤ 2×10^5，1 ≤ l ≤ r ≤ n。",
+  "samples": [
+   {
+    "in": "aba\n3\n1 3\n1 2\n2 2",
+    "out": "YES\nNO\nYES"
+   }
+  ],
+  "tests": [
+   {
+    "in": "aba\n3\n1 3\n1 2\n2 2",
+    "out": "YES\nNO\nYES"
+   },
+   {
+    "in": "qianling\n2\n1 4\n3 3",
+    "out": "NO\nYES"
+   },
+   {
+    "in": "aaaa\n1\n1 4",
+    "out": "YES"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch28_ex3.cpp",
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nconst int MAXN = 200005;\nconst int MOD1 = 1000000007, MOD2 = 998244353;\nconst int BASE = 131;\nlong long pw1[MAXN], pw2[MAXN];\nlong long hf1[MAXN], hf2[MAXN];   // 正向哈希\nlong long hr1[MAXN], hr2[MAXN];   // 反向哈希\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    string s;\n    cin >> s;\n    int n = (int)s.size();\n    string t(s.rbegin(), s.rend());    // 反转串\n\n    pw1[0] = pw2[0] = 1;\n    for (int i = 1; i <= n; i++) {\n        pw1[i] = pw1[i - 1] * BASE % MOD1;\n        pw2[i] = pw2[i - 1] * BASE % MOD2;\n    }\n    for (int i = 1; i <= n; i++) {\n        hf1[i] = (hf1[i - 1] * BASE + s[i - 1]) % MOD1;\n        hf2[i] = (hf2[i - 1] * BASE + s[i - 1]) % MOD2;\n        hr1[i] = (hr1[i - 1] * BASE + t[i - 1]) % MOD1;\n        hr2[i] = (hr2[i - 1] * BASE + t[i - 1]) % MOD2;\n    }\n\n    int q;\n    cin >> q;\n    while (q--) {\n        int l, r;\n        cin >> l >> r;\n        int L = n - r + 1, R = n - l + 1;   // 反转串里对应的区间\n        int len = r - l + 1;\n        long long a1 = (hf1[r] - hf1[l - 1] * pw1[len] % MOD1 + MOD1) % MOD1;\n        long long a2 = (hf2[r] - hf2[l - 1] * pw2[len] % MOD2 + MOD2) % MOD2;\n        long long b1 = (hr1[R] - hr1[L - 1] * pw1[len] % MOD1 + MOD1) % MOD1;\n        long long b2 = (hr2[R] - hr2[L - 1] * pw2[len] % MOD2 + MOD2) % MOD2;\n        cout << (a1 == b1 && a2 == b2 ? \"YES\" : \"NO\") << \"\\n\";\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 28-3",
+  "solution": "solutions/ex-28-03.cpp",
+  "solution_name": "ch28_ex3.cpp"
+ },
+ {
+  "id": "ex-29-01",
+  "kind": "example",
+  "chapter": 29,
+  "chapter_title": "数论基础",
+  "label": "例题 29-1",
+  "title": "区间素数（线性筛 + 区间筛）",
+  "difficulty": 2,
+  "statement_md": "给定 L 和 R，求区间 `[L, R]` 内素数的个数与它们的和。",
+  "input_md": "一行两个整数 L 和 R。",
+  "output_md": "第一行素数个数，第二行它们的和。",
+  "constraints_md": "1 ≤ L ≤ R ≤ 10^9，R - L ≤ 10^6。",
+  "samples": [
+   {
+    "in": "10 30",
+    "out": "6\n112"
+   }
+  ],
+  "tests": [
+   {
+    "in": "10 30",
+    "out": "6\n112"
+   },
+   {
+    "in": "1 10",
+    "out": "4\n17"
+   },
+   {
+    "in": "2 2",
+    "out": "1\n2"
+   },
+   {
+    "in": "1 1",
+    "out": "0\n0"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch29_ex1.cpp",
+    "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nconst int MAXR = 1000005;\nbool isComp[MAXR];        // 1..sqrt(R) 范围内的合数标记\nvector<int> primes;       // 小素数表\nbool seg[MAXR];           // 区间 [L, R] 的合数标记，seg[i] 对应 L+i\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    long long L, R;\n    cin >> L >> R;\n\n    long long lim = 1;                       // lim = floor(sqrt(R))\n    while ((lim + 1) * (lim + 1) <= R) lim++;\n\n    isComp[0] = isComp[1] = true;\n    for (int i = 2; i <= lim; i++) {         // 线性筛出 2..lim 的素数\n        if (!isComp[i]) primes.push_back(i);\n        for (int p : primes) {\n            if (1LL * i * p > lim) break;\n            isComp[i * p] = true;\n            if (i % p == 0) break;\n        }\n    }\n\n    int len = (int)(R - L + 1);\n    for (int i = 0; i < len; i++) seg[i] = false;\n    if (L == 1) seg[0] = true;               // 1 不是素数\n    for (int p : primes) {\n        long long start = max(2LL, (L + p - 1) / p) * p;   // 区间内第一个 p 的倍数\n        for (long long x = start; x <= R; x += p) {\n            if (x != p) seg[x - L] = true;   // p 本身是素数，不能划掉\n        }\n    }\n\n    long long cnt = 0, sum = 0;\n    for (int i = 0; i < len; i++) {\n        if (!seg[i]) {\n            cnt++;\n            sum += L + i;\n        }\n    }\n    cout << cnt << \"\\n\" << sum << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 29-1",
+  "solution": "solutions/ex-29-01.cpp",
+  "solution_name": "ch29_ex1.cpp"
+ },
+ {
+  "id": "ex-29-02",
+  "kind": "example",
+  "chapter": 29,
+  "chapter_title": "数论基础",
+  "label": "例题 29-2",
+  "title": "斐波那契第 n 项（矩阵快速幂）",
+  "difficulty": 2,
+  "statement_md": "求斐波那契数列第 n 项对 1000000007 取模的结果，其中 `F(1) = F(2) = 1`。",
+  "input_md": "一行一个整数 n。",
+  "output_md": "一个整数，表示 `F(n) mod 1000000007`。",
+  "constraints_md": "1 ≤ n ≤ 10^18。",
+  "samples": [
+   {
+    "in": "10",
+    "out": "55"
+   }
+  ],
+  "tests": [
+   {
+    "in": "1",
+    "out": "1"
+   },
+   {
+    "in": "2",
+    "out": "1"
+   },
+   {
+    "in": "10",
+    "out": "55"
+   },
+   {
+    "in": "1000000000000000000",
+    "out": "209783453"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch29_ex2.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nconst long long MOD = 1000000007;\n\nstruct Mat {\n    long long a[2][2];\n};\n\nMat mul(const Mat &x, const Mat &y) {\n    Mat z{};                        // 全部初始化为 0\n    for (int i = 0; i < 2; i++)\n        for (int k = 0; k < 2; k++) {\n            if (x.a[i][k] == 0) continue;\n            for (int j = 0; j < 2; j++)\n                z.a[i][j] = (z.a[i][j] + x.a[i][k] * y.a[k][j]) % MOD;\n        }\n    return z;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    long long n;\n    cin >> n;\n\n    Mat base{};                     // 转移矩阵 [[1,1],[1,0]]\n    base.a[0][0] = base.a[0][1] = 1;\n    base.a[1][0] = 1;\n\n    Mat res{};                      // 单位矩阵\n    res.a[0][0] = res.a[1][1] = 1;\n\n    long long e = n - 1;            // M^(n-1) 的左上角就是 F(n)\n    while (e > 0) {\n        if (e & 1) res = mul(res, base);\n        base = mul(base, base);\n        e >>= 1;\n    }\n    cout << res.a[0][0] % MOD << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 29-2",
+  "solution": "solutions/ex-29-02.cpp",
+  "solution_name": "ch29_ex2.cpp"
+ },
+ {
+  "id": "ex-29-03",
+  "kind": "example",
+  "chapter": 29,
+  "chapter_title": "数论基础",
+  "label": "例题 29-3",
+  "title": "模逆元（扩展欧几里得）",
+  "difficulty": 2,
+  "statement_md": "给定 a 和 b，求满足 `a*x ≡ 1 (mod b)` 的最小非负整数 x。如果不存在，输出 -1。",
+  "input_md": "一行两个整数 a 和 b。",
+  "output_md": "一个整数，最小非负解或 -1。",
+  "constraints_md": "1 ≤ a, b ≤ 10^9。",
+  "samples": [
+   {
+    "in": "3 11",
+    "out": "4"
+   }
+  ],
+  "tests": [
+   {
+    "in": "3 11",
+    "out": "4"
+   },
+   {
+    "in": "10 6",
+    "out": "-1"
+   },
+   {
+    "in": "5 13",
+    "out": "8"
+   },
+   {
+    "in": "1 7",
+    "out": "1"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch29_ex3.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nlong long exgcd(long long a, long long b, long long &x, long long &y) {\n    if (b == 0) { x = 1; y = 0; return a; }\n    long long g = exgcd(b, a % b, y, x);   // 递归时 x、y 交换\n    y -= a / b * x;\n    return g;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    long long a, b;\n    cin >> a >> b;\n\n    long long x, y;\n    long long g = exgcd(a, b, x, y);\n    if (g != 1) {\n        cout << -1 << \"\\n\";\n    } else {\n        long long ans = (x % b + b) % b;   // 把负解调成正解\n        cout << ans << \"\\n\";\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 29-3",
+  "solution": "solutions/ex-29-03.cpp",
+  "solution_name": "ch29_ex3.cpp"
+ },
+ {
+  "id": "ex-30-01",
+  "kind": "example",
+  "chapter": 30,
+  "chapter_title": "组合数学与计数",
+  "label": "例题 30-1",
+  "title": "组合数取模（阶乘加逆元）",
+  "difficulty": 2,
+  "statement_md": "给定 n 和 q 次询问，每次给 a、b，求 `C(a, b) mod 1000000007`。",
+  "input_md": "第一行两个整数 n 和 q；接下来 q 行每行两个整数 a、b。",
+  "output_md": "每次询问输出一行答案。",
+  "constraints_md": "1 ≤ n ≤ 10^6，1 ≤ q ≤ 10^5，0 ≤ b ≤ a ≤ n。",
+  "samples": [
+   {
+    "in": "6 3\n5 2\n5 0\n6 3",
+    "out": "10\n1\n20"
+   }
+  ],
+  "tests": [
+   {
+    "in": "6 3\n5 2\n5 0\n6 3",
+    "out": "10\n1\n20"
+   },
+   {
+    "in": "12 2\n12 5\n12 0",
+    "out": "792\n1"
+   },
+   {
+    "in": "1 1\n1 1",
+    "out": "1"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch30_ex1.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 1000005;\nconst long long MOD = 1000000007;\nlong long fac[MAXN];      // fac[i] = i! mod MOD\nlong long invfac[MAXN];   // invfac[i] = (i!)^(-1) mod MOD\n\nlong long qpow(long long a, long long n) {\n    long long res = 1;\n    a %= MOD;\n    while (n > 0) {\n        if (n & 1) res = res * a % MOD;\n        a = a * a % MOD;\n        n >>= 1;\n    }\n    return res;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, q;\n    cin >> n >> q;\n\n    fac[0] = 1;\n    for (int i = 1; i <= n; i++) fac[i] = fac[i - 1] * i % MOD;\n\n    invfac[n] = qpow(fac[n], MOD - 2);          // 费马小定理求逆元\n    for (int i = n; i >= 1; i--) invfac[i - 1] = invfac[i] * i % MOD;\n\n    while (q--) {\n        int a, b;\n        cin >> a >> b;\n        long long ans = fac[a] * invfac[b] % MOD * invfac[a - b] % MOD;\n        cout << ans << \"\\n\";\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 30-1",
+  "solution": "solutions/ex-30-01.cpp",
+  "solution_name": "ch30_ex1.cpp"
+ },
+ {
+  "id": "ex-30-02",
+  "kind": "example",
+  "chapter": 30,
+  "chapter_title": "组合数学与计数",
+  "label": "例题 30-2",
+  "title": "被三个数整除（容斥计数）",
+  "difficulty": 2,
+  "statement_md": "给定 n、a、b、c，求 1 到 n 中至少能被 a、b、c 中一个整除的数的个数。",
+  "input_md": "一行四个整数 n、a、b、c。",
+  "output_md": "一个整数，表示个数。",
+  "constraints_md": "1 ≤ n ≤ 10^9，1 ≤ a, b, c ≤ 1000。",
+  "samples": [
+   {
+    "in": "1000 3 5 7",
+    "out": "543"
+   }
+  ],
+  "tests": [
+   {
+    "in": "1000 3 5 7",
+    "out": "543"
+   },
+   {
+    "in": "10 2 3 5",
+    "out": "8"
+   },
+   {
+    "in": "1 2 3 5",
+    "out": "0"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch30_ex2.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nlong long gcd(long long a, long long b) {\n    return b == 0 ? a : gcd(b, a % b);\n}\n\nlong long lcm(long long a, long long b) {\n    return a / gcd(a, b) * b;   // 先除后乘，防止溢出\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    long long n, a, b, c;\n    cin >> n >> a >> b >> c;\n\n    long long ans = n / a + n / b + n / c;                    // 三个单集合\n    ans -= n / lcm(a, b) + n / lcm(a, c) + n / lcm(b, c);     // 减两两交集\n    ans += n / lcm(lcm(a, b), c);                             // 加三集合交集\n\n    cout << ans << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 30-2",
+  "solution": "solutions/ex-30-02.cpp",
+  "solution_name": "ch30_ex2.cpp"
+ },
+ {
+  "id": "ex-30-03",
+  "kind": "example",
+  "chapter": 30,
+  "chapter_title": "组合数学与计数",
+  "label": "例题 30-3",
+  "title": "出栈序列计数（卡特兰数）",
+  "difficulty": 2,
+  "statement_md": "n 个元素按 1 到 n 的顺序依次进栈，任意时刻可以出栈。求所有可能的出栈序列个数对 1000000007 取模的结果。",
+  "input_md": "一行一个整数 n。",
+  "output_md": "一个整数，表示方案数。",
+  "constraints_md": "0 ≤ n ≤ 10^6。",
+  "samples": [
+   {
+    "in": "3",
+    "out": "5"
+   }
+  ],
+  "tests": [
+   {
+    "in": "3",
+    "out": "5"
+   },
+   {
+    "in": "0",
+    "out": "1"
+   },
+   {
+    "in": "10",
+    "out": "16796"
+   },
+   {
+    "in": "20",
+    "out": "564120378"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch30_ex3.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 2000005;\nconst long long MOD = 1000000007;\nlong long fac[MAXN];\n\nlong long qpow(long long a, long long n) {\n    long long res = 1;\n    a %= MOD;\n    while (n > 0) {\n        if (n & 1) res = res * a % MOD;\n        a = a * a % MOD;\n        n >>= 1;\n    }\n    return res;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    int top = 2 * n;\n    fac[0] = 1;\n    for (int i = 1; i <= top; i++) fac[i] = fac[i - 1] * i % MOD;\n\n    // Cat(n) = (2n)! / (n! * n!) / (n+1)\n    long long ans = fac[top];\n    ans = ans * qpow(fac[n], MOD - 2) % MOD;\n    ans = ans * qpow(fac[n], MOD - 2) % MOD;\n    ans = ans * qpow(n + 1, MOD - 2) % MOD;\n    cout << ans << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 30-3",
+  "solution": "solutions/ex-30-03.cpp",
+  "solution_name": "ch30_ex3.cpp"
+ },
+ {
+  "id": "ex-31-01",
+  "kind": "example",
+  "chapter": 31,
+  "chapter_title": "位运算与高精度",
+  "label": "例题 31-1",
+  "title": "机房权限速查（位运算技巧合集）",
+  "difficulty": 2,
+  "statement_md": "给定一个整数 n 和一个位号 k，依次输出四行：",
+  "input_md": "一行两个整数 n 和 k。",
+  "output_md": "四行，每行一个整数。",
+  "constraints_md": "0 ≤ n ≤ 10^9，0 ≤ k ≤ 30。",
+  "samples": [
+   {
+    "in": "12 0",
+    "out": "4\n2\n13\n8"
+   }
+  ],
+  "tests": [
+   {
+    "in": "12 0",
+    "out": "4\n2\n13\n8"
+   },
+   {
+    "in": "0 3",
+    "out": "0\n0\n8\n0"
+   },
+   {
+    "in": "1 1",
+    "out": "1\n1\n3\n0"
+   },
+   {
+    "in": "7 2",
+    "out": "1\n3\n7\n6"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch31_ex1.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, k;\n    cin >> n >> k;\n\n    int low = n & (-n);              // lowbit：最低位的 1\n    int cnt = 0;\n    for (int x = n; x > 0; x >>= 1) cnt += (x & 1);\n    int setBit = n | (1 << k);       // 第 k 位置 1\n    int removeLow = n & (n - 1);     // 去掉最低位的 1\n\n    cout << low << \"\\n\" << cnt << \"\\n\" << setBit << \"\\n\" << removeLow << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 31-1",
+  "solution": "solutions/ex-31-01.cpp",
+  "solution_name": "ch31_ex1.cpp"
+ },
+ {
+  "id": "ex-31-02",
+  "kind": "example",
+  "chapter": 31,
+  "chapter_title": "位运算与高精度",
+  "label": "例题 31-2",
+  "title": "大整数加法（数组存位）",
+  "difficulty": 2,
+  "statement_md": "输入两个非负整数（可能很长），输出它们的和。",
+  "input_md": "一行两个整数，用空格隔开。",
+  "output_md": "一个整数，表示和。",
+  "constraints_md": "每个数的长度不超过 1000 位。",
+  "samples": [
+   {
+    "in": "12345678901234567890 98765432109876543210",
+    "out": "111111111011111111100"
+   }
+  ],
+  "tests": [
+   {
+    "in": "12345678901234567890 98765432109876543210",
+    "out": "111111111011111111100"
+   },
+   {
+    "in": "999 1",
+    "out": "1000"
+   },
+   {
+    "in": "0 0",
+    "out": "0"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch31_ex2.cpp",
+    "code": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 1005;\nint a[MAXN], b[MAXN], c[MAXN];\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    string s, t;\n    cin >> s >> t;\n    int n = (int)s.size(), m = (int)t.size();\n    for (int i = 1; i <= n; i++) a[i] = s[n - i] - '0';   // 低位放前面\n    for (int i = 1; i <= m; i++) b[i] = t[m - i] - '0';\n\n    int len = max(n, m);\n    int carry = 0;\n    for (int i = 1; i <= len; i++) {\n        int sum = a[i] + b[i] + carry;\n        c[i] = sum % 10;\n        carry = sum / 10;\n    }\n    if (carry > 0) c[++len] = carry;   // 最高位还有进位\n\n    for (int i = len; i >= 1; i--) cout << c[i];\n    cout << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 31-2",
+  "solution": "solutions/ex-31-02.cpp",
+  "solution_name": "ch31_ex2.cpp"
+ },
+ {
+  "id": "ex-31-03",
+  "kind": "example",
+  "chapter": 31,
+  "chapter_title": "位运算与高精度",
+  "label": "例题 31-3",
+  "title": "大整数乘法（先累加后进位）",
+  "difficulty": 2,
+  "statement_md": "输入两个非负整数，输出它们的乘积。",
+  "input_md": "一行两个整数，用空格隔开。",
+  "output_md": "一个整数，表示乘积。",
+  "constraints_md": "每个数的长度不超过 1000 位。",
+  "samples": [
+   {
+    "in": "123 456",
+    "out": "56088"
+   }
+  ],
+  "tests": [
+   {
+    "in": "123 456",
+    "out": "56088"
+   },
+   {
+    "in": "999 999",
+    "out": "998001"
+   },
+   {
+    "in": "0 12345",
+    "out": "0"
+   },
+   {
+    "in": "123456789 987654321",
+    "out": "121932631112635269"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch31_ex3.cpp",
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nconst int MAXN = 2005;\nint a[MAXN], b[MAXN], c[MAXN];\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    string s, t;\n    cin >> s >> t;\n    int n = (int)s.size(), m = (int)t.size();\n    for (int i = 1; i <= n; i++) a[i] = s[n - i] - '0';\n    for (int i = 1; i <= m; i++) b[i] = t[m - i] - '0';\n\n    for (int i = 1; i <= n; i++)\n        for (int j = 1; j <= m; j++)\n            c[i + j - 1] += a[i] * b[j];   // 先累加，暂不进位\n\n    int len = n + m;\n    for (int i = 1; i < len; i++) {        // 从低位到高位统一进位\n        c[i + 1] += c[i] / 10;\n        c[i] %= 10;\n    }\n    while (len > 1 && c[len] == 0) len--;  // 去掉前导零\n\n    for (int i = len; i >= 1; i--) cout << c[i];\n    cout << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 31-3",
+  "solution": "solutions/ex-31-03.cpp",
+  "solution_name": "ch31_ex3.cpp"
+ },
+ {
+  "id": "ex-32-01",
+  "kind": "example",
+  "chapter": 32,
+  "chapter_title": "竞赛实战：策略、模板与训练计划",
+  "label": "例题 32-1",
+  "title": "最大子段和（三次提交）",
+  "difficulty": 2,
+  "statement_md": "给 n 个整数（可能全是负数），求**连续子段和的最大值**（子段不能为空）。\n\n本题对应书上例题 32-1 的「三次提交」：第一次把答案初始值设成 0，全负数时输出 0（WA）；第二次用 `int` 存 dp，中间结果溢出（WA）；第三次把初始值改成 `a[1]`、用 `long long`（AC）。提交时不妨先故意用前两版试试，看看 OJ 会给出什么结果。",
+  "input_md": "第一行一个整数 n（1 ≤ n ≤ 10^5）。\n第二行 n 个整数 a[i]（|a[i]| ≤ 10^9）。",
+  "output_md": "一行一个整数，表示最大子段和。",
+  "constraints_md": "1 ≤ n ≤ 10^5，|a[i]| ≤ 10^9。答案可达 10^14 量级，**必须用 `long long`**。",
+  "samples": [
+   {
+    "in": "5\n1 -2 3 4 -1",
+    "out": "7"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5\n1 -2 3 4 -1",
+    "out": "7"
+   },
+   {
+    "in": "3\n-5 -2 -9",
+    "out": "-2"
+   },
+   {
+    "in": "1\n-1000000000",
+    "out": "-1000000000"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch32_ex1.cpp",
+    "code": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nlong long a[MAXN];\nlong long dp[MAXN];\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    for (int i = 1; i <= n; i++) cin >> a[i];\n\n    long long ans = a[1];          // 初始值取第一个元素，兼容全负数\n    dp[1] = a[1];\n    for (int i = 2; i <= n; i++) {\n        dp[i] = max(a[i], dp[i - 1] + a[i]);   // 接上前面，或从自己重新开始\n        ans = max(ans, dp[i]);\n    }\n    cout << ans << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 32-1",
+  "solution": "solutions/ex-32-01.cpp",
+  "solution_name": "ch32_ex1.cpp",
+  "tags": [
+   "DP",
+   "最大子段和"
+  ]
+ },
+ {
+  "id": "ex-32-02",
+  "kind": "example",
+  "chapter": 32,
+  "chapter_title": "竞赛实战：策略、模板与训练计划",
+  "label": "例题 32-2",
+  "title": "多组数据：读到文件结尾",
+  "difficulty": 1,
+  "statement_md": "题面里关于输入常见三种说法：单组、第一行一个 T、多组数据读到文件结尾（EOF）。本题是第三种：不告诉你几组，一直读到读不出来为止。\n\n每组数据：第一行一个整数 n，第二行 n 个整数，输出这 n 个数的和。`while (cin >> n)` 就是「读到 EOF 就停」的写法；每组内部的累加器必须在循环里重新清零。",
+  "input_md": "多组数据，读到文件结尾（EOF）。每组第一行一个整数 n（0 ≤ n ≤ 10^5），第二行 n 个整数（|a[i]| ≤ 10^9）。",
+  "output_md": "每组输出一行，表示该组数据的总和。",
+  "constraints_md": "总数据量不超过 10^6 个整数；n 可能为 0（此时该组输出 0）。",
+  "samples": [
+   {
+    "in": "3\n1 2 3\n2\n10 20\n1\n-1000000000",
+    "out": "6\n30\n-1000000000"
+   }
+  ],
+  "tests": [
+   {
+    "in": "3\n1 2 3\n2\n10 20\n1\n-1000000000",
+    "out": "6\n30\n-1000000000"
+   },
+   {
+    "in": "0",
+    "out": "0"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch32_ex2.cpp",
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    while (cin >> n) {           // 读不到 n 就退出：这就是\"读到文件结尾\"\n        long long sum = 0;       // 每组重新清零，千万别写到循环外面\n        for (int i = 1; i <= n; i++) {\n            long long x;\n            cin >> x;\n            sum += x;\n        }\n        cout << sum << \"\\n\";\n    }\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 32-2",
+  "solution": "solutions/ex-32-02.cpp",
+  "solution_name": "ch32_ex2.cpp",
+  "tags": [
+   "模拟",
+   "多组数据"
+  ]
+ },
+ {
+  "id": "ex-32-03",
+  "kind": "example",
+  "chapter": 32,
+  "chapter_title": "竞赛实战：策略、模板与训练计划",
+  "label": "例题 32-3",
+  "title": "最大子段和（暴力对拍版）",
+  "difficulty": 1,
+  "statement_md": "本题就是例题 32-1 的暴力版本：两层循环枚举所有区间，O(n²)，n 很小的时候完全够用。\n\n它的用途是**对拍**：写一个随机数据生成器，让这个「慢但绝对正确」的程序和你那个「快但心里没底」的程序跑同样的输入，比较输出；连续几百组都一样，你的快程序大概率是对的。书上附录 A.8 给了一份现成的 Windows 批处理对拍脚本。",
+  "input_md": "第一行一个整数 n（1 ≤ n ≤ 1000）。\n第二行 n 个整数 a[i]（|a[i]| ≤ 10^9）。",
+  "output_md": "一行一个整数，表示最大子段和。",
+  "constraints_md": "1 ≤ n ≤ 1000，|a[i]| ≤ 10^9；O(n²) 可以通过。",
+  "samples": [
+   {
+    "in": "5\n1 -2 3 4 -1",
+    "out": "7"
+   }
+  ],
+  "tests": [
+   {
+    "in": "5\n1 -2 3 4 -1",
+    "out": "7"
+   },
+   {
+    "in": "3\n-5 -2 -9",
+    "out": "-2"
+   }
+  ],
+  "code_files": [
+   {
+    "name": "ch32_ex3.cpp",
+    "code": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    long long a[1005];\n    for (int i = 1; i <= n; i++) cin >> a[i];\n\n    long long ans = a[1];                     // 初始值取第一个元素\n    for (int l = 1; l <= n; l++) {            // 枚举左端点\n        long long sum = 0;\n        for (int r = l; r <= n; r++) {        // 枚举右端点，边扩边加\n            sum += a[r];\n            ans = max(ans, sum);\n        }\n    }\n    cout << ans << \"\\n\";\n    return 0;\n}\n"
+   }
+  ],
+  "source": "《从语法到算法：C++ 算法设计与 ACM 竞赛入门》例题 32-3",
+  "solution": "solutions/ex-32-03.cpp",
+  "solution_name": "ch32_ex3.cpp",
+  "tags": [
+   "对拍",
+   "暴力"
+  ]
+ }
+]

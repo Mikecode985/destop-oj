@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="493.319055pt" height="164.500157pt" viewBox="0 0 493.319055 164.500157" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 164.500157 
+L 493.319055 164.500157 
+L 493.319055 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 19.887874 73.746142 
+L 121.935118 73.746142 
+L 121.935118 31.226457 
+L 19.887874 31.226457 
+z
+" clip-path="url(#p494f943252)" style="fill: #ffffff; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 138.942992 73.746142 
+L 240.990236 73.746142 
+L 240.990236 31.226457 
+L 138.942992 31.226457 
+z
+" clip-path="url(#p494f943252)" style="fill: #ffffff; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 257.99811 73.746142 
+L 360.045354 73.746142 
+L 360.045354 31.226457 
+L 257.99811 31.226457 
+z
+" clip-path="url(#p494f943252)" style="fill: #ffffff; stroke: #8c2f22; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 377.053228 73.746142 
+L 479.100472 73.746142 
+L 479.100472 31.226457 
+L 377.053228 31.226457 
+z
+" clip-path="url(#p494f943252)" style="fill: #ffffff; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="70.911496" y="55.093924" transform="rotate(-0 70.911496 55.093924)">2024-2-27</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 123.434103 52.486299 
+Q 130.436957 52.486299 136.209974 52.486299 
+" clip-path="url(#p494f943252)" style="fill: none; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 133.409974 51.086299 
+L 136.209974 52.486299 
+L 133.409974 53.886299 
+z
+" clip-path="url(#p494f943252)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="189.966614" y="55.093924" transform="rotate(-0 189.966614 55.093924)">2024-2-28</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 242.489221 52.486299 
+Q 249.492075 52.486299 255.265092 52.486299 
+" clip-path="url(#p494f943252)" style="fill: none; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 252.465092 51.086299 
+L 255.265092 52.486299 
+L 252.465092 53.886299 
+z
+" clip-path="url(#p494f943252)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="309.021732" y="55.093924" transform="rotate(-0 309.021732 55.093924)">2024-2-29</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 361.544339 52.486299 
+Q 368.547193 52.486299 374.32021 52.486299 
+" clip-path="url(#p494f943252)" style="fill: none; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 371.52021 51.086299 
+L 374.32021 52.486299 
+L 371.52021 53.886299 
+z
+" clip-path="url(#p494f943252)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="428.07685" y="55.093924" transform="rotate(-0 428.07685 55.093924)">2024-3-1</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="70.911496" y="90.41362" transform="rotate(-0 70.911496 90.41362)">d = 27</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="189.966614" y="90.41362" transform="rotate(-0 189.966614 90.41362)">d = 28</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #8c2f22" x="309.021732" y="90.41362" transform="rotate(-0 309.021732 90.41362)">闰年 2 月有 29 天</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="428.07685" y="90.41362" transform="rotate(-0 428.07685 90.41362)">d 超月末，进月</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="246.659528" y="132.933305" transform="rotate(-0 246.659528 132.933305)">推进顺序：先把日加 1，再判月，最后判年；每帧只改一个状态变量</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p494f943252">
+   <rect x="2.88" y="2.88" width="487.559055" height="158.740157"/>
+  </clipPath>
+ </defs>
+</svg>

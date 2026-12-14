@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="316" viewBox="0 0 520 316" version="1.1">
+  <defs>
+    <marker id="ar214" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#2f6fed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="520" height="316" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#1b1b18">
+    <text x="20" y="22" font-weight="bold" font-size="12.5">树形 DP 选/不选：状态自底向上汇总，选 u 则所有直接孩子都不选</text>
+
+    <!-- 左侧小树，箭头孩子→父节点 -->
+    <g stroke="#2f6fed" stroke-width="1.8" fill="none" marker-end="url(#ar214)">
+      <line x1="35" y1="239" x2="55" y2="170"/>
+      <line x1="81" y1="239" x2="61" y2="170"/>
+      <line x1="63.5" y1="147" x2="99.5" y2="77"/>
+      <line x1="146.5" y1="147" x2="110.5" y2="77"/>
+    </g>
+    <g font-size="10.5" text-anchor="middle">
+      <circle cx="105" cy="66" r="13" fill="#2f6fed" stroke="#2f6fed"/>
+      <text x="105" y="70" fill="#ffffff" font-weight="bold">1</text>
+      <g fill="#ffffff" stroke="#2f6fed" stroke-width="1.6">
+        <circle cx="58" cy="158" r="12"/><circle cx="152" cy="158" r="12"/>
+        <circle cx="32" cy="250" r="11"/><circle cx="84" cy="250" r="11"/>
+      </g>
+      <g fill="#1b1b18">
+        <text x="58" y="162">2</text><text x="152" y="162">3</text>
+        <text x="32" y="254">4</text><text x="84" y="254">5</text>
+      </g>
+    </g>
+
+    <!-- 右侧状态面板 -->
+    <rect x="215" y="44" width="288" height="210" rx="8" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="228" y="63" font-size="10.5" font-weight="bold" fill="#1d4ed8">状态与转移（后序：先孩子后 u）</text>
+    <text x="228" y="88" font-size="10.5">dp[u][1] = w[u] + Σ dp[v][0]</text>
+    <text x="228" y="106" font-size="9.5" fill="#555555">选 u：所有直接孩子 v 强制不选</text>
+    <text x="228" y="132" font-size="10.5">dp[u][0] = Σ max(dp[v][0], dp[v][1])</text>
+    <text x="228" y="150" font-size="9.5" fill="#555555">不选 u：每个孩子在两种状态里取较优者</text>
+    <line x1="228" y1="162" x2="490" y2="162" stroke="#d4dae6"/>
+    <text x="228" y="180" font-size="10" font-weight="bold">本例 w=10,15,6,9,7：</text>
+    <text x="228" y="198" font-size="10">叶 4：(0,9)　叶 5：(0,7)　叶 3：(0,6)</text>
+    <text x="228" y="216" font-size="10">点 2：dp0=16，dp1=15</text>
+    <text x="228" y="234" font-size="10" fill="#1d4ed8" font-weight="bold">点 1：dp0=22，dp1=26，取 26</text>
+
+    <!-- 底部说明 -->
+    <rect x="20" y="266" width="480" height="42" rx="8" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="32" y="283">dp[u][1] 里孩子只能取 dp[v][0]，不能写成 max；两个状态都要等孩子算完才能汇总。</text>
+    <text x="32" y="299" fill="#1d4ed8">子树和 sum[u]=w[u]+Σsum[v] 同为后序累加，但它是求和，区别于第 9 章的线性前缀和。</text>
+  </g>
+</svg>

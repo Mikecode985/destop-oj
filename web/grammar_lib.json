@@ -1,0 +1,1086 @@
+{
+  "v": 1,
+  "title": "C++ 常用语法手册",
+  "note": "每讲都附完整可运行示例；点「运行示例」在本机 g++17 真实编译执行，与期望输出逐字比对。",
+  "categories": [
+    { "id": "io", "name": "起步与输入输出", "en": "BOOT & I/O", "desc": "起手式、多组数据、整行与格式读写" },
+    { "id": "ty", "name": "变量·类型·运算", "en": "TYPES & OPS", "desc": "整数家族、浮点、字符、位运算与溢出" },
+    { "id": "fl", "name": "分支与循环", "en": "CONTROL FLOW", "desc": "if / switch / for / while 与跳出控制" },
+    { "id": "ar", "name": "数组与字符串", "en": "ARRAY & STRING", "desc": "下标、memset、vector 与 string 操作" },
+    { "id": "fn", "name": "函数·递归·lambda", "en": "FUNCTIONS", "desc": "传参方式、递归边界、记忆化与捕获" },
+    { "id": "st", "name": "结构体·pair·类", "en": "STRUCT & CLASS", "desc": "聚合初始化、运算符重载与解包" },
+    { "id": "ct", "name": "STL 容器", "en": "CONTAINERS", "desc": "栈队列堆、集合映射与 bitset" },
+    { "id": "al", "name": "STL 算法与迭代器", "en": "ALGORITHMS", "desc": "排序二分去重全排列与区间操作" },
+    { "id": "md", "name": "现代 C++ 写法", "en": "MODERN C++", "desc": "auto、引用指针、别名与结构化绑定" },
+    { "id": "cp", "name": "竞赛内置与惯用法", "en": "CONTEST IDIOMS", "desc": "gcd、builtin、取模、快读与调试" }
+  ],
+  "topics": [
+    {
+      "id": "io-starter", "cat": "io", "level": 1, "title": "一屏起手式",
+      "summary": "头文件、命名空间、加速流、main 一次写齐，开新题直接从这里开始。",
+      "points": [
+        "`#include <bits/stdc++.h>` 是 g++ 的万能头，一次引入标准库大部分内容，竞赛省事但编译稍慢。",
+        "`using namespace std;` 之后才能直接写 `cin` / `cout` / `vector`，否则要加 `std::` 前缀。",
+        "`ios::sync_with_stdio(false); cin.tie(nullptr);` 关闭与 stdio 的同步、解除 cin/cout 绑定，大数据量必加。",
+        "`return 0;` 告诉操作系统程序正常结束；漏写在本机 g++ 能过，但养成习惯。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    cout << n * n << '\\n';\n    return 0;\n}",
+      "input": "12\n", "output": "144\n",
+      "pitfalls": ["关闭同步流后不要再混用 scanf / printf / getchar，两套缓冲会错乱。", "中文分号、全角括号是编译错误头号来源，复制题面代码后先检查标点。"],
+      "book": "ch02", "bookLabel": "第 2 章 · C++ 基础补课"
+    },
+    {
+      "id": "io-multitest", "cat": "io", "level": 1, "title": "多组数据：while (cin >> a >> b)",
+      "summary": "条件本身就是读取动作；读到文件结束自动停，比固定读一组耐造。",
+      "points": [
+        "`cin >> a >> b` 返回流对象，读取成功为真、遇到 EOF 或类型不匹配为假，所以可以直接做 while 条件。",
+        "题目说「多组数据」「直到文件结束」时用这种写法；说「以 0 0 结束」时要在循环体里判断并 break。",
+        "每组数据的累加器、数组、计数器必须在循环体内重新初始化，否则上一组会污染下一组。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a, b;\n    while (cin >> a >> b) {\n        cout << a + b << '\\n';\n    }\n    return 0;\n}",
+      "input": "1 2\n3 4\n10 -6\n", "output": "3\n7\n4\n",
+      "pitfalls": ["不要把停止条件写成 n == 0，除非题目明确这么说。", "while (cin >> n) 后面若还要 getline，记得先 cin.ignore()。"],
+      "book": "ch02", "bookLabel": "第 2 章 · 输入与循环"
+    },
+    {
+      "id": "io-line", "cat": "io", "level": 1, "title": "getline 读整行",
+      "summary": "cin >> 只读一个词；带空格的整行必须 getline，且先吃掉残留换行。",
+      "points": [
+        "`cin >> n` 把数字读走，但行尾换行留在缓冲区；紧跟的 getline 会读到空串。",
+        "`cin.ignore(numeric_limits<streamsize>::max(), '\\n')` 丢弃到行尾为止的所有残留，是最稳的写法。",
+        "getline 的第二个参数是 string；读 char 数组要用 `cin.getline(buf, 大小)`，两者不要混。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    cin.ignore(numeric_limits<streamsize>::max(), '\\n');\n    for (int i = 0; i < n; i++) {\n        string line;\n        getline(cin, line);\n        cout << line << '\\n';\n    }\n    return 0;\n}",
+      "input": "2\nhello world\nbye guiyang\n", "output": "hello world\nbye guiyang\n",
+      "pitfalls": ["Windows 文本的行尾 \\r 可能被 getline 留在串尾，比较前可 pop_back 处理。", "空行也是合法的一行，getline 会返回空串而不是失败。"],
+      "book": "ch28", "bookLabel": "第 28 章 · 字符串算法"
+    },
+    {
+      "id": "io-word", "cat": "io", "level": 1, "title": "cin >> 读词、读字符",
+      "summary": ">> 自动跳过空白、遇到空白停止；string 与 char 都按这个规则读。",
+      "points": [
+        "`cin >> s` 读一个不含空格的词；`cin >> c` 读一个非空白字符，空格换行都会被跳过。",
+        "string 的 `size()` 是字符个数，`s[0]` 是首字符；下标从 0 开始。",
+        "想读含空格的整行用 getline；想逐个字符处理（含空格）用 getchar 或 `cin.get(c)`。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string s;\n    char c;\n    cin >> s >> c;\n    cout << s.size() << ' ' << s[0] << ' ' << c << '\\n';\n    return 0;\n}",
+      "input": "guiyang G\n", "output": "7 g G\n",
+      "pitfalls": ["s[0] 在空串上是越界；读入失败时 string 保持原值，先检查 cin 状态。", "char 读入不会读到空格，需要空格时用 cin.get(c)。"],
+      "book": "ch02", "bookLabel": "第 2 章 · 输入与循环"
+    },
+    {
+      "id": "io-printf", "cat": "io", "level": 2, "title": "printf / scanf 格式串",
+      "summary": "C 风格读写：格式符决定类型与精度，scanf 的变量前必须加 &。",
+      "points": [
+        "常用格式符：`%d` int、`%lld` long long、`%f` printf 的 double、`%lf` scanf 的 double、`%s` 字符串、`%c` 字符。",
+        "`%.2f` 保留两位小数（四舍五入到偶数位规则按实现），`%5d` 占 5 列右对齐。",
+        "scanf 需要地址：`scanf(\"%d\", &a)`；数组名本身就是地址，`scanf(\"%s\", buf)` 不加 &。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a;\n    double b;\n    scanf(\"%d %lf\", &a, &b);\n    printf(\"%d %.2f\\n\", a, b);\n    long long c = 1234567890123LL;\n    printf(\"%lld\\n\", c);\n    return 0;\n}",
+      "input": "7 3.14159\n", "output": "7 3.14\n1234567890123\n",
+      "pitfalls": ["printf 输出 double 用 %f，写 %lf 是未定义行为；scanf 读 double 才用 %lf。", "关闭同步流后不要混用 cin 与 scanf。"],
+      "book": "ch02", "bookLabel": "第 2 章 · C++ 基础补课"
+    },
+    {
+      "id": "io-getchar", "cat": "io", "level": 2, "title": "getchar 逐字符与 EOF",
+      "summary": "一次读一个字符（含空格换行）；返回值是 int，用来和 EOF 比较。",
+      "points": [
+        "`getchar()` 返回 int 而不是 char：EOF 通常是 -1，用 char 接可能和合法字符混淆。",
+        "循环写法 `while ((c = getchar()) != EOF)` 是快读、字符统计类题目的骨架。",
+        "数字字符转数值用 `c - '0'`；判断数字用 `c >= '0' && c <= '9'`。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int c, cnt = 0;\n    while ((c = getchar()) != EOF) {\n        if (c >= '0' && c <= '9') cnt++;\n    }\n    cout << cnt << '\\n';\n    return 0;\n}",
+      "input": "a1b22c333\n", "output": "6\n",
+      "pitfalls": ["把 getchar 结果存进 char 再比 EOF，在某些平台会死循环。", "getchar 属于 stdio，和关闭同步后的 cin 混用会错乱。"],
+      "book": "ch02", "bookLabel": "第 2 章 · 输入与循环"
+    },
+    {
+      "id": "io-file", "cat": "io", "level": 2, "title": "freopen 本地文件调试",
+      "summary": "本地把 stdin/stdout 接到文件，提交前用宏开关隔离，判题仍走标准流。",
+      "points": [
+        "`freopen(\"in.txt\", \"r\", stdin)` 之后 cin / scanf 都从文件读；`\"w\", stdout` 把输出写进文件。",
+        "用 `#ifdef LOCAL ... #endif` 包起来，本地编译加 -DLOCAL，提交不加，就永远不会影响判题。",
+        "文件不存在时 freopen 返回 NULL 且流进入失败态，后续读取全部失败——本地调试先确认文件在。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n#ifdef LOCAL\n    freopen(\"in.txt\", \"r\", stdin);\n    freopen(\"out.txt\", \"w\", stdout);\n#endif\n    int n;\n    cin >> n;\n    cout << n + 1 << '\\n';\n    return 0;\n}",
+      "input": "41\n", "output": "42\n",
+      "pitfalls": ["忘记删 freopen 就提交，判题机会因为找不到文件直接 RE / WA。", "freopen 到 stdout 后本地看不到输出，要去 out.txt 里看。"],
+      "book": "ch02", "bookLabel": "第 2 章 · 本地调试"
+    },
+    {
+      "id": "io-sstream", "cat": "io", "level": 2, "title": "stringstream 按行拆词",
+      "summary": "先 getline 拿整行，再交给 stringstream 像 cin 一样逐个读词。",
+      "points": [
+        "`stringstream ss(line);` 之后 `ss >> x` 的行为和 cin 一致：跳空白、按类型解析、失败置失败位。",
+        "适合「每行若干个数字、个数不定」的输入；也适合把一行按空格切成 vector<string>。",
+        "复用同一个 ss 要先 `ss.clear(); ss.str(newLine);`，否则失败位和旧内容都会留着。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string line;\n    getline(cin, line);\n    stringstream ss(line);\n    int x, sum = 0;\n    while (ss >> x) sum += x;\n    cout << sum << '\\n';\n    return 0;\n}",
+      "input": "1 2 3 4\n", "output": "10\n",
+      "pitfalls": ["行尾多余空格不影响 ss >>；但混入非数字字符会让后续读取全部失败。", "stringstream 比手写 sscanf 慢一点，超大数据量行解析考虑 getchar 快读。"],
+      "book": "ch28", "bookLabel": "第 28 章 · 字符串算法"
+    },
+    {
+      "id": "ty-int", "cat": "ty", "level": 1, "title": "整数家族与取值范围",
+      "summary": "int 约 ±2.1e9，long long 约 ±9.2e18；先估范围再选类型。",
+      "points": [
+        "本机 g++ 下 `sizeof(int)` = 4、`sizeof(long long)` = 8；int 上限 2147483647。",
+        "两个 int 相加相乘可能溢出：示例里 2e9 + 2e9 在 int 里回绕成负数。",
+        "经验法则：累加和、乘积、答案可能超过 2e9 就用 long long；数组下标一般 int 够用。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    cout << sizeof(int) << ' ' << sizeof(long long) << '\\n';\n    int a = 2000000000;\n    cout << a + a << '\\n';\n    long long b = 2000000000;\n    cout << b + b << '\\n';\n    return 0;\n}",
+      "input": "", "output": "4 8\n-294967296\n4000000000\n",
+      "pitfalls": ["有符号溢出是未定义行为，示例的回绕值只是本机表现，不要依赖它。", "1e9 * 1e9 需要 long long；1e18 级别的乘法还要考虑 __int128 或取模。"],
+      "book": "ch04", "bookLabel": "第 4 章 · 复杂度与数值范围"
+    },
+    {
+      "id": "ty-ll", "cat": "ty", "level": 1, "title": "1LL 与类型提升",
+      "summary": "乘法在 int 里先算完再赋给 long long 就晚了；1LL 把第一个乘数先提升。",
+      "points": [
+        "`1LL * a * b`：1LL 是 long long，a 被提升，整个表达式按 long long 计算。",
+        "等价写法 `(long long)a * b`；只写 `long long c = a * b;` 救不了已经溢出的右侧。",
+        "累加同理：`long long sum = 0;` 之后 `sum += x` 安全，因为左侧已是 long long。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a = 100000, b = 100000;\n    long long c = 1LL * a * b;\n    cout << c << '\\n';\n    cout << (long long)a * b << '\\n';\n    return 0;\n}",
+      "input": "", "output": "10000000000\n10000000000\n",
+      "pitfalls": ["1LL 只提升它参与的那一次运算；a * b * c 三个 int 连乘仍会中途溢出。", "取模题里每一步乘法都要 1LL，且每步都 % MOD。"],
+      "book": "ch04", "bookLabel": "第 4 章 · 复杂度与数值范围"
+    },
+    {
+      "id": "ty-double", "cat": "ty", "level": 2, "title": "浮点误差与输出精度",
+      "summary": "0.1 + 0.2 != 0.3；比较用 eps，输出用 fixed + setprecision。",
+      "points": [
+        "double 是二进制近似，`0.1 + 0.2 == 0.3` 为假；判相等用 `fabs(x - y) < 1e-9`。",
+        "`cout << fixed << setprecision(2)` 固定小数位数；只写 setprecision 不带 fixed 是有效数字位数。",
+        "printf 的 `%.17f` 能暴露 double 的真实存储值，调试精度问题时很好用。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    double x = 0.1 + 0.2;\n    printf(\"%.17f\\n\", x);\n    cout << (x == 0.3) << '\\n';\n    cout << fixed << setprecision(2) << x << '\\n';\n    cout << (fabs(x - 0.3) < 1e-9) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "0.30000000000000004\n0\n0.30\n1\n",
+      "pitfalls": ["float 只有约 7 位有效数字，竞赛默认 double。", "大数加减小数会丢精度：1e16 + 1 在 double 里可能不变。"],
+      "book": "ch02", "bookLabel": "第 2 章 · C++ 基础补课"
+    },
+    {
+      "id": "ty-char", "cat": "ty", "level": 1, "title": "char 就是小整数",
+      "summary": "字符按 ASCII 存：'A'=65、'a'=97、'0'=48；大小写差 32。",
+      "points": [
+        "`(int)c` 看编码，`(char)(c + 32)` 把大写转小写；数字字符转数值用 `c - '0'`。",
+        "char 参与算术会提升为 int，所以 `cout << '9' - '0'` 输出 9 而不是字符。",
+        "判断字母：`c >= 'a' && c <= 'z'`；也可用 `<cctype>` 的 isdigit / isalpha / tolower。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    char c = 'A';\n    cout << c << ' ' << (int)c << '\\n';\n    cout << (char)(c + 32) << '\\n';\n    cout << ('9' - '0') << '\\n';\n    return 0;\n}",
+      "input": "", "output": "A 65\na\n9\n",
+      "pitfalls": ["cout << c + 32 输出的是整数 97，不是字符 'a'，要显式转回 char。", "char 是否有符号由实现决定，存 0~255 的字节用 unsigned char。"],
+      "book": "ch02", "bookLabel": "第 2 章 · C++ 基础补课"
+    },
+    {
+      "id": "ty-bool", "cat": "ty", "level": 1, "title": "bool、逻辑运算与三目",
+      "summary": "非零即真；&& || 短路求值；三目运算符是表达式版的 if。",
+      "points": [
+        "`a && b`、`a || b`、`!a` 的结果是 0/1；cout 默认把 bool 输出成 0/1，`boolalpha` 才输出 true/false。",
+        "短路：`p != nullptr && p->x > 0` 前半为假时后半不执行，这是防空指针的常用护盾。",
+        "`cond ? x : y` 两分支类型要兼容；可以嵌套但别超过两层，否则改回 if。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a = 0, b = 5;\n    cout << (a && b) << ' ' << (a || b) << ' ' << !a << '\\n';\n    cout << (b > 3 ? 10 : 20) << '\\n';\n    cout << boolalpha << (b > 3) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "0 1 1\n10\ntrue\n",
+      "pitfalls": ["`if (a = 3)` 是赋值不是比较，条件恒真；比较写 ==。", "位运算 & | 和逻辑 && || 不同：1 & 2 = 0 但 1 && 2 = 1。"],
+      "book": "ch02", "bookLabel": "第 2 章 · C++ 基础补课"
+    },
+    {
+      "id": "ty-const", "cat": "ty", "level": 2, "title": "const 与 auto",
+      "summary": "const 锁定不可改；auto 让编译器推类型；两者可以叠加。",
+      "points": [
+        "`const int N = 5;` 之后任何赋值都编译错误；常量比 #define 更安全，有类型检查。",
+        "`auto x = 3;` 推成 int，`auto y = 2.5;` 推成 double；auto 必须初始化。",
+        "`const auto z = x + y;` 推成 const double；遍历容器时 `const auto &e` 既免拷贝又防误改。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    const int N = 5;\n    auto x = 3;\n    auto y = 2.5;\n    const auto z = x + y;\n    cout << N << ' ' << x << ' ' << y << ' ' << z << '\\n';\n    return 0;\n}",
+      "input": "", "output": "5 3 2.5 5.5\n",
+      "pitfalls": ["auto 会丢掉引用和顶层 const：`auto r = ref;` 得到的是拷贝，要写 auto &r。", "const 对象不能调用非 const 成员函数，自定义结构体方法记得加 const。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "ty-cast", "cat": "ty", "level": 1, "title": "类型转换与整数除法",
+      "summary": "浮点转整数向零截断；int / int 还是 int，想要小数先提升一边。",
+      "points": [
+        "`(int)3.99` 与 `static_cast<int>(3.99)` 都得 3；负数 -3.99 得 -3（向零，不是向下）。",
+        "`7 / 2` = 3；`7 / 2.0` = 3.5。求平均值、比例时先乘 1.0 或转 double。",
+        "隐式转换链：char → int → long long → float → double；混合运算向「更大」的类型靠拢。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    double d = 3.99;\n    int a = (int)d;\n    int b = static_cast<int>(d);\n    cout << a << ' ' << b << '\\n';\n    cout << 7 / 2 << ' ' << 7 / 2.0 << '\\n';\n    cout << (int)-3.99 << '\\n';\n    return 0;\n}",
+      "input": "", "output": "3 3\n3 3.5\n-3\n",
+      "pitfalls": ["向下取整负数要用 floor，(int) 是向零截断，两者对负数结果不同。", "size() 返回 unsigned，和 int 混算可能回绕：`i < v.size() - 1` 在空容器时是巨数。"],
+      "book": "ch02", "bookLabel": "第 2 章 · C++ 基础补课"
+    },
+    {
+      "id": "ty-ops", "cat": "ty", "level": 2, "title": "位运算六件套",
+      "summary": "& | ^ ~ << >>：按位与或异或取反、左移右移；竞赛里代替乘除 2 与状态压缩。",
+      "points": [
+        "`a & b` 同 1 才 1，`a | b` 有 1 就 1，`a ^ b` 不同才 1；`~a` 按位取反（补码下等于 -a-1）。",
+        "`a << 1` 等于 ×2，`a >> 1` 等于 ÷2 向下（负数右移是实现定义的算术移位，g++ 为算术）。",
+        "位运算优先级低于比较：`if (x & 1 == 0)` 会被解析成 `x & (1 == 0)`，必须加括号。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a = 6, b = 3;\n    cout << (a & b) << ' ' << (a | b) << ' ' << (a ^ b) << ' ' << ~a << '\\n';\n    cout << (a << 1) << ' ' << (a >> 1) << '\\n';\n    cout << (a ^ a) << ' ' << (a ^ 0) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "2 7 5 -7\n12 3\n0 6\n",
+      "pitfalls": ["左移溢出 int 是未定义行为；1 << 31 要写 1LL << 31。", "异或性质：a ^ a = 0、a ^ 0 = a，找「只出现一次的数」全靠它。"],
+      "book": "ch31", "bookLabel": "第 31 章 · 位运算与高精度"
+    },
+    {
+      "id": "fl-if", "cat": "fl", "level": 1, "title": "if / else 与悬挂 else",
+      "summary": "else 永远和最近的未配对 if 结合；缩进骗不了编译器。",
+      "points": [
+        "嵌套 if 不带花括号时，else 归属最近的那个 if，和缩进无关——示例里 else 属于内层 if。",
+        "条件可以是任何能转 bool 的表达式：整数、指针、流对象都行。",
+        "多分支用 else if 链；分支超过 4 个且都是整数常量比较时考虑 switch。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int x = 5;\n    if (x > 3)\n        if (x > 4) cout << \"A\\n\";\n        else cout << \"B\\n\";\n    if (x > 3) {\n        if (x > 4) cout << \"C\\n\";\n    } else cout << \"D\\n\";\n    return 0;\n}",
+      "input": "", "output": "A\nC\n",
+      "pitfalls": ["if 后面多写一个分号 `if (cond);` 会让条件形同虚设。", "浮点条件不要写 ==，用 eps 比较。"],
+      "book": "ch05", "bookLabel": "第 5 章 · 模拟"
+    },
+    {
+      "id": "fl-switch", "cat": "fl", "level": 1, "title": "switch 与 fallthrough",
+      "summary": "按整数常量分派；漏 break 会一路穿透到下一个 case。",
+      "points": [
+        "case 标签必须是整型常量表达式（字符、枚举也行），不能是变量或字符串。",
+        "不写 break 就继续执行下一个 case 的语句，这叫 fallthrough；有时故意用它合并分支。",
+        "default 兜底；每个 case 里要定义变量时加花括号，否则跨 case 初始化会编译错误。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int d = 3;\n    switch (d) {\n        case 1: cout << \"Mon\\n\"; break;\n        case 2:\n        case 3: cout << \"Tue-Wed\\n\"; break;\n        default: cout << \"?\\n\";\n    }\n    return 0;\n}",
+      "input": "", "output": "Tue-Wed\n",
+      "pitfalls": ["漏 break 是最常见的 switch bug，穿透执行不会有任何警告（开 -Wimplicit-fallthrough 才有）。", "switch 不能直接匹配 string，字符串分派用 if 链或 map。"],
+      "book": "ch05", "bookLabel": "第 5 章 · 模拟"
+    },
+    {
+      "id": "fl-for", "cat": "fl", "level": 1, "title": "for 三件套与作用域",
+      "summary": "初始化; 条件; 步进——循环变量只活在循环里，下标从 0 到 n-1。",
+      "points": [
+        "`for (int i = 0; i < n; i++)` 的 i 在循环外不可见；循环结束后 i 已销毁。",
+        "三段都可以省略：`for (;;)` 是死循环；步进段可以写逗号表达式 `i++, j--`。",
+        "遍历容器推荐 `i < (int)v.size()` 或 range-for，避免 unsigned 比较陷阱。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    for (int i = 0; i < 5; i++) cout << i << ' ';\n    cout << '\\n';\n    for (int i = 4, j = 0; i >= 0; i--, j++) cout << i + j << ' ';\n    cout << '\\n';\n    return 0;\n}",
+      "input": "", "output": "0 1 2 3 4 \n4 4 4 4 4 \n",
+      "pitfalls": ["`i <= n` 配 `a[i]` 是越界经典款；n 个元素下标最大 n-1。", "循环体只有一条语句也建议加花括号，后期补语句不会忘。"],
+      "book": "ch05", "bookLabel": "第 5 章 · 模拟"
+    },
+    {
+      "id": "fl-while", "cat": "fl", "level": 1, "title": "while 与 do-while",
+      "summary": "while 先判后做，do-while 先做后判——至少执行一次是它的唯一区别。",
+      "points": [
+        "数位分离、辗转相除这类「做完才知道停不停」的逻辑适合 do-while。",
+        "循环体必须推进条件变量，否则死循环；TLE 排查第一眼看 while。",
+        "`while (cin >> x)` 是读取驱动循环的特例：条件自带副作用。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n = 1234, rev = 0;\n    do {\n        rev = rev * 10 + n % 10;\n        n /= 10;\n    } while (n);\n    cout << rev << '\\n';\n    int a = 48, b = 18;\n    while (b) { int t = a % b; a = b; b = t; }\n    cout << a << '\\n';\n    return 0;\n}",
+      "input": "", "output": "4321\n6\n",
+      "pitfalls": ["n = 0 时 do-while 仍会执行一次，数位分离要特判 0。", "while (n); 这种带分号的空循环体是死循环陷阱。"],
+      "book": "ch05", "bookLabel": "第 5 章 · 模拟"
+    },
+    {
+      "id": "fl-break", "cat": "fl", "level": 1, "title": "break 与 continue",
+      "summary": "break 跳出整层循环，continue 跳过本轮剩余语句；都只作用于最内层。",
+      "points": [
+        "continue 回到步进段（for）或条件判断（while），不是回到循环体开头之前。",
+        "多层循环想一起跳出：标志变量、把循环封进函数 return、或 goto（竞赛可接受）。",
+        "switch 里的 break 只跳出 switch，不影响外层循环。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 10; i++) {\n        if (i % 2 == 0) continue;\n        if (i > 7) break;\n        cout << i << ' ';\n    }\n    cout << '\\n';\n    return 0;\n}",
+      "input": "", "output": "1 3 5 7 \n",
+      "pitfalls": ["continue 写在 while 里且推进语句在其后，会死循环。", "break 不能跳出 if，只能跳循环和 switch。"],
+      "book": "ch06", "bookLabel": "第 6 章 · 枚举"
+    },
+    {
+      "id": "fl-range", "cat": "fl", "level": 2, "title": "range-for 与引用捕获",
+      "summary": "for (auto &x : v) 改原容器；for (auto x : v) 只是拷贝。",
+      "points": [
+        "`for (int &x : v) x *= 2;` 直接修改容器元素；去掉 & 就改的是副本。",
+        "只读遍历大对象用 `for (const auto &e : v)`：零拷贝且防误改。",
+        "range-for 底层是迭代器：遍历中 push_back / erase 会使迭代器失效，行为未定义。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v = {1, 2, 3};\n    for (int &x : v) x *= 2;\n    for (int x : v) cout << x << ' ';\n    cout << '\\n';\n    for (const auto &x : v) cout << x << ' ';\n    cout << '\\n';\n    return 0;\n}",
+      "input": "", "output": "2 4 6 \n2 4 6 \n",
+      "pitfalls": ["map 的 range-for 元素是 pair<const Key, T>，改 first 编译错误、改 second 可以。", "遍历 string 时 auto 推成 char，auto & 才能改字符。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "fl-nest", "cat": "fl", "level": 2, "title": "嵌套循环与次数估算",
+      "summary": "先数循环次数再写代码：n(n+1)/2 的三角循环和 n² 的方循环差一倍。",
+      "points": [
+        "`for i in [0,n) for j in [i,n)` 共 n(n+1)/2 次；j 从 0 开始则是 n² 次。",
+        "经验阈值：1 秒约 1e8~1e9 次简单运算；n=1e5 时 n² = 1e10 必超时。",
+        "内层循环尽量只做 O(1) 操作；把不变量提到外层（循环不变量外提）。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n = 4, cnt = 0;\n    for (int i = 0; i < n; i++)\n        for (int j = i; j < n; j++) cnt++;\n    cout << cnt << '\\n';\n    int full = 0;\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < n; j++) full++;\n    cout << full << '\\n';\n    return 0;\n}",
+      "input": "", "output": "10\n16\n",
+      "pitfalls": ["三层循环 n=500 就是 1.25e8，已经贴近时限；先估再写。", "枚举子集、枚举区间端点时注意 i <= j 还是 i < j，差一条对角线。"],
+      "book": "ch04", "bookLabel": "第 4 章 · 复杂度"
+    },
+    {
+      "id": "ar-1d", "cat": "ar", "level": 1, "title": "一维数组与下标",
+      "summary": "下标 0..n-1；全局数组自动清零，局部数组是垃圾值。",
+      "points": [
+        "`int a[5] = {3,1,4,1,5};` 部分初始化时剩余补 0；`int a[5] = {};` 全 0。",
+        "`sizeof(a)/sizeof(a[0])` 只在真数组上有效；传进函数退化成指针后算出来是错的。",
+        "大数组（≥1e6）放全局或 static，局部栈空间通常只有几 MB。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint g[3];\nint main() {\n    int a[5] = {3, 1, 4, 1, 5};\n    cout << a[0] << ' ' << a[4] << '\\n';\n    cout << sizeof(a) / sizeof(a[0]) << '\\n';\n    cout << g[0] << g[1] << g[2] << '\\n';\n    return 0;\n}",
+      "input": "", "output": "3 5\n5\n000\n",
+      "pitfalls": ["a[5] 是第 6 个元素，越界；越界不一定崩，可能默默改别的变量。", "数组不能整体赋值：b = a 编译错误，用 copy 或 memcpy。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "ar-2d", "cat": "ar", "level": 1, "title": "二维数组与行优先",
+      "summary": "g[行][列]；内存按行铺平，memset 按字节填。",
+      "points": [
+        "`int g[3][4];` 共 12 个 int；g[1][2] 是第 2 行第 3 列。",
+        "按行遍历（外层行内层列）缓存友好；按列跳着访问大数组会慢几倍。",
+        "传参时第二维必须写死：`void f(int g[][4], int n)`，第一维可省。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint g[3][4];\nint main() {\n    memset(g, 0, sizeof g);\n    g[1][2] = 7;\n    cout << g[1][2] << ' ' << g[0][0] << '\\n';\n    cout << sizeof g / sizeof g[0][0] << '\\n';\n    return 0;\n}",
+      "input": "", "output": "7 0\n12\n",
+      "pitfalls": ["memset 只能按字节填：填 0 或 -1 正确，填 1 得到 0x01010101。", "vector<vector<int>> 不是连续内存，缓存表现不如真二维数组。"],
+      "book": "ch05", "bookLabel": "第 5 章 · 模拟"
+    },
+    {
+      "id": "ar-memset", "cat": "ar", "level": 2, "title": "memset 与 fill",
+      "summary": "memset 按字节、只适合 0/-1/0x3f；fill 按元素、任意值都行。",
+      "points": [
+        "`memset(a, -1, sizeof a)` 把每个字节填 0xFF，int 读出来正好 -1。",
+        "`fill(a, a + n, 7)` 逐元素赋值，任何值都安全；vector 用 `fill(v.begin(), v.end(), 7)`。",
+        "DP 初始化无穷大惯用 `memset(d, 0x3f, sizeof d)`：每字节 0x3f，int 得 1061109567，两倍也不溢出。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a[5];\n    memset(a, -1, sizeof a);\n    cout << a[0] << '\\n';\n    int b[5];\n    fill(b, b + 5, 7);\n    cout << b[4] << '\\n';\n    int d[5];\n    memset(d, 0x3f, sizeof d);\n    cout << d[0] << '\\n';\n    return 0;\n}",
+      "input": "", "output": "-1\n7\n1061109567\n",
+      "pitfalls": ["memset(a, 1, sizeof a) 不是全 1，是 16843009；要全 1 用 fill。", "memset 第三个参数是字节数：sizeof a 不是元素个数。"],
+      "book": "ch23", "bookLabel": "第 23 章 · 从递归到动态规划"
+    },
+    {
+      "id": "ar-vector", "cat": "ar", "level": 1, "title": "vector 基本操作",
+      "summary": "push_back 追加、resize 改长度、pop_back 弹尾、back 看尾、empty 判空。",
+      "points": [
+        "`vector<int> v(n)` 已有 n 个 0；空 vector 直接 v[0] 是越界。",
+        "`resize(4)` 把长度变 4，新增位置补 0（或指定值）；`reserve` 只预留容量不改长度。",
+        "`v.back()` / `v.front()` 不检查空；先 empty() 再取。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v;\n    v.push_back(3);\n    v.push_back(1);\n    v.resize(4);\n    cout << v.size() << ' ' << v[2] << '\\n';\n    v.pop_back();\n    v.pop_back();\n    cout << v.back() << '\\n';\n    cout << v.empty() << '\\n';\n    return 0;\n}",
+      "input": "", "output": "4 0\n1\n0\n",
+      "pitfalls": ["resize 缩小会真的丢元素；reserve 不会。", "v[i] 不查界，at(i) 查界抛异常；竞赛用 [] 但自己保证范围。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "ar-string", "cat": "ar", "level": 1, "title": "string 常用操作",
+      "summary": "+ 拼接、substr 截取、find 查找、size 长度；比较直接用 == < >。",
+      "points": [
+        "`s.substr(pos, len)` 从 pos 取 len 个；只写 pos 取到结尾。",
+        "`s.find(t)` 返回首次出现下标，找不到返回 `string::npos`（一个巨数），判断要写 `!= npos`。",
+        "`s += 'x'`、`s += \"ab\"`、`s1 + s2` 都合法；string 之间可以直接比字典序。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string s = \"guiyang\";\n    s += \" oj\";\n    cout << s.size() << '\\n';\n    cout << s.substr(0, 3) << '\\n';\n    cout << s.find(\"yang\") << '\\n';\n    cout << (s.find(\"zzz\") == string::npos) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "10\ngui\n3\n1\n",
+      "pitfalls": ["find 返回 size_t，接进 int 再和 -1 比是错的；和 npos 比。", "substr 的 pos 越界抛 out_of_range；len 超长则自动截到结尾。"],
+      "book": "ch28", "bookLabel": "第 28 章 · 字符串算法"
+    },
+    {
+      "id": "ar-stoi", "cat": "ar", "level": 2, "title": "字符串与数字互转",
+      "summary": "stoi / stoll / stod 把串变数；to_string 把数变串。",
+      "points": [
+        "`stoi(\"123\")` = 123；带前导空格可以，带非法字符抛 invalid_argument。",
+        "`stoi(s, nullptr, 2)` 按二进制解析；第三个参数是进制，默认 10。",
+        "`to_string(456)` 得 \"456\"；double 的 to_string 固定 6 位小数，精度输出用 stringstream 或 snprintf。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string s = \"123\";\n    int x = stoi(s);\n    cout << x + 1 << '\\n';\n    cout << to_string(456) + \"!\" << '\\n';\n    cout << stoi(\"101\", nullptr, 2) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "124\n456!\n5\n",
+      "pitfalls": ["stoi 超 int 范围抛 out_of_range，大数用 stoll。", "空串、纯空格串都会抛异常；解析用户输入先校验。"],
+      "book": "ch28", "bookLabel": "第 28 章 · 字符串算法"
+    },
+    {
+      "id": "ar-chararr", "cat": "ar", "level": 2, "title": "char 数组与 C 字符串",
+      "summary": "以 '\\0' 结尾的字符数组；strlen 数到 '\\0'，sizeof 数整个数组。",
+      "points": [
+        "`char s[20] = \"hello\";` 实际存 6 字节（含 '\\0'）；strlen(s)=5，sizeof(s)=20。",
+        "改字符直接下标：s[0]='H'；整体复制用 strcpy / strncpy，不能 s = t。",
+        "竞赛优先 string；只有和 scanf(\"%s\")、gets 类接口打交道时才用 char 数组。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    char s[20] = \"hello\";\n    cout << strlen(s) << '\\n';\n    s[0] = 'H';\n    cout << s << '\\n';\n    cout << sizeof s << '\\n';\n    return 0;\n}",
+      "input": "", "output": "5\nHello\n20\n",
+      "pitfalls": ["忘记 '\\0' 会让 strlen / printf 一路读到越界。", "char 数组做 map 键会按指针比而不是按内容比，先转 string。"],
+      "book": "ch28", "bookLabel": "第 28 章 · 字符串算法"
+    },
+    {
+      "id": "ar-sortstr", "cat": "ar", "level": 2, "title": "字符串排序与字典序",
+      "summary": "string 的比较就是字典序：逐字符比，短的前缀更小。",
+      "points": [
+        "`\"apple\" < \"banana\"` 为真；`\"app\" < \"apple\"` 也为真（前缀更小）。",
+        "vector<string> 直接 sort 即字典序；自定义规则（如按长度）写 lambda。",
+        "字典序和「数值序」不同：\"10\" < \"2\"；数字串排序要先转数或补零。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<string> v = {\"banana\", \"apple\", \"cherry\"};\n    sort(v.begin(), v.end());\n    cout << v[0] << ' ' << v[2] << '\\n';\n    cout << (string(\"apple\") < string(\"banana\")) << '\\n';\n    cout << (string(\"10\") < string(\"2\")) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "apple cherry\n1\n1\n",
+      "pitfalls": ["比较器里写 <= 破坏严格弱序，sort 可能崩溃或死循环。", "大小写敏感：'Z' < 'a'；忽略大小写要先统一转小写。", "两个字面量直接 \"a\" < \"b\" 比的是指针地址不是内容；先转 string 再比。"],
+      "book": "ch07", "bookLabel": "第 7 章 · 排序与二分"
+    },
+    {
+      "id": "fn-def", "cat": "fn", "level": 1, "title": "函数定义与声明",
+      "summary": "先声明后使用；定义可以放在 main 后面，声明告诉编译器签名。",
+      "points": [
+        "`int add(int a, int b);` 是声明（带分号），函数体是定义；main 里调用只需要声明可见。",
+        "返回类型、参数类型、参数个数构成签名；函数名相同签名不同就是重载。",
+        "不写返回类型默认 int 是 C 的老规矩，C++ 里必须显式写；无返回值写 void。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint add(int a, int b);\n\nint main() {\n    cout << add(2, 3) << '\\n';\n    return 0;\n}\n\nint add(int a, int b) { return a + b; }",
+      "input": "", "output": "5\n",
+      "pitfalls": ["声明和定义的参数类型不一致会链接错误，报错信息很绕。", "递归函数不需要前置声明，自己调自己在定义体内天然可见。"],
+      "book": "ch09", "bookLabel": "第 9 章 · 递归"
+    },
+    {
+      "id": "fn-ref", "cat": "fn", "level": 2, "title": "值传递 vs 引用传递",
+      "summary": "值传递改的是副本；引用传递改的是本体；大对象只读传 const &。",
+      "points": [
+        "`void f(int x)` 里改 x 不影响实参；`void f(int &x)` 里改 x 就是改实参。",
+        "vector / string / 结构体默认值传递会整份拷贝，O(n) 开销；只读用 `const vector<int> &v`。",
+        "数组传参退化为指针：`void f(int a[])` 里 sizeof(a) 是指针大小，长度要另传。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nvoid bad(int x) { x = 9; }\nvoid good(int &x) { x = 9; }\n\nint main() {\n    int a = 1;\n    bad(a);\n    cout << a << '\\n';\n    good(a);\n    cout << a << '\\n';\n    return 0;\n}",
+      "input": "", "output": "1\n9\n",
+      "pitfalls": ["返回局部变量的引用 / 指针是悬垂引用，离开函数即失效。", "引用必须初始化且不能改绑；需要「可空、可改指向」用指针。"],
+      "book": "ch09", "bookLabel": "第 9 章 · 递归"
+    },
+    {
+      "id": "fn-rec", "cat": "fn", "level": 1, "title": "递归与边界条件",
+      "summary": "递归 = 边界 + 自我调用；边界写错就是无限递归爆栈。",
+      "points": [
+        "`if (n <= 1) return 1;` 是边界；没有它 fact 会一路调到负数直到栈溢出 RE。",
+        "每层调用有自己的局部变量；递归深度 ≈ 栈帧数，本机栈约几 MB，深度 1e5 的 int 帧通常还行、大帧必爆。",
+        "写递归先问两件事：最小情况返回什么？每一步如何把问题变小？"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}\n\nint main() {\n    cout << fact(6) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "720\n",
+      "pitfalls": ["边界写成 n == 1 时，fact(0) 会无限递归；用 <= 更稳。", "递归里开大数组（如 int memo[100000] 在函数内）每层都开一份，必爆栈。"],
+      "book": "ch09", "bookLabel": "第 9 章 · 递归"
+    },
+    {
+      "id": "fn-memo", "cat": "fn", "level": 2, "title": "记忆化递归",
+      "summary": "全局 memo 数组 + 「算过就直接返回」，把指数级递归压成线性。",
+      "points": [
+        "memo 放全局自动清零；用 0 表示「没算过」时，答案本身可能为 0 的状态要另用 -1 初始化。",
+        "先查表再递归：`if (memo[n]) return memo[n];` 然后 `return memo[n] = fib(n-1)+fib(n-2);`。",
+        "fib(45) 朴素递归约 2^45 次调用必超时；记忆化后只算 46 个状态。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long memo[50];\nlong long fib(int n) {\n    if (n <= 1) return n;\n    if (memo[n]) return memo[n];\n    return memo[n] = fib(n - 1) + fib(n - 2);\n}\n\nint main() {\n    cout << fib(45) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "1134903170\n",
+      "pitfalls": ["多组数据之间 memo 要重置，否则上一组的答案污染下一组。", "记忆化只省重复子问题；状态本身指数级（如状压）时省不了。"],
+      "book": "ch23", "bookLabel": "第 23 章 · 从递归到动态规划"
+    },
+    {
+      "id": "fn-lambda", "cat": "fn", "level": 2, "title": "lambda 与三种捕获",
+      "summary": "[] 不捕获、[&] 按引用活捉、[=] 按值快照；捕获方式决定外部变量改不改得动。",
+      "points": [
+        "`auto sq = [](int x){ return x*x; };` 匿名函数对象，可以当参数传给 sort。",
+        "`[&]` 捕获外部变量的引用：外部 base 改了，lambda 里看到的也改。",
+        "`[=]` 捕获创建时刻的拷贝：之后外部 base 再改，lambda 里仍是旧值。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    auto sq = [](int x) { return x * x; };\n    int base = 10;\n    auto add = [&](int x) { return x + base; };\n    auto cap = [=](int x) { return x + base; };\n    base = 20;\n    cout << sq(3) << ' ' << add(1) << ' ' << cap(1) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "9 21 11\n",
+      "pitfalls": ["[=] 捕获 this 指针时仍可能改到对象成员；纯快照要显式列成员。", "lambda 里递归自己需要 std::function 或 C++14 泛型 lambda 传自身参数。"],
+      "book": "ch07", "bookLabel": "第 7 章 · 排序与二分"
+    },
+    {
+      "id": "fn-overload", "cat": "fn", "level": 2, "title": "重载与默认参数",
+      "summary": "同名不同参即重载；默认参数从右往左给，调用时省略尾部。",
+      "points": [
+        "`int mx(int,int)` 与 `double mx(double,double)` 共存，按实参类型选最匹配的版本。",
+        "只有返回类型不同不能重载；`int f(int)` 和 `double f(int)` 编译错误。",
+        "默认参数写在声明处：`void log(string s, int level = 1);` 调用可只传 s。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint mx(int a, int b) { return a > b ? a : b; }\ndouble mx(double a, double b) { return a > b ? a : b; }\nvoid tag(string s, int level = 1) { cout << s << level << '\\n'; }\n\nint main() {\n    cout << mx(3, 7) << ' ' << mx(2.5, 1.5) << '\\n';\n    tag(\"L\");\n    tag(\"L\", 3);\n    return 0;\n}",
+      "input": "", "output": "7 2.5\nL1\nL3\n",
+      "pitfalls": ["mx(3, 2.5) 会二义性编译错误：int→double 和 double→int 都是标准转换，需显式 cast。", "默认参数不能跳过中间：f(1, , 3) 非法。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "fn-sortcmp", "cat": "fn", "level": 2, "title": "比较函数与函数指针",
+      "summary": "普通函数也能当比较器：传函数名即可；规则必须严格弱序。",
+      "points": [
+        "`sort(v.begin(), v.end(), cmp)` 的 cmp 是 `bool cmp(int a, int b)`，返回「a 应排在 b 前」。",
+        "函数名自动退化为函数指针；lambda 无捕获时也能转函数指针。",
+        "多关键字：先比第一关键字，不等就返回；相等再比第二关键字，逐层下去。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nbool cmp(int a, int b) { return a > b; }\n\nint main() {\n    vector<int> v = {3, 1, 2};\n    sort(v.begin(), v.end(), cmp);\n    cout << v[0] << v[1] << v[2] << '\\n';\n    return 0;\n}",
+      "input": "", "output": "321\n",
+      "pitfalls": ["cmp 里写 a >= b 会让相等元素互判「在前」，sort 未定义行为。", "比较器不能有副作用（改全局计数之类），调用次数与顺序不保证。"],
+      "book": "ch07", "bookLabel": "第 7 章 · 排序与二分"
+    },
+    {
+      "id": "st-struct", "cat": "st", "level": 1, "title": "结构体与聚合初始化",
+      "summary": "struct 把相关变量打包；花括号按成员顺序初始化。",
+      "points": [
+        "`struct P { int x, y; };` 定义类型；`P a{1,2};` 与 `P b = {3,4};` 都是聚合初始化。",
+        "成员用 `.` 访问；结构体数组 `P ps[100];` 每个元素独立。",
+        "结构体可以整体赋值、整体传参（值拷贝）；比较大小需要自己重载 operator<。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct P { int x, y; };\n\nint main() {\n    P a{1, 2};\n    P b = {3, 4};\n    cout << a.x + b.y << '\\n';\n    P ps[2] = {{5, 6}, {7, 8}};\n    cout << ps[1].x << '\\n';\n    return 0;\n}",
+      "input": "", "output": "5\n7\n",
+      "pitfalls": ["成员顺序决定初始化顺序：{1,2} 是 x=1,y=2，写反不报错但语义错。", "未初始化的成员是垃圾值；`P a{};` 全零初始化。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "st-op", "cat": "st", "level": 2, "title": "operator< 重载",
+      "summary": "给结构体定义「小于」，sort / set / map / priority_queue 就全都认识它。",
+      "points": [
+        "`bool operator<(const P &o) const`：两个 const 都不能省——参数 const 防改对方，尾部 const 防改自己。",
+        "多关键字写法：第一关键字不等返回它的比较，否则返回第二关键字的比较。",
+        "重载后 `sort(v.begin(), v.end())` 无需比较器；set<P>、map<P, T> 也直接可用。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct P {\n    int x, y;\n    bool operator<(const P &o) const {\n        return x != o.x ? x < o.x : y < o.y;\n    }\n};\n\nint main() {\n    vector<P> v = {{2, 1}, {1, 5}, {1, 2}};\n    sort(v.begin(), v.end());\n    cout << v[0].x << v[0].y << v[2].x << v[2].y << '\\n';\n    return 0;\n}",
+      "input": "", "output": "1221\n",
+      "pitfalls": ["相等时必须返回 false；写 <= 会破坏 set / sort 的内部假设。", "priority_queue 用 operator< 时默认是大顶堆，想要小顶堆要反着定义或传 greater。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "st-pair", "cat": "st", "level": 1, "title": "pair 与 make_pair",
+      "summary": "现成的二元组：first / second 两个成员，自带字典序比较。",
+      "points": [
+        "`pair<int,string> p = {3, \"ok\"};` 或 `auto p = make_pair(3, string(\"ok\"));`。",
+        "比较先 first 后 second，所以 vector<pair<int,int>> 直接 sort 就是双关键字排序。",
+        "存图边、坐标 + 权值、(距离, 编号) 这类二元关系首选 pair，省一个结构体。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    pair<int, string> p = {3, \"ok\"};\n    auto q = make_pair(1, string(\"a\"));\n    cout << p.first << p.second << '\\n';\n    cout << (q < p) << '\\n';\n    vector<pair<int, int>> v = {{2, 9}, {1, 5}};\n    sort(v.begin(), v.end());\n    cout << v[0].first << v[0].second << '\\n';\n    return 0;\n}",
+      "input": "", "output": "3ok\n1\n15\n",
+      "pitfalls": ["make_pair(3, \"ok\") 推成 pair<int, const char*>，比较时比指针；要 string 就显式构造。", "pair 的 first 在 map 元素里是 const，不能改键。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "st-tie", "cat": "st", "level": 2, "title": "tie 解包与 ignore",
+      "summary": "tie(a,b) = p 一次拆两个值；不要的分量用 ignore 占位。",
+      "points": [
+        "`int a, b; tie(a, b) = p;` 把 pair 的两个成员分别赋给 a、b。",
+        "`tie(a, ignore) = p;` 只取 first；ignore 是标准库提供的占位对象。",
+        "tie 返回的是引用_tuple_，所以也能用在赋值左边接收函数返回的 pair。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    pair<int, int> p = {4, 7};\n    int a, b;\n    tie(a, b) = p;\n    cout << a << b << '\\n';\n    int c;\n    tie(c, ignore) = p;\n    cout << c << '\\n';\n    auto [x, y] = p;\n    cout << x + y << '\\n';\n    return 0;\n}",
+      "input": "", "output": "47\n4\n11\n",
+      "pitfalls": ["tie 的变量必须先定义；tie(a,b) 不是声明。", "C++17 结构化绑定 auto [x,y] 更简洁，但绑的是新对象，改 x 不影响 p。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "st-tuple", "cat": "st", "level": 2, "title": "tuple 三关键字排序",
+      "summary": "三个及以上关键字用 tuple；get<i> 取分量，比较逐位字典序。",
+      "points": [
+        "`tuple<int,int,string> t = {1, 2, \"x\"};` 用 `get<0>(t)`、`get<1>(t)` 取成员，下标是编译期常量。",
+        "tuple 比较从第 0 位逐位比，天然支持多关键字排序，不用写比较器。",
+        "C++17 可以 `auto [a,b,c] = t;` 一次解包；tie 也支持 tuple 与 ignore。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    tuple<int, int, string> t = {1, 2, \"x\"};\n    cout << get<0>(t) << get<1>(t) << get<2>(t) << '\\n';\n    auto [a, b, c] = t;\n    cout << a + b << '\\n';\n    vector<tuple<int, int, int>> v = {{1, 3, 0}, {1, 2, 9}};\n    sort(v.begin(), v.end());\n    cout << get<1>(v[0]) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "12x\n3\n2\n",
+      "pitfalls": ["get<i> 的 i 必须是常量表达式，变量下标编译错误。", "tuple 成员类型写错顺序时初始化不报错但语义全错，核对声明顺序。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "st-class", "cat": "st", "level": 2, "title": "构造函数与 const 成员函数",
+      "summary": "构造函数用初始化列表给成员初值；只读方法尾部加 const。",
+      "points": [
+        "`Counter() : c(0) {}` 是初始化列表，比函数体内赋值更早、更省（const / 引用成员只能这样初始化）。",
+        "`int get() const` 承诺不改成员；const 对象只能调 const 方法。",
+        "struct 默认 public、class 默认 private，其余能力完全相同；竞赛里 struct 更常用。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Counter {\n    int c;\n    Counter() : c(0) {}\n    void inc() { c++; }\n    int get() const { return c; }\n};\n\nint main() {\n    Counter k;\n    k.inc();\n    k.inc();\n    cout << k.get() << '\\n';\n    const Counter z;\n    cout << z.get() << '\\n';\n    return 0;\n}",
+      "input": "", "output": "2\n0\n",
+      "pitfalls": ["初始化列表顺序按成员声明顺序，不是书写顺序；依赖顺序会踩坑。", "写了带参构造函数后默认无参构造消失，Counter k; 会编译错误。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "ct-vector", "cat": "ct", "level": 2, "title": "vector 容量与迭代器失效",
+      "summary": "size 是元素数、capacity 是已分配空间；扩容会搬家，旧迭代器全失效。",
+      "points": [
+        "`reserve(n)` 预分配 n 个位置，避免 push_back 反复搬家；size 不变。",
+        "push_back 触发扩容时所有迭代器 / 引用 / 指针失效；遍历中追加是未定义行为。",
+        "已知最终大小时先 reserve 或直接 `vector<int> v(n)`，省掉 log 次 realloc。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v;\n    v.reserve(2);\n    v.push_back(1);\n    v.push_back(2);\n    cout << v.capacity() << '\\n';\n    v.push_back(3);\n    cout << (v.capacity() >= 3) << '\\n';\n    cout << v.size() << '\\n';\n    return 0;\n}",
+      "input": "", "output": "2\n1\n3\n",
+      "pitfalls": ["保存了 v[0] 的引用再 push_back，引用可能悬垂。", "clear() 只清 size 不释放 capacity；要释放用 shrink_to_fit 或 swap 空容器。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "ct-stack", "cat": "ct", "level": 1, "title": "stack 后进先出",
+      "summary": "push 压栈、top 看栈顶、pop 弹栈；pop 不返回值，先看后弹。",
+      "points": [
+        "`stack<int> s;` 默认底层 deque；只能操作栈顶，不能遍历、不能下标。",
+        "`s.pop()` 返回 void；要取走的值先 `int x = s.top();` 再 pop。",
+        "括号匹配、单调栈、表达式求值、DFS 非递归版都靠它。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    stack<int> s;\n    s.push(1);\n    s.push(2);\n    cout << s.top() << '\\n';\n    s.pop();\n    cout << s.top() << ' ' << s.size() << '\\n';\n    cout << s.empty() << '\\n';\n    return 0;\n}",
+      "input": "", "output": "2\n1 1\n0\n",
+      "pitfalls": ["空栈调 top / pop 是未定义行为，先 empty() 检查。", "stack 没有 clear()；清空用 while(!s.empty()) s.pop(); 或 swap 一个新栈。"],
+      "book": "ch14", "bookLabel": "第 14 章 · 栈、队列与单调结构"
+    },
+    {
+      "id": "ct-queue", "cat": "ct", "level": 1, "title": "queue 与 deque",
+      "summary": "queue 队尾进队头出；deque 两端都能进出还能下标访问。",
+      "points": [
+        "`q.push(x)` 入队、`q.front()` 队头、`q.back()` 队尾、`q.pop()` 弹队头（同样不返回值）。",
+        "BFS 的标准容器就是 queue；单调队列用 deque，两端都能 pop。",
+        "`deque<int> d; d.push_front(0); d.push_back(3); d[1]` 合法；queue 没有下标。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    queue<int> q;\n    q.push(1);\n    q.push(2);\n    cout << q.front() << ' ' << q.back() << '\\n';\n    q.pop();\n    cout << q.front() << '\\n';\n    deque<int> d;\n    d.push_front(0);\n    d.push_back(3);\n    d.push_back(5);\n    cout << d[0] << d[1] << d[2] << '\\n';\n    return 0;\n}",
+      "input": "", "output": "1 2\n2\n035\n",
+      "pitfalls": ["queue 也没有 clear()；清空靠循环 pop 或 swap。", "deque 的迭代器在两端插入时失效规则比 vector 宽松，但中间插入仍全失效。"],
+      "book": "ch14", "bookLabel": "第 14 章 · 栈、队列与单调结构"
+    },
+    {
+      "id": "ct-pq", "cat": "ct", "level": 2, "title": "priority_queue 大顶堆与小顶堆",
+      "summary": "默认大顶堆；第三个模板参数换 greater<int> 变小顶堆。",
+      "points": [
+        "`priority_queue<int> pq;` top 是最大值；push / pop 均 O(log n)。",
+        "小顶堆：`priority_queue<int, vector<int>, greater<int>> mn;` 三个参数缺一不可。",
+        "自定义结构体堆：写比较 struct 的 operator()，注意语义和 sort 相反——返回 true 表示「优先级更低」。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    priority_queue<int> pq;\n    pq.push(3); pq.push(9); pq.push(5);\n    cout << pq.top() << '\\n';\n    pq.pop();\n    cout << pq.top() << '\\n';\n    priority_queue<int, vector<int>, greater<int>> mn;\n    mn.push(3); mn.push(9);\n    cout << mn.top() << '\\n';\n    return 0;\n}",
+      "input": "", "output": "9\n5\n3\n",
+      "pitfalls": ["堆不能遍历、不能 find；要「可删任意元素」用 set 或懒删除堆。", "比较器语义反直觉：greater 让小的优先级高，自定义时先拿两个数试一下。"],
+      "book": "ch16", "bookLabel": "第 16 章 · 堆与优先队列"
+    },
+    {
+      "id": "ct-set", "cat": "ct", "level": 2, "title": "set / multiset 有序集合",
+      "summary": "自动排序去重（multiset 允许重复）；count、lower_bound、erase 是三板斧。",
+      "points": [
+        "`set<int> s = {3,1,2,1};` size 为 3；元素有序且唯一，begin 是最小值。",
+        "`s.lower_bound(x)` 返回首个 ≥ x 的迭代器，等于 end 表示没有；O(log n)。",
+        "multiset 删值：`ms.erase(1)` 删掉所有 1；`ms.erase(ms.find(1))` 只删一个——这是高频考点。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    set<int> s = {3, 1, 2, 1};\n    cout << s.size() << ' ' << s.count(2) << '\\n';\n    cout << *s.begin() << '\\n';\n    cout << *s.lower_bound(2) << '\\n';\n    multiset<int> ms = {1, 1, 2};\n    cout << ms.count(1) << '\\n';\n    ms.erase(ms.find(1));\n    cout << ms.count(1) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "3 1\n1\n2\n2\n1\n",
+      "pitfalls": ["set 元素是 const，不能改值；要改先 erase 再 insert。", "lower_bound 是成员函数 O(log n)；std::lower_bound 用在 set 迭代器上是 O(n)，别混。"],
+      "book": "ch15", "bookLabel": "第 15 章 · 哈希、集合与映射"
+    },
+    {
+      "id": "ct-map", "cat": "ct", "level": 2, "title": "map 有序映射与 [] 陷阱",
+      "summary": "键有序、查找 O(log n)；operator[] 查不到会插入默认值，count/find 才只查不插。",
+      "points": [
+        "`m[\"b\"]++` 在键不存在时先插入 0 再自增——计数场景正好利用这一点。",
+        "只想知道「有没有」用 `m.count(k)` 或 `m.find(k) != m.end()`，不会污染容器。",
+        "遍历按 key 升序；元素是 pair<const K, V>，range-for 里改 second 可以、改 first 不行。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    map<string, int> m;\n    m[\"a\"] = 2;\n    m[\"b\"]++;\n    cout << m[\"a\"] << ' ' << m[\"b\"] << '\\n';\n    cout << m.count(\"c\") << '\\n';\n    cout << m.size() << '\\n';\n    for (const auto &[k, v] : m) cout << k << v << '\\n';\n    return 0;\n}",
+      "input": "", "output": "2 1\n0\n2\na2\nb1\n",
+      "pitfalls": ["const map 不能用 []（会插入），只读查询用 at 或 find。", "map 的 [] 对自定义值类型要求可默认构造；没有默认构造函数就编译错误。"],
+      "book": "ch15", "bookLabel": "第 15 章 · 哈希、集合与映射"
+    },
+    {
+      "id": "ct-unordered", "cat": "ct", "level": 2, "title": "unordered_map / unordered_set",
+      "summary": "哈希表：平均 O(1)，但无序、没有 lower_bound；最坏被卡成 O(n)。",
+      "points": [
+        "接口和 map / set 基本一致：[]、count、find、insert、erase 都有。",
+        "没有 begin 有序性、没有 lower_bound / upper_bound；要有序就回 map / set。",
+        "竞赛防卡哈希：自定义 hash 加随机盐，或改用 map；n 很大且键是整数时尤其注意。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    unordered_map<int, int> m;\n    m[5] = 9;\n    cout << m[5] << ' ' << m.count(6) << '\\n';\n    unordered_set<int> s = {1, 2};\n    cout << s.count(2) << '\\n';\n    cout << m.size() << '\\n';\n    return 0;\n}",
+      "input": "", "output": "9 0\n1\n1\n",
+      "pitfalls": ["unordered_map 的 [] 同样会插入默认值。", "遍历顺序每次运行可能不同，不要依赖它做输出顺序。"],
+      "book": "ch15", "bookLabel": "第 15 章 · 哈希、集合与映射"
+    },
+    {
+      "id": "ct-bitset", "cat": "ct", "level": 3, "title": "bitset 定长位集合",
+      "summary": "编译期定长的位数组：count / set / reset / flip，位运算整块并行。",
+      "points": [
+        "`bitset<8> b(5);` 用整数初始化，输出从高位到低位：00000101。",
+        "`b.count()` 数 1 的个数；`b.set(i)` 置 1、`b.reset(i)` 置 0、`b.flip()` 全反。",
+        "支持 & | ^ << >> 整块运算，一次操作 64 位，可行性 DP、状态压缩常数极小。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    bitset<8> b(5);\n    cout << b << '\\n';\n    cout << b.count() << '\\n';\n    b.set(7);\n    cout << b.to_ulong() << '\\n';\n    cout << (b & bitset<8>(5)) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "00000101\n2\n133\n00000101\n",
+      "pitfalls": ["长度是模板参数，必须编译期常量；运行时大小用 vector<bool> 或动态 bitset 技巧。", "to_ulong 超 unsigned long 范围抛 overflow_error；大位串用 to_string。"],
+      "book": "ch31", "bookLabel": "第 31 章 · 位运算与高精度"
+    },
+    {
+      "id": "ct-erase", "cat": "ct", "level": 2, "title": "erase-remove 惯用法",
+      "summary": "remove 只搬不缩；真正删掉要接 erase；set/map 直接 erase(key)。",
+      "points": [
+        "`remove(b, e, val)` 把不等于 val 的元素前移，返回新逻辑尾；容器 size 不变。",
+        "`v.erase(remove(...), v.end())` 才是完整删除；这是 vector 删值的标准写法。",
+        "按条件删用 remove_if + lambda；遍历中 erase 要用 `it = v.erase(it)` 的返回值续命。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v = {1, 2, 3, 2, 4};\n    v.erase(remove(v.begin(), v.end(), 2), v.end());\n    for (int x : v) cout << x;\n    cout << '\\n';\n    cout << v.size() << '\\n';\n    return 0;\n}",
+      "input": "", "output": "134\n3\n",
+      "pitfalls": ["只写 remove 不 erase，尾部残留旧值，size 也没变。", "list / forward_list 有成员 remove，不需要惯用法；vector 没有成员 remove。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "al-sort", "cat": "al", "level": 1, "title": "sort 与反向迭代器",
+      "summary": "sort 默认升序 O(n log n)；rbegin/rend 一对反向迭代器直接降序。",
+      "points": [
+        "`sort(v.begin(), v.end())` 升序；`sort(v.rbegin(), v.rend())` 降序，不用写比较器。",
+        "数组也能排：`sort(a, a + n)`；排部分区间 `sort(a + 1, a + n + 1)` 对应下标 1..n。",
+        "需要保持相等元素原顺序时用 stable_sort（归并，常数稍大）。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v = {3, 1, 2};\n    sort(v.begin(), v.end());\n    for (int x : v) cout << x;\n    cout << '\\n';\n    sort(v.rbegin(), v.rend());\n    for (int x : v) cout << x;\n    cout << '\\n';\n    return 0;\n}",
+      "input": "", "output": "123\n321\n",
+      "pitfalls": ["sort 区间是左闭右开：sort(a, a+n) 排 n 个，写 a+n+1 越界。", "比较器必须严格弱序；<= / >= 会让 sort 崩溃或结果错乱。"],
+      "book": "ch07", "bookLabel": "第 7 章 · 排序与二分"
+    },
+    {
+      "id": "al-bound", "cat": "al", "level": 2, "title": "二分三兄弟",
+      "summary": "lower_bound 首个 ≥、upper_bound 首个 >、binary_search 有没有；前提有序。",
+      "points": [
+        "返回值是迭代器，减 begin 得下标；找不到时 lower/upper 返回 end。",
+        "区间计数：`upper_bound(b,e,x) - lower_bound(b,e,x)` 就是 x 出现次数。",
+        "手写二分等价物：while (l < r) 配合 mid 与 check；边界模板见原书第 7 章。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v = {1, 2, 2, 3};\n    cout << lower_bound(v.begin(), v.end(), 2) - v.begin() << '\\n';\n    cout << upper_bound(v.begin(), v.end(), 2) - v.begin() << '\\n';\n    cout << binary_search(v.begin(), v.end(), 3) << '\\n';\n    cout << upper_bound(v.begin(), v.end(), 2) - lower_bound(v.begin(), v.end(), 2) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "1\n3\n1\n2\n",
+      "pitfalls": ["无序容器上用这三个函数结果是垃圾；先 sort。", "对 set 要用成员 lower_bound；std 版在树迭代器上是线性扫描。"],
+      "book": "ch07", "bookLabel": "第 7 章 · 排序与二分"
+    },
+    {
+      "id": "al-unique", "cat": "al", "level": 2, "title": "unique 去重",
+      "summary": "只去掉相邻重复；先 sort 再 unique 再 erase，三步缺一不可。",
+      "points": [
+        "`unique(b, e)` 把相邻重复压缩，返回新逻辑尾；和 remove 一样不缩 size。",
+        "离散化标准流程：sort → unique → erase → lower_bound 查排名。",
+        "vector<string>、结构体（重载 ==）都能 unique；默认用 operator== 判重。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v = {1, 2, 2, 3, 3};\n    sort(v.begin(), v.end());\n    v.erase(unique(v.begin(), v.end()), v.end());\n    cout << v.size() << '\\n';\n    for (int x : v) cout << x;\n    cout << '\\n';\n    return 0;\n}",
+      "input": "", "output": "3\n123\n",
+      "pitfalls": ["不 sort 直接 unique，隔开的重复值去不掉。", "unique 后尾部是残留值，别在 erase 前读 v.back()。"],
+      "book": "ch07", "bookLabel": "第 7 章 · 排序与二分"
+    },
+    {
+      "id": "al-perm", "cat": "al", "level": 2, "title": "next_permutation 全排列",
+      "summary": "从当前排列走到下一个字典序排列；走到最大返回 false 并回到最小。",
+      "points": [
+        "枚举全排列：先 sort 成最小排列，do { ... } while (next_permutation(...))。",
+        "n 个不同元素共 n! 个排列；n=10 已 362 万，n=12 以上慎用枚举。",
+        "有重复元素时自动跳过重复排列；prev_permutation 反方向走。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v = {1, 2, 3};\n    int cnt = 0;\n    do { cnt++; } while (next_permutation(v.begin(), v.end()));\n    cout << cnt << '\\n';\n    cout << v[0] << v[1] << v[2] << '\\n';\n    return 0;\n}",
+      "input": "", "output": "6\n123\n",
+      "pitfalls": ["从非最小排列开始会漏掉前面的排列；枚举前先 sort。", "while 写法漏掉第一个排列；用 do-while 或先处理再 next。"],
+      "book": "ch06", "bookLabel": "第 6 章 · 枚举"
+    },
+    {
+      "id": "al-minmax", "cat": "al", "level": 1, "title": "min / max / minmax_element",
+      "summary": "两值比用 min/max，多值比用初始化列表，区间最值用 *_element 返回迭代器。",
+      "points": [
+        "`min({3,1,2})` 支持任意个数；类型要一致，混 int 和 double 编译错误。",
+        "`*min_element(b, e)` 记得解引用；空区间返回 end，解引用未定义。",
+        "`minmax_element` 一次返回 pair<最小迭代器, 最大迭代器>，省一遍扫描。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v = {4, 2, 7};\n    cout << *min_element(v.begin(), v.end()) << ' ' << *max_element(v.begin(), v.end()) << '\\n';\n    cout << min({3, 1, 2}) << '\\n';\n    auto pr = minmax_element(v.begin(), v.end());\n    cout << *pr.first << *pr.second << '\\n';\n    return 0;\n}",
+      "input": "", "output": "2 7\n1\n27\n",
+      "pitfalls": ["min(a, b) 两参数类型不同（int 与 size_t）编译错误，显式 cast。", "自定义类型用 min_element 需要 operator< 或传比较器。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "al-acc", "cat": "al", "level": 2, "title": "accumulate 与 count",
+      "summary": "求和的初始值决定结果类型：写 0LL 才不溢出；第四个参数可换运算。",
+      "points": [
+        "`accumulate(b, e, 0LL)` 按 long long 累加；写 0 会按 int 累加再溢出。",
+        "第四参数是二元运算：`multiplies<long long>()` 求积、自定义 lambda 求异或和等。",
+        "`count(b, e, x)` 数等于 x 的个数；按条件数用 count_if。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v = {1, 2, 3};\n    cout << accumulate(v.begin(), v.end(), 0LL) << '\\n';\n    cout << count(v.begin(), v.end(), 2) << '\\n';\n    cout << accumulate(v.begin(), v.end(), 1LL, multiplies<long long>()) << '\\n';\n    cout << count_if(v.begin(), v.end(), [](int x) { return x > 1; }) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "6\n1\n6\n2\n",
+      "pitfalls": ["accumulate 在 <numeric>；bits 万能头已包含，单独 include 时别漏。", "求积初始值写 0 结果恒 0；乘法单位元是 1。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "al-reverse", "cat": "al", "level": 1, "title": "reverse 与 rotate",
+      "summary": "reverse 原地反转区间；rotate 把 middle 转到开头，三段循环移位。",
+      "points": [
+        "`reverse(s.begin(), s.end())` 反转 string / vector / 数组区间均可。",
+        "`rotate(b, m, e)` 后顺序为 [m,e) + [b,m)；左移 k 位就是 m = b + k。",
+        "反转子区间：reverse(a + l, a + r + 1) 对应下标 l..r，注意右开。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string s = \"abcde\";\n    reverse(s.begin(), s.end());\n    cout << s << '\\n';\n    vector<int> v = {1, 2, 3, 4, 5};\n    rotate(v.begin(), v.begin() + 2, v.end());\n    for (int x : v) cout << x;\n    cout << '\\n';\n    return 0;\n}",
+      "input": "", "output": "edcba\n34512\n",
+      "pitfalls": ["reverse 没有返回值，不能 cout << reverse(...)。", "rotate 的 middle 必须在 [b,e] 内；等于 b 或 e 时不变。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "al-iter", "cat": "al", "level": 2, "title": "迭代器与 auto 遍历",
+      "summary": "begin/end 左闭右开；it->first 取成员；C++17 结构化绑定更省事。",
+      "points": [
+        "`for (auto it = m.begin(); it != m.end(); ++it)` 是通用遍历骨架；map 的 it 指向 pair。",
+        "`it->first` 等价 `(*it).first`；set 的 *it 是元素本身且 const。",
+        "`for (auto &[k, v] : m)` 一次解包；只读加 const：`const auto &[k, v]`。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    map<int, string> m = {{1, \"a\"}, {2, \"b\"}};\n    for (auto it = m.begin(); it != m.end(); ++it)\n        cout << it->first << it->second;\n    cout << '\\n';\n    for (auto &[k, v] : m) cout << k << v;\n    cout << '\\n';\n    return 0;\n}",
+      "input": "", "output": "1a2b\n1a2b\n",
+      "pitfalls": ["遍历中 erase(it) 后 it 失效；map/set 用 it = m.erase(it)（C++11 起返回下一个）。", "end() 不是最后一个元素，是「尾后」哨兵，解引用未定义。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "md-auto", "cat": "md", "level": 2, "title": "auto 与 decltype",
+      "summary": "auto 按初始化值推类型（丢引用和顶层 const）；decltype 保留表达式的精确类型。",
+      "points": [
+        "`auto x = 3;` int；`auto y = 2.5;` double；`auto s = string(\"hi\");` string。",
+        "`decltype(x) z = 7;` 用 x 的声明类型定义 z；decltype((x)) 带括号会变成引用。",
+        "模板与泛型 lambda 里 auto 是主角：`auto f = [](auto a, auto b){ return a + b; };`（C++14）。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    auto x = 3;\n    auto y = 2.5;\n    auto s = string(\"hi\");\n    decltype(x) z = 7;\n    cout << x << y << s << z << '\\n';\n    auto f = [](auto a, auto b) { return a + b; };\n    cout << f(1, 2) << ' ' << f(1.5, 2.5) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "32.5hi7\n3 4\n",
+      "pitfalls": ["auto 不能用于无初始化的变量、函数参数（C++20 前）、数组推导歧义场景。", "auto 推 initializer_list：auto v = {1,2}; 是 initializer_list<int> 不是 vector。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "md-nullptr", "cat": "md", "level": 2, "title": "nullptr 与空指针安全",
+      "summary": "nullptr 是类型安全的空指针字面量；解引用前必须确认非空。",
+      "points": [
+        "`int *p = nullptr;` 比 NULL / 0 更明确：nullptr 类型是 nullptr_t，不会误匹配 int 重载。",
+        "`p == nullptr` 判空；`*p` 取值、`p->member` 取成员，都要求 p 指向有效对象。",
+        "短路护盾：`if (p && p->x > 0)` 前半假时后半不算，避免空指针解引用 RE。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Node { int x; };\nint main() {\n    int *p = nullptr;\n    cout << (p == nullptr) << '\\n';\n    int a = 5;\n    p = &a;\n    cout << *p << '\\n';\n    Node *q = nullptr;\n    cout << (q && q->x > 0) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "1\n5\n0\n",
+      "pitfalls": ["delete 后指针不自动置空，野指针二次 delete 是 RE；delete 后手动 p = nullptr。", "返回局部变量地址是最常见的悬垂指针来源。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "md-ref", "cat": "md", "level": 2, "title": "引用与指针的分工",
+      "summary": "引用是别名：必须绑定、不能改绑；指针是变量：可空、可改指向。",
+      "points": [
+        "`int &r = a;` 之后 r 就是 a 的另一个名字，改 r 即改 a；引用没有「空引用」。",
+        "`int *p = &a;` p 存地址；*p 解引用、&a 取地址，两个符号方向相反。",
+        "函数参数：要改实参用引用或指针；可能「没有对象」用指针；只读大对象用 const 引用。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a = 3;\n    int &r = a;\n    int *p = &a;\n    r = 9;\n    cout << a << ' ' << *p << '\\n';\n    int b = 4;\n    p = &b;\n    cout << *p << ' ' << a << '\\n';\n    return 0;\n}",
+      "input": "", "output": "9 9\n4 9\n",
+      "pitfalls": ["引用一旦绑定终身不改：r = b 是把 b 的值赋给 a，不是改绑。", "指针算术 p+1 按所指类型大小跳；void* 不能直接解引用。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "md-using", "cat": "md", "level": 1, "title": "using 别名与 typedef",
+      "summary": "给长类型起短名：using ll = long long; 竞赛模板第一行常客。",
+      "points": [
+        "`using ll = long long;` 与 `typedef long long ll;` 等价；using 读法更顺、支持模板别名。",
+        "`using pii = pair<int,int>;` 之后 pii 就是 pair<int,int>，不是新类型，可互相赋值。",
+        "模板别名只能 using：`template<class T> using vec = vector<T>;` typedef 做不到。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nusing ll = long long;\ntypedef pair<int, int> pii;\ntemplate <class T> using vec = vector<T>;\n\nint main() {\n    ll x = 1;\n    pii p = {2, 3};\n    vec<int> v = {4, 5};\n    cout << x << p.first << p.second << v[0] << v[1] << '\\n';\n    return 0;\n}",
+      "input": "", "output": "12345\n",
+      "pitfalls": ["别名不创造类型：ll 和 long long 完全相同，重载区分不了。", "using namespace std; 是开命名空间，和类型别名 using 是两回事。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "md-define", "cat": "md", "level": 2, "title": "#define 宏与 const 的取舍",
+      "summary": "宏是预处理文本替换：无类型检查、记得加括号；能用 const / inline 就别用宏。",
+      "points": [
+        "`#define SQ(x) ((x)*(x))` 每个参数和整体都要括号，否则 SQ(a+b) 展开成 a+b*a+b。",
+        "宏在编译前替换，报错行号指向展开后代码，调试痛苦；const 有类型、有作用域。",
+        "宏的合理用途：条件编译（#ifdef LOCAL）、开关调试输出、竞赛短别名 int128 等。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n#define SQ(x) ((x) * (x))\nconst int N = 4;\n\nint main() {\n    cout << SQ(3) << ' ' << N << '\\n';\n    cout << SQ(1 + 2) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "9 4\n9\n",
+      "pitfalls": ["宏参数有副作用时会被求值多次：SQ(i++) 自增两次。", "宏没有作用域，定义后全文有效；重名宏会静默覆盖。"],
+      "book": "ch02", "bookLabel": "第 2 章 · C++ 基础补课"
+    },
+    {
+      "id": "md-bind", "cat": "md", "level": 2, "title": "结构化绑定遍历容器",
+      "summary": "C++17 的 auto [k, v] 一次拆 pair / tuple / 数组 / 结构体，遍历 map 最舒服。",
+      "points": [
+        "`for (const auto &[k, v] : m)` 零拷贝只读遍历；要改 v 去掉 const。",
+        "数组也能绑：`int a[2] = {1,2}; auto [x, y] = a;`；结构体按成员声明顺序绑。",
+        "绑定产生的是新对象（拷贝）或引用（auto &），改绑定的变量是否影响原容器取决于有没有 &。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    map<string, int> m = {{\"a\", 1}, {\"b\", 2}};\n    for (const auto &[k, v] : m) cout << k << v << '\\n';\n    for (auto &[k, v] : m) v *= 10;\n    cout << m[\"a\"] << m[\"b\"] << '\\n';\n    return 0;\n}",
+      "input": "", "output": "a1\nb2\n1020\n",
+      "pitfalls": ["C++17 以下编译错误；本机 g++ 用 -std=c++17 已开启。", "绑定时个数必须和成员数一致，多一个少一个都编译错误。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "md-emplace", "cat": "md", "level": 2, "title": "emplace_back 与 push_back",
+      "summary": "emplace 就地构造：直接传构造参数；push_back 传现成对象。",
+      "points": [
+        "`v.emplace_back(1, 2)` 直接在容器内存里构造 pair(1,2)，省一次临时对象与移动。",
+        "`v.push_back({3, 4})` 先造临时 pair 再移动进去；两者结果相同，emplace 略快。",
+        "map 的 `try_emplace(k, args...)` 键存在时不构造值，比 emplace 更省且不会覆盖。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<pair<int, int>> v;\n    v.emplace_back(1, 2);\n    v.push_back({3, 4});\n    cout << v[0].first << v[1].second << '\\n';\n    map<int, string> m;\n    m.try_emplace(1, \"a\");\n    m.try_emplace(1, \"b\");\n    cout << m[1] << '\\n';\n    return 0;\n}",
+      "input": "", "output": "14\na\n",
+      "pitfalls": ["emplace_back 传 initializer_list 有歧义：v.emplace_back({1,2}) 可能编译错误，去掉花括号。", "explicit 构造函数场景 emplace 能过而 push_back 不能，报错时先看构造是否 explicit。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "cp-gcd", "cat": "cp", "level": 1, "title": "__gcd 与最小公倍数",
+      "summary": "g++ 内置 __gcd(a,b)；lcm 先除后乘防溢出；C++17 有 std::gcd / lcm。",
+      "points": [
+        "`__gcd(12, 18)` = 6；负数参数结果符号由实现定，先取 abs 更稳。",
+        "lcm 公式 `a / gcd(a,b) * b`：先除后乘，避免 a*b 中途溢出。",
+        "C++17 标准版在 <numeric>：`std::gcd`、`std::lcm`，类型要求无符号或处理负数更规范。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    cout << __gcd(12, 18) << '\\n';\n    cout << 1LL * 12 / __gcd(12, 18) * 18 << '\\n';\n    cout << gcd(12, 18) << ' ' << lcm(12, 18) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "6\n36\n6 36\n",
+      "pitfalls": ["__gcd(0, 0) 返回 0；lcm 里有 0 时结果 0，先特判。", "std::lcm 对负数抛异常或返回负值约定不同，竞赛先 abs。"],
+      "book": "ch29", "bookLabel": "第 29 章 · 数论基础"
+    },
+    {
+      "id": "cp-builtin", "cat": "cp", "level": 2, "title": "popcount / ctz / clz",
+      "summary": "数 1 的个数、末尾 0 的个数、前导 0 的个数——一条指令搞定。",
+      "points": [
+        "`__builtin_popcount(x)` 数 unsigned int 里 1 的个数；long long 用 popcountll。",
+        "`__builtin_ctz(x)` 末尾连续 0 的个数（x ≠ 0）；`__builtin_clz(x)` 前导 0 个数（x ≠ 0）。",
+        "常见用途：lowbit 相关计数、判断 2 的幂（popcount == 1）、枚举子集大小。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    cout << __builtin_popcount(13) << '\\n';\n    cout << __builtin_ctz(8) << '\\n';\n    cout << __builtin_clz(8) << '\\n';\n    cout << __builtin_popcountll(1LL << 40) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "3\n3\n28\n1\n",
+      "pitfalls": ["ctz(0) / clz(0) 是未定义行为，先判 x != 0。", "clz 按 32 位算：8 的前导 0 是 28；long long 版本 clzll 按 64 位。"],
+      "book": "ch31", "bookLabel": "第 31 章 · 位运算与高精度"
+    },
+    {
+      "id": "cp-mod", "cat": "cp", "level": 2, "title": "取模三惯用法",
+      "summary": "每步都模；减法加 MOD 再模；负数结果 ((x % M) + M) % M 归正。",
+      "points": [
+        "加法 `(a + b) % M`、乘法 `(1LL * a * b) % M`：每步保持 < M，防溢出。",
+        "减法 `(a - b + M) % M`：a-b 可能为负，加一个 M 拉回非负（前提是 a,b 已 < M）。",
+        "任意负数归正：`((x % M) + M) % M`；C++ 的 % 结果与被除数同号。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    const long long MOD = 1000000007;\n    long long a = MOD - 1, b = 2;\n    cout << (a + b) % MOD << '\\n';\n    cout << (a * b) % MOD << '\\n';\n    cout << ((-3LL) % MOD + MOD) % MOD << '\\n';\n    cout << (a - b + MOD) % MOD << '\\n';\n    return 0;\n}",
+      "input": "", "output": "1\n1000000005\n1000000004\n1000000004\n",
+      "pitfalls": ["a*b 两个 < 1e9+7 的数相乘约 1e18，long long 装得下；三个连乘就必须中途模。", "模数不是质数时不能随便求逆元；逆元模板见经典题 cl-056。"],
+      "book": "ch29", "bookLabel": "第 29 章 · 数论基础"
+    },
+    {
+      "id": "cp-qpow", "cat": "cp", "level": 2, "title": "快速幂的语法骨架",
+      "summary": "while(b) { if(b&1) 乘进答案; 底数自乘; b>>=1; } —— 位运算驱动的对数级幂。",
+      "points": [
+        "`b & 1` 取当前二进制位，`b >>= 1` 右移一位；两者配合把指数拆成二进制。",
+        "`a %= m` 先归约底数；`r = 1 % m` 处理 m == 1 的边界（任何数模 1 为 0）。",
+        "每步乘法都 % m；复杂度 O(log b)，b 到 1e18 也只要 60 轮。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long qpow(long long a, long long b, long long m) {\n    long long r = 1 % m;\n    a %= m;\n    while (b) {\n        if (b & 1) r = r * a % m;\n        a = a * a % m;\n        b >>= 1;\n    }\n    return r;\n}\n\nint main() {\n    cout << qpow(2, 10, 1000) << '\\n';\n    cout << qpow(3, 0, 7) << '\\n';\n    cout << qpow(5, 3, 1) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "24\n1\n0\n",
+      "pitfalls": ["b 为负数时 while(b) 死循环（右移负数不变 0）；负指数先求逆元。", "m == 1 时 r 初值写 1 会错返回 1；1 % m 才是 0。"],
+      "book": "ch29", "bookLabel": "第 29 章 · 数论基础"
+    },
+    {
+      "id": "cp-inf", "cat": "cp", "level": 2, "title": "0x3f 无穷大惯用法",
+      "summary": "memset(d, 0x3f, sizeof d) 得到约 1.06e9 的「无穷大」，两倍仍不溢出 int。",
+      "points": [
+        "0x3f3f3f3f = 1061109567，接近 int 上限的一半：INF + INF 仍 < 2147483647。",
+        "memset 按字节填 0x3f，四个字节拼成 0x3f3f3f3f，正好是这个数。",
+        "比较「是否可达」用 d[i] == INF 或 d[i] > INF/2；long long 版用 0x3f3f3f3f3f3f3f3fLL。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int d[5];\n    memset(d, 0x3f, sizeof d);\n    cout << d[0] << '\\n';\n    cout << (0x3f3f3f3f * 2 > 0) << '\\n';\n    cout << (d[0] + d[1] < 2147483647) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "1061109567\n1\n1\n",
+      "pitfalls": ["用 INT_MAX 当 INF 时 INF+1 溢出回绕成负数，松弛判断全错。", "0x3f 只适合 int；double 的无穷大用 1e18 或 INFINITY。"],
+      "book": "ch20", "bookLabel": "第 20 章 · 最短路"
+    },
+    {
+      "id": "cp-swap", "cat": "cp", "level": 1, "title": "swap 与交换惯用法",
+      "summary": "std::swap 一行交换；容器 swap 是 O(1) 换内脏；tie 也能交换。",
+      "points": [
+        "`swap(a, b)` 对 int、string、vector、结构体都有效；vector 的 swap 只换指针，O(1)。",
+        "手写临时变量 t = a; a = b; b = t; 与 swap 等价；异或交换法有 a==b 陷阱，不推荐。",
+        "`tie(a, b) = make_pair(b, a);` 或 `tie(a,b) = pair(b,a);` 一行交换两个变量。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a = 1, b = 2;\n    swap(a, b);\n    cout << a << b << '\\n';\n    vector<int> v = {1, 2};\n    swap(v[0], v[1]);\n    cout << v[0] << v[1] << '\\n';\n    tie(a, b) = make_pair(b, a);\n    cout << a << b << '\\n';\n    return 0;\n}",
+      "input": "", "output": "21\n21\n12\n",
+      "pitfalls": ["swap(v1, v2) 后指向 v1 元素的迭代器仍有效但归属换了容器，语义上别混用。", "自定义类型 swap 需要可移动构造；只有拷贝构造时退化为三次拷贝。"],
+      "book": "ch03", "bookLabel": "第 3 章 · STL 速成"
+    },
+    {
+      "id": "cp-fastio", "cat": "cp", "level": 3, "title": "getchar 快读模板",
+      "summary": "逐字符拼数字：跳非数字、记符号、乘 10 加位；比 cin 快一个量级。",
+      "points": [
+        "第一段 while 跳过非数字字符并记录负号；第二段 while 逐位 `x = x*10 + c-'0'`。",
+        "快读基于 getchar（stdio），输出配 printf；不要和关闭同步的 cin 混用。",
+        "只读整数时够用；读字符串、浮点仍回 cin / scanf；n ≤ 1e6 时关闭同步的 cin 通常也够。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\ninline int read() {\n    int x = 0, f = 1;\n    char c = getchar();\n    while (c < '0' || c > '9') {\n        if (c == '-') f = -1;\n        c = getchar();\n    }\n    while (c >= '0' && c <= '9') {\n        x = x * 10 + c - '0';\n        c = getchar();\n    }\n    return x * f;\n}\n\nint main() {\n    int a = read(), b = read();\n    printf(\"%d\\n\", a + b);\n    return 0;\n}",
+      "input": "-3 8\n", "output": "5\n",
+      "pitfalls": ["EOF 时第一段 while 会死循环（getchar 返回 EOF 永远非数字）；多组数据外层先判 EOF。", "快读不处理小数点与指数；浮点输入别用它。"],
+      "book": "ch04", "bookLabel": "第 4 章 · 复杂度"
+    },
+    {
+      "id": "cp-debug", "cat": "cp", "level": 1, "title": "cerr 调试与 assert",
+      "summary": "cerr 走 stderr 不污染判题输出；assert 条件为假直接 abort，本地抓假设违反。",
+      "points": [
+        "`cerr << ...` 输出到标准错误：判题只比 stdout，所以调试信息不影响答案（但会拖慢）。",
+        "`assert(n > 0)` 为假时打印文件行号并 abort（本地表现为 RE），用来钉死「这里必然成立」的假设。",
+        "提交前删调试输出；或编译加 -DNDEBUG 让 assert 全部失效（cerr 仍需手动删）。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n = 5;\n    assert(n > 0);\n    cerr << \"n=\" << n << '\\n';\n    cout << n << '\\n';\n    return 0;\n}",
+      "input": "", "output": "5\n",
+      "pitfalls": ["把调试信息写进 cout 是 WA 头号人为原因；一律 cerr。", "assert 里不要写有副作用的表达式（如 assert(i++ < n)），NDEBUG 下整句消失。"],
+      "book": "ch02", "bookLabel": "第 2 章 · 本地调试"
+    },
+    {
+      "id": "ty-cmath", "cat": "ty", "level": 1, "title": "cmath 函数家族",
+      "summary": "sqrt / pow / ceil / floor / round / log / exp：返回 double，整数场景小心精度。",
+      "points": [
+        "`sqrt(144)` = 12、`pow(2,10)` = 1024，但返回类型是 double；转 int 前确认没有 99.9999 这类误差。",
+        "`ceil` 向上、`floor` 向下、`round` 四舍五入（.5 远离零）；三者都返回 double。",
+        "整数幂优先快速幂或循环乘；`pow` 适合浮点场景；`log` 是自然对数，换底用 log(x)/log(b)。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    cout << (int)sqrt(144) << ' ' << (int)pow(2, 10) << '\\n';\n    cout << ceil(2.1) << ' ' << floor(2.9) << ' ' << round(2.5) << '\\n';\n    cout << fixed << setprecision(3) << log(exp(1.0)) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "12 1024\n3 2 3\n1.000\n",
+      "pitfalls": ["(int)pow(10, 2) 在某些平台得 99；整数幂别信 pow，用 llround 或快速幂。", "sqrt 负数得 NaN，后续比较全假；先判非负。"],
+      "book": "ch02", "bookLabel": "第 2 章 · C++ 基础补课"
+    },
+    {
+      "id": "io-scanf", "cat": "io", "level": 2, "title": "sscanf / sprintf 串与格式互转",
+      "summary": "sscanf 从字符串按格式解析；sprintf 把格式结果写进字符缓冲。",
+      "points": [
+        "`sscanf(\"Tom 18 1.75\", \"%s %d %lf\", name, &age, &h)`：和 scanf 同格式符，只是源换成字符串。",
+        "`sprintf(buf, \"%d-%s\", age, name)` 把结果写进 buf；返回值是写入长度（不含 '\\0'）。",
+        "解析固定格式串（日期、坐标、日志行）时 sscanf 比手写 substr 快且省代码。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    char name[20];\n    int age;\n    double h;\n    sscanf(\"Tom 18 1.75\", \"%s %d %lf\", name, &age, &h);\n    printf(\"%s %d %.2f\\n\", name, age, h);\n    char buf[40];\n    sprintf(buf, \"%d-%s\", age, name);\n    printf(\"%s\\n\", buf);\n    return 0;\n}",
+      "input": "", "output": "Tom 18 1.75\n18-Tom\n",
+      "pitfalls": ["buf 不够长会溢出栈：按最大可能长度开，或改用 snprintf(buf, sizeof buf, ...)。", "%s 遇空格停止；读含空格内容用 %[^\\n] 或 getline。"],
+      "book": "ch28", "bookLabel": "第 28 章 · 字符串算法"
+    },
+    {
+      "id": "cp-rand", "cat": "cp", "level": 2, "title": "mt19937 随机数",
+      "summary": "固定种子可复现；uniform_int_distribution 保证均匀；比 rand() 质量高一个时代。",
+      "points": [
+        "`mt19937 rng(12345);` 同种子每次运行序列相同——本地对拍、调试随机算法必备。",
+        "`uniform_int_distribution<int> d(1, 6); d(rng)` 闭区间均匀整数；rand() % n 有模偏差。",
+        "真随机用 `random_device{}()` 做种子；打乱容器用 `shuffle(v.begin(), v.end(), rng)`。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    mt19937 rng(12345);\n    uniform_int_distribution<int> d(1, 6);\n    int s = 0;\n    for (int i = 0; i < 5; i++) s += d(rng);\n    cout << (s >= 5 && s <= 30) << '\\n';\n    cout << (mt19937(12345)() == mt19937(12345)()) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "1\n1\n",
+      "pitfalls": ["rand() 只有 15 位随机且低位周期短，竞赛别用。", "每次调用都新建 mt19937(种子) 会得到相同第一个数；引擎要复用。"],
+      "book": "ch06", "bookLabel": "第 6 章 · 枚举"
+    },
+    {
+      "id": "cp-i128", "cat": "cp", "level": 3, "title": "__int128 与手写输出",
+      "summary": "g++ 扩展的 128 位整数：约 ±1.7e38；cin/cout 不认识它，读写要手写。",
+      "points": [
+        "`(__int128)a * b * c` 把乘法链提升进 128 位，救活三个 1e9 连乘（1e27）。",
+        "输出：逐位 `x % 10` 取余位拼串再 reverse；负数先记符号取绝对值。",
+        "读入：逐字符 `x = x * 10 + (c - '0')`；中间结果不超 1e38 时它是取模题外的最后一道保险。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    __int128 a = (__int128)1000000000 * 1000000000 * 1000000000;\n    string s;\n    __int128 x = a;\n    if (x == 0) s = \"0\";\n    while (x) { s += char('0' + x % 10); x /= 10; }\n    reverse(s.begin(), s.end());\n    cout << s << '\\n';\n    cout << (long long)(a / 1000000000 / 1000000000) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "1000000000000000000000000000\n1000000000\n",
+      "pitfalls": ["直接 cout << __int128 编译错误；必须手写或转字符串。", "MSVC 不支持 __int128；本机 g++ 可用，跨平台代码要条件编译。"],
+      "book": "ch31", "bookLabel": "第 31 章 · 位运算与高精度"
+    },
+    {
+      "id": "cp-signedmain", "cat": "cp", "level": 2, "title": "#define int long long 与 signed main",
+      "summary": "竞赛偷懒防溢出宏：全文 int 变 long long；main 必须改写成 signed main。",
+      "points": [
+        "宏把后续所有 `int` 替换成 `long long`，包括 main 的返回类型——而 long long main 不合法。",
+        "`signed main()` 里的 signed 不含 int 这个词元，躲过替换，等价于 int main。",
+        "代价：所有 int 容器内存翻倍、缓存变差；只建议在确认溢出风险且数据量不大时用。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n#define int long long\n\nsigned main() {\n    int a = 1000000000;\n    cout << a * a << '\\n';\n    return 0;\n}",
+      "input": "", "output": "1000000000000000000\n",
+      "pitfalls": ["int32_t、unsigned、scanf 的 %d 都不会被宏替换，混用会类型错乱。", "这是竞赛技巧不是工程写法；正式代码请显式 long long。"],
+      "book": "ch04", "bookLabel": "第 4 章 · 复杂度与数值范围"
+    },
+    {
+      "id": "cp-chrono", "cat": "cp", "level": 2, "title": "chrono 本地计时",
+      "summary": "steady_clock 单调时钟 + duration_cast：本地量常数、对比优化效果。",
+      "points": [
+        "`auto t0 = chrono::steady_clock::now();` 取单调时间点，不受系统改时间影响。",
+        "`duration_cast<chrono::milliseconds>(t1 - t0).count()` 得毫秒整数；微秒换 microseconds。",
+        "用途：本地比较两种写法常数（如 endl vs '\\n'、reserve vs 不 reserve）；判题时间以 OJ 报告为准。"
+      ],
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    auto t0 = chrono::steady_clock::now();\n    long long s = 0;\n    for (int i = 0; i < 1000000; i++) s += i;\n    auto t1 = chrono::steady_clock::now();\n    cout << s << '\\n';\n    cout << (chrono::duration_cast<chrono::milliseconds>(t1 - t0).count() >= 0) << '\\n';\n    return 0;\n}",
+      "input": "", "output": "499999500000\n1\n",
+      "pitfalls": ["把计时结果 cout 进答案会 WA；计时只写 cerr 或本地开关。", "system_clock 可能回跳；量间隔一律 steady_clock。"],
+      "book": "ch04", "bookLabel": "第 4 章 · 复杂度"
+    }
+  ]
+}

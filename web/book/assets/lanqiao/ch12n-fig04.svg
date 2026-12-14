@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="236" viewBox="0 0 520 236" version="1.1">
+  <defs>
+    <marker id="ar124" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="520" height="236" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1b1b18">
+    <text x="20" y="22" font-weight="bold">网格 DP 两类：左＝路径计数（上＋左），右＝最小路径和（取 min 再加本格）</text>
+
+    <!-- left panel: count 3x4 -->
+    <text x="30" y="42" font-weight="bold">计数（只右／下，上＋左）</text>
+    <g stroke="#333" stroke-width="1" fill="none" marker-end="url(#ar124)">
+      <line x1="155" y1="103" x2="155" y2="120"/>
+      <line x1="119" y1="139" x2="136" y2="139"/>
+    </g>
+    <g>
+      <rect x="30" y="50" width="34" height="34" fill="#f4f6fb" stroke="#cdd6e2"/>
+      <text x="47" y="71" text-anchor="middle">1</text>
+      <rect x="66" y="50" width="34" height="34" fill="#f4f6fb" stroke="#cdd6e2"/>
+      <text x="83" y="71" text-anchor="middle">1</text>
+      <rect x="102" y="50" width="34" height="34" fill="#f4f6fb" stroke="#cdd6e2"/>
+      <text x="119" y="71" text-anchor="middle">1</text>
+      <rect x="138" y="50" width="34" height="34" fill="#f4f6fb" stroke="#cdd6e2"/>
+      <text x="155" y="71" text-anchor="middle">1</text>
+      <rect x="30" y="86" width="34" height="34" fill="#f4f6fb" stroke="#cdd6e2"/>
+      <text x="47" y="107" text-anchor="middle">1</text>
+      <rect x="66" y="86" width="34" height="34" fill="#e6e6e6" stroke="#b5b5b5"/>
+      <line x1="74" y1="94" x2="92" y2="112" stroke="#888" stroke-width="1.4"/>
+      <line x1="92" y1="94" x2="74" y2="112" stroke="#888" stroke-width="1.4"/>
+      <rect x="102" y="86" width="34" height="34" fill="#f4f6fb" stroke="#cdd6e2"/>
+      <text x="119" y="107" text-anchor="middle">1</text>
+      <rect x="138" y="86" width="34" height="34" fill="#f4f6fb" stroke="#cdd6e2"/>
+      <text x="155" y="107" text-anchor="middle">2</text>
+      <rect x="30" y="122" width="34" height="34" fill="#f4f6fb" stroke="#cdd6e2"/>
+      <text x="47" y="143" text-anchor="middle">1</text>
+      <rect x="66" y="122" width="34" height="34" fill="#f4f6fb" stroke="#cdd6e2"/>
+      <text x="83" y="143" text-anchor="middle">1</text>
+      <rect x="102" y="122" width="34" height="34" fill="#f4f6fb" stroke="#cdd6e2"/>
+      <text x="119" y="143" text-anchor="middle">2</text>
+      <rect x="138" y="122" width="34" height="34" fill="#fdecd9" stroke="#c07a2b" stroke-width="1.6"/>
+      <text x="155" y="143" text-anchor="middle" font-weight="bold">4</text>
+    </g>
+    <text x="30" y="176">dp[r][c]=dp[r−1][c]+dp[r][c−1]，障碍格固定为 0。</text>
+
+    <!-- right panel: min sum 3x3 -->
+    <text x="290" y="42" font-weight="bold">最小和（取 min，再加本格）</text>
+    <g stroke="#333" stroke-width="1" fill="none" marker-end="url(#ar124)">
+      <line x1="389" y1="109" x2="389" y2="128"/>
+      <line x1="349" y1="149" x2="368" y2="149"/>
+    </g>
+    <g>
+      <rect x="290" y="50" width="38" height="38" fill="#f4f6fb" stroke="#cdd6e2"/>
+      <text x="309" y="73" text-anchor="middle">1</text>
+      <rect x="330" y="50" width="38" height="38" fill="#f4f6fb" stroke="#cdd6e2"/>
+      <text x="349" y="73" text-anchor="middle">4</text>
+      <rect x="370" y="50" width="38" height="38" fill="#f4f6fb" stroke="#cdd6e2"/>
+      <text x="389" y="73" text-anchor="middle">5</text>
+      <rect x="290" y="90" width="38" height="38" fill="#f4f6fb" stroke="#cdd6e2"/>
+      <text x="309" y="113" text-anchor="middle">2</text>
+      <rect x="330" y="90" width="38" height="38" fill="#f4f6fb" stroke="#cdd6e2"/>
+      <text x="349" y="113" text-anchor="middle">7</text>
+      <rect x="370" y="90" width="38" height="38" fill="#f4f6fb" stroke="#cdd6e2"/>
+      <text x="389" y="113" text-anchor="middle">6</text>
+      <rect x="290" y="130" width="38" height="38" fill="#f4f6fb" stroke="#cdd6e2"/>
+      <text x="309" y="153" text-anchor="middle">6</text>
+      <rect x="330" y="130" width="38" height="38" fill="#f4f6fb" stroke="#cdd6e2"/>
+      <text x="349" y="153" text-anchor="middle">8</text>
+      <rect x="370" y="130" width="38" height="38" fill="#fdecd9" stroke="#c07a2b" stroke-width="1.6"/>
+      <text x="389" y="153" text-anchor="middle" font-weight="bold">7</text>
+    </g>
+    <text x="290" y="176">dp[r][c]=min(上,左)+grid[r][c]，终点 7。</text>
+
+    <text x="20" y="204">两类都只许向右、向下，依赖无环，可逐行填表；若四方向等权求最少步数，归第 18 章 BFS。</text>
+    <text x="20" y="222">本章网格 DP 与第 18 章网格 BFS 的分界，在 12.6 表 12-3 再汇总一次。</text>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="202" viewBox="0 0 560 202" version="1.1">
+  <defs>
+    <marker id="ar134" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="560" height="202" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#1b1b18">
+    <text x="18" y="23" font-weight="bold" font-size="12.5">字符串哈希冲突（真实参数）：不同的串也可能落到同一桶</text>
+    <text x="18" y="43" font-size="10.5">取 base = 2，M = 11，code(a)=1、code(b)=2、code(c)=3；H(s)=Σ code(s[k])·base^k mod M</text>
+
+    <rect x="18" y="58" width="62" height="32" rx="4" fill="#eaf3ff" stroke="#2f6fed"/>
+    <text x="49" y="79" font-size="13" text-anchor="middle">c</text>
+    <rect x="18" y="110" width="62" height="32" rx="4" fill="#eaf3ff" stroke="#2f6fed"/>
+    <text x="49" y="131" font-size="13" text-anchor="middle">aa</text>
+
+    <rect x="92" y="55" width="330" height="38" rx="5" fill="#f4f6fb" stroke="#9aa3b8"/>
+    <text x="102" y="71" font-size="10.5">H(c) = code(c)·2^0 = 3·1 = 3</text>
+    <text x="102" y="87" font-size="10.5">3 mod 11 = 3</text>
+
+    <rect x="92" y="107" width="330" height="40" rx="5" fill="#f4f6fb" stroke="#9aa3b8"/>
+    <text x="102" y="123" font-size="10.5">H(aa) = 1·2^0 + 1·2^1 = 1 + 2 = 3</text>
+    <text x="102" y="139" font-size="10.5">3 mod 11 = 3</text>
+
+    <line x1="80" y1="74" x2="90" y2="74" stroke="#333" stroke-width="1.3" marker-end="url(#ar134)"/>
+    <line x1="80" y1="126" x2="90" y2="126" stroke="#333" stroke-width="1.3" marker-end="url(#ar134)"/>
+    <line x1="422" y1="74" x2="436" y2="92" stroke="#333" stroke-width="1.3" marker-end="url(#ar134)"/>
+    <line x1="422" y1="127" x2="436" y2="112" stroke="#333" stroke-width="1.3" marker-end="url(#ar134)"/>
+
+    <rect x="438" y="84" width="104" height="46" rx="5" fill="#fde8e8" stroke="#d33"/>
+    <text x="490" y="104" font-size="12" font-weight="bold" fill="#b3261e" text-anchor="middle">h = 3</text>
+    <text x="490" y="121" font-size="9.5" fill="#b3261e" text-anchor="middle">同一桶：冲突</text>
+
+    <text x="18" y="168" font-size="10.5">两个不同的串 c 与 aa 模 11 后都等于 3：哈希相等只代表取模后相同，不代表字符串相同。</text>
+    <text x="18" y="186" font-size="10.5">冲突取决于 base、M 与 code 的选取；确定性匹配仍应使用 KMP（见图 13-3）。</text>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="200" viewBox="0 0 520 200" version="1.1">
+  <rect x="0" y="0" width="520" height="200" fill="#ffffff"/>
+  <line x1="260" y1="12" x2="260" y2="186" stroke="#d0d4dc" stroke-width="1"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#1b1b18">
+    <text x="20" y="24">按“开始最早”排序（错误关键字）</text>
+    <rect x="40" y="38" width="175" height="18" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/>
+    <text x="46" y="51">长区间 [1,8] 先被选中</text>
+    <rect x="65" y="72" width="25" height="15" rx="2" fill="#c9d6f5" stroke="#7fa0e0"/>
+    <text x="96" y="84" font-size="10">[2,3] 被挤掉</text>
+    <rect x="115" y="98" width="25" height="15" rx="2" fill="#c9d6f5" stroke="#7fa0e0"/>
+    <text x="146" y="110" font-size="10">[4,5] 被挤掉</text>
+    <rect x="165" y="124" width="25" height="15" rx="2" fill="#c9d6f5" stroke="#7fa0e0"/>
+    <text x="196" y="136" font-size="10">[6,7] 被挤掉</text>
+    <text x="40" y="166" fill="#b04a3a">结果：只选 1 个</text>
+
+    <text x="284" y="24">按“结束最早”排序（正确关键字）</text>
+    <rect x="292" y="40" width="25" height="16" rx="2" fill="#2f6fed"/>
+    <text x="323" y="52" font-size="10" fill="#2f6fed">[2,3]</text>
+    <rect x="292" y="70" width="25" height="16" rx="2" fill="#2f6fed"/>
+    <text x="323" y="82" font-size="10" fill="#2f6fed">[4,5]</text>
+    <rect x="292" y="100" width="25" height="16" rx="2" fill="#2f6fed"/>
+    <text x="323" y="112" font-size="10" fill="#2f6fed">[6,7]</text>
+    <text x="292" y="166" fill="#2f6fed">结果：选 3 个，互不冲突</text>
+  </g>
+</svg>

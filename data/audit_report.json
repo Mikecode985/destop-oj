@@ -1,0 +1,327 @@
+{
+ "total": 759,
+ "issues": [
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-01-01"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-01-02"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-01-03"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-01-04"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-01-05"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-02-01"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-02-02"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-02-03"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-03-04"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-04-01"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-04-02"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-04-03"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-04-04"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-04-05"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-07-02"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-07-06"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-08-04"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-08-05"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-09-04"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-09-05"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-10-02"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-10-05"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-11-04"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-11-05"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-12-03"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-12-05"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-13-06"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-14-05"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-15-03"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-15-05"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-16-05"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-17-03"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-17-05"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-17-06"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-18-05"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-19-05"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-20-06"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-21-04"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-23-06"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-25-06"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-27-04"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-27-05"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-29-01"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-29-02"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-30-01"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-31-01"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-32-01"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-32-02"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-32-03"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-32-04"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "p-32-05"
+  },
+  {
+   "level": "warn",
+   "type": "no_tests",
+   "id": "lqa27-e3"
+  }
+ ],
+ "stats": {
+  "total": 759,
+  "with_solver": 708,
+  "no_solver": 51,
+  "solver_pass": 708,
+  "compile_fail": 0,
+  "errors": 0,
+  "warns": 52,
+  "no_solver_ids": [
+   "p-01-01",
+   "p-01-02",
+   "p-01-03",
+   "p-01-04",
+   "p-01-05",
+   "p-02-01",
+   "p-02-02",
+   "p-02-03",
+   "p-03-04",
+   "p-04-01",
+   "p-04-02",
+   "p-04-03",
+   "p-04-04",
+   "p-04-05",
+   "p-07-02",
+   "p-07-06",
+   "p-08-04",
+   "p-08-05",
+   "p-09-04",
+   "p-09-05",
+   "p-10-02",
+   "p-10-05",
+   "p-11-04",
+   "p-11-05",
+   "p-12-03",
+   "p-12-05",
+   "p-13-06",
+   "p-14-05",
+   "p-15-03",
+   "p-15-05",
+   "p-16-05",
+   "p-17-03",
+   "p-17-05",
+   "p-17-06",
+   "p-18-05",
+   "p-19-05",
+   "p-20-06",
+   "p-21-04",
+   "p-23-06",
+   "p-25-06",
+   "p-27-04",
+   "p-27-05",
+   "p-29-01",
+   "p-29-02",
+   "p-30-01",
+   "p-31-01",
+   "p-32-01",
+   "p-32-02",
+   "p-32-03",
+   "p-32-04",
+   "p-32-05"
+  ]
+ }
+}

@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="459.303307pt" height="306.232441pt" viewBox="0 0 459.303307 306.232441" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 306.232441 
+L 459.303307 306.232441 
+L 459.303307 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 99.257953 31.226457 
+L 246.659528 31.226457 
+L 246.659528 9.966614 
+L 99.257953 9.966614 
+z
+" clip-path="url(#p982c0aa789)" style="fill: #dededa; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 87.91937 63.824882 
+L 257.99811 63.824882 
+L 257.99811 42.565039 
+L 87.91937 42.565039 
+z
+" clip-path="url(#p982c0aa789)" style="fill: #f2f2ec; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 99.257953 100.675276 
+L 246.659528 100.675276 
+L 246.659528 75.163465 
+L 99.257953 75.163465 
+z
+" clip-path="url(#p982c0aa789)" style="fill: #ffffff; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 8.549291 102.092598 
+L 87.91937 102.092598 
+L 87.91937 73.746142 
+L 8.549291 73.746142 
+z
+" clip-path="url(#p982c0aa789)" style="fill: #dededa; stroke: #1b1b18; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 87.91937 141.777638 
+L 257.99811 141.777638 
+L 257.99811 116.265827 
+L 87.91937 116.265827 
+z
+" clip-path="url(#p982c0aa789)" style="fill: #ffffff; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 269.336693 143.194961 
+L 371.383937 143.194961 
+L 371.383937 114.848504 
+L 269.336693 114.848504 
+z
+" clip-path="url(#p982c0aa789)" style="fill: #dededa; stroke: #1b1b18; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 99.257953 181.462677 
+L 246.659528 181.462677 
+L 246.659528 155.950866 
+L 99.257953 155.950866 
+z
+" clip-path="url(#p982c0aa789)" style="fill: #ffffff; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 269.336693 182.88 
+L 371.383937 182.88 
+L 371.383937 154.533543 
+L 269.336693 154.533543 
+z
+" clip-path="url(#p982c0aa789)" style="fill: #ffffff; stroke: #8c2f22; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 93.588661 218.313071 
+L 252.328819 218.313071 
+L 252.328819 195.635906 
+L 93.588661 195.635906 
+z
+" clip-path="url(#p982c0aa789)" style="fill: #f2f2ec; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 42.565039 260.832756 
+L 303.352441 260.832756 
+L 303.352441 228.234331 
+L 42.565039 228.234331 
+z
+" clip-path="url(#p982c0aa789)" style="fill: #dededa; stroke: #8c2f22; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="172.95874" y="23.20416" transform="rotate(-0 172.95874 23.20416)">拿到一道没思路的题</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 172.95874 32.723366 
+Q 172.95874 36.184836 172.95874 38.416469 
+" clip-path="url(#p982c0aa789)" style="fill: none; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 174.35874 35.616469 
+L 172.95874 38.416469 
+L 171.55874 35.616469 
+z
+" clip-path="url(#p982c0aa789)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="172.95874" y="55.802586" transform="rotate(-0 172.95874 55.802586)">先读数据范围与样例，归纳特殊结构</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 172.95874 65.321791 
+Q 172.95874 68.783261 172.95874 71.014894 
+" clip-path="url(#p982c0aa789)" style="fill: none; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 174.35874 68.214894 
+L 172.95874 71.014894 
+L 171.55874 68.214894 
+z
+" clip-path="url(#p982c0aa789)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="172.95874" y="90.526995" transform="rotate(-0 172.95874 90.526995)">n 很小（如 n≤10）？</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 97.760352 87.91937 
+Q 93.59187 87.91937 90.429618 87.91937 
+" clip-path="url(#p982c0aa789)" style="fill: none; stroke: #1b1b18; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 92.829618 89.11937 
+L 90.429618 87.91937 
+L 92.829618 86.71937 
+z
+" clip-path="url(#p982c0aa789)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(18.156206 84.677876)">是：枚举／DFS</text>
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(8.634331 96.149364)">写真能跑的暴力分支</text>
+   </g>
+   <g id="patch_15">
+    <path d="M 172.95874 102.172184 
+Q 172.95874 105.633655 172.95874 107.865288 
+" clip-path="url(#p982c0aa789)" style="fill: none; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 174.35874 105.065288 
+L 172.95874 107.865288 
+L 171.55874 105.065288 
+z
+" clip-path="url(#p982c0aa789)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(122.35874 125.632898)">有全相同、链状、单组等</text>
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(126.95874 137.625817)">可从题面归纳的结构？</text>
+   </g>
+   <g id="patch_16">
+    <path d="M 259.495711 129.021732 
+Q 263.664193 129.021732 266.826445 129.021732 
+" clip-path="url(#p982c0aa789)" style="fill: none; stroke: #1b1b18; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 264.426445 127.821732 
+L 266.826445 129.021732 
+L 264.426445 130.221732 
+z
+" clip-path="url(#p982c0aa789)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(280.760315 125.780239)">是：写有依据的特判</text>
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(285.160315 137.251726)">并单独验证该分支</text>
+   </g>
+   <g id="patch_17">
+    <path d="M 172.95874 143.274547 
+Q 172.95874 146.736017 172.95874 148.96765 
+" clip-path="url(#p982c0aa789)" style="fill: none; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 174.35874 146.16765 
+L 172.95874 148.96765 
+L 171.55874 146.16765 
+z
+" clip-path="url(#p982c0aa789)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(140.75874 165.317937)">答案确定性强、</text>
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(145.35874 177.310856)">可固定输出？</text>
+   </g>
+   <g id="patch_18">
+    <path d="M 248.157128 168.706772 
+Q 257.995853 168.706772 266.828347 168.706772 
+" clip-path="url(#p982c0aa789)" style="fill: none; stroke: #8c2f22; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 264.428347 167.506772 
+L 266.828347 168.706772 
+L 264.428347 169.906772 
+z
+" clip-path="url(#p982c0aa789)" style="fill: #8c2f22; stroke: #8c2f22; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #8c2f22" transform="translate(289.560315 165.465278)">是：固定值分支</text>
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #8c2f22" transform="translate(276.360315 176.936765)">标注仅覆盖特定测试点</text>
+   </g>
+   <g id="patch_19">
+    <path d="M 172.95874 182.96097 
+Q 172.95874 188.54803 172.95874 192.905252 
+" clip-path="url(#p982c0aa789)" style="fill: none; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 174.35874 190.105252 
+L 172.95874 192.905252 
+L 171.55874 190.105252 
+z
+" clip-path="url(#p982c0aa789)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="172.95874" y="209.582113" transform="rotate(-0 172.95874 209.582113)">按规模分层：小数据暴力，大数据优化</text>
+   </g>
+   <g id="patch_20">
+    <path d="M 172.95874 219.80998 
+Q 172.95874 223.27145 172.95874 225.503083 
+" clip-path="url(#p982c0aa789)" style="fill: none; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 174.35874 222.703083 
+L 172.95874 225.503083 
+L 171.55874 222.703083 
+z
+" clip-path="url(#p982c0aa789)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(84.95874 241.29205)">时间取舍：先保填空与易题、保住已写分支；</text>
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(106.95874 252.763537)">到点切换不恋战，有余力再冲正解</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="93.588661" y="82.476612" transform="rotate(-0 93.588661 82.476612)">是</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #5e5e56" x="180.045354" y="108.271888" transform="rotate(-0 180.045354 108.271888)">否</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="263.667402" y="124.996297" transform="rotate(-0 263.667402 124.996297)">是</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #5e5e56" x="180.045354" y="149.37425" transform="rotate(-0 180.045354 149.37425)">否</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #8c2f22" x="257.99811" y="165.248266" transform="rotate(-0 257.99811 165.248266)">是</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #5e5e56" x="180.045354" y="191.043541" transform="rotate(-0 180.045354 191.043541)">否</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="229.651654" y="286.004171" transform="rotate(-0 229.651654 286.004171)">所有分支都要能编译运行、可验证；不抄答案、不伪造输出，只做合法的部分分工程。</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #1b1b18" x="8.549291" y="10.476612" transform="rotate(-0 8.549291 10.476612)">图 26-3</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p982c0aa789">
+   <rect x="2.88" y="2.88" width="453.543307" height="300.472441"/>
+  </clipPath>
+ </defs>
+</svg>

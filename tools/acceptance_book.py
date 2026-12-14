@@ -40,7 +40,16 @@ def main():
     manifest = json.loads(body.decode("utf-8"))
     sections = manifest.get("sections", [])
     check("manifest 可访问", st == 200 and isinstance(sections, list), "%d 节" % len(sections))
-    check("目录为 39 节", len(sections) == 39, "实际 %d" % len(sections))
+    for book, title, expected in (("grammar", "从语法到算法", 39), ("lanqiao", "蓝桥", 35)):
+        entries = [s for s in sections if s.get("book") == book]
+        check(title + "目录", len(entries) == expected, "实际 %d 节" % len(entries))
+    check("章节 ID 唯一", len({s["id"] for s in sections}) == len(sections))
+    unreadable = []
+    for section in sections:
+        status, _, content = fetch("/book/" + section["file"])
+        if status != 200 or not content.strip():
+            unreadable.append(section["id"])
+    check("目录中的每节正文都可读取", not unreadable, ", ".join(unreadable))
     check("目录包含 PDF 标记", manifest.get("has_pdf") is True)
     ids = [s.get("id") for s in sections]
     check("章节 id 完整", ids.count("preface") == 1 and all(("ch%02d" % i) in ids for i in range(1, 33))

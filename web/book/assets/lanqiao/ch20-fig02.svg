@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="268" viewBox="0 0 520 268" version="1.1">
+  <defs>
+    <marker id="ar202" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#2f6fed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="520" height="268" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#1b1b18">
+    <text x="20" y="22" font-weight="bold" font-size="12.5">LCS 填表与回溯：末字符相等加 1，不等取左上、正上、正左的较大值</text>
+
+    <!-- 列头 b=ace -->
+    <text x="193" y="52" text-anchor="middle" font-size="10.5" fill="#1d4ed8">a</text>
+    <text x="243" y="52" text-anchor="middle" font-size="10.5" fill="#1d4ed8">c</text>
+    <text x="293" y="52" text-anchor="middle" font-size="10.5" fill="#1d4ed8">e</text>
+    <text x="112" y="52" text-anchor="middle" font-size="9.5" fill="#777777">a＼b</text>
+
+    <!-- 行头 a=abcde -->
+    <g font-size="10.5" text-anchor="end" fill="#1d4ed8">
+      <text x="108" y="102">a</text><text x="108" y="126">b</text><text x="108" y="150">c</text>
+      <text x="108" y="174">d</text><text x="108" y="198">e</text>
+    </g>
+
+    <!-- 表格 6 行 x 4 列，格宽50 高24，原点(118,58) -->
+    <g font-size="9.5" text-anchor="middle">
+      <!-- i=0 -->
+      <rect x="118" y="58" width="50" height="24" fill="#f4f6fb" stroke="#d4dae6"/><text x="143" y="74">0</text>
+      <rect x="168" y="58" width="50" height="24" fill="#f4f6fb" stroke="#d4dae6"/><text x="193" y="74">0</text>
+      <rect x="218" y="58" width="50" height="24" fill="#f4f6fb" stroke="#d4dae6"/><text x="243" y="74">0</text>
+      <rect x="268" y="58" width="50" height="24" fill="#f4f6fb" stroke="#d4dae6"/><text x="293" y="74">0</text>
+      <!-- i=1 -->
+      <rect x="118" y="82" width="50" height="24" fill="#f4f6fb" stroke="#d4dae6"/><text x="143" y="98">0</text>
+      <rect x="168" y="82" width="50" height="24" fill="#eaf3ff" stroke="#2f6fed"/><text x="193" y="98" font-weight="bold" fill="#1d4ed8">1</text>
+      <rect x="218" y="82" width="50" height="24" fill="#ffffff" stroke="#d4dae6"/><text x="243" y="98">1</text>
+      <rect x="268" y="82" width="50" height="24" fill="#ffffff" stroke="#d4dae6"/><text x="293" y="98">1</text>
+      <!-- i=2 -->
+      <rect x="118" y="106" width="50" height="24" fill="#f4f6fb" stroke="#d4dae6"/><text x="143" y="122">0</text>
+      <rect x="168" y="106" width="50" height="24" fill="#ffffff" stroke="#d4dae6"/><text x="193" y="122">1</text>
+      <rect x="218" y="106" width="50" height="24" fill="#ffffff" stroke="#d4dae6"/><text x="243" y="122">1</text>
+      <rect x="268" y="106" width="50" height="24" fill="#ffffff" stroke="#d4dae6"/><text x="293" y="122">1</text>
+      <!-- i=3 -->
+      <rect x="118" y="130" width="50" height="24" fill="#f4f6fb" stroke="#d4dae6"/><text x="143" y="146">0</text>
+      <rect x="168" y="130" width="50" height="24" fill="#ffffff" stroke="#d4dae6"/><text x="193" y="146">1</text>
+      <rect x="218" y="130" width="50" height="24" fill="#eaf3ff" stroke="#2f6fed"/><text x="243" y="146" font-weight="bold" fill="#1d4ed8">2</text>
+      <rect x="268" y="130" width="50" height="24" fill="#ffffff" stroke="#d4dae6"/><text x="293" y="146">2</text>
+      <!-- i=4 -->
+      <rect x="118" y="154" width="50" height="24" fill="#f4f6fb" stroke="#d4dae6"/><text x="143" y="170">0</text>
+      <rect x="168" y="154" width="50" height="24" fill="#ffffff" stroke="#d4dae6"/><text x="193" y="170">1</text>
+      <rect x="218" y="154" width="50" height="24" fill="#ffffff" stroke="#d4dae6"/><text x="243" y="170">2</text>
+      <rect x="268" y="154" width="50" height="24" fill="#ffffff" stroke="#d4dae6"/><text x="293" y="170">2</text>
+      <!-- i=5 -->
+      <rect x="118" y="178" width="50" height="24" fill="#f4f6fb" stroke="#d4dae6"/><text x="143" y="194">0</text>
+      <rect x="168" y="178" width="50" height="24" fill="#ffffff" stroke="#d4dae6"/><text x="193" y="194">1</text>
+      <rect x="218" y="178" width="50" height="24" fill="#ffffff" stroke="#d4dae6"/><text x="243" y="194">2</text>
+      <rect x="268" y="178" width="50" height="24" fill="#eaf3ff" stroke="#2f6fed" stroke-width="1.6"/><text x="293" y="194" font-weight="bold" fill="#1d4ed8">3</text>
+    </g>
+
+    <!-- 回溯箭头 -->
+    <g stroke="#2f6fed" stroke-width="1.4" fill="none" marker-end="url(#ar202)">
+      <line x1="288" y1="188" x2="248" y2="174"/>
+      <line x1="243" y1="164" x2="243" y2="154"/>
+      <line x1="238" y1="140" x2="198" y2="126"/>
+      <line x1="193" y1="116" x2="193" y2="106"/>
+      <line x1="188" y1="92" x2="148" y2="78"/>
+    </g>
+
+    <!-- 右侧说明面板 -->
+    <rect x="340" y="58" width="166" height="150" rx="8" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="352" y="80" font-weight="bold" fill="#1d4ed8">回溯规则</text>
+    <text x="352" y="100" font-size="10">末字符相等：</text>
+    <text x="362" y="116" font-size="10">沿左上 f[i-1][j-1]</text>
+    <text x="352" y="134" font-size="10">不等：取正上、正左</text>
+    <text x="362" y="150" font-size="10">中较大的一侧</text>
+    <text x="352" y="170" font-size="10">回溯收集到 a→c→e</text>
+    <text x="352" y="188" font-size="10" fill="#1d4ed8" font-weight="bold">长度为 3</text>
+    <text x="352" y="202" font-size="9.5" fill="#555555">abcde 与 ace</text>
+
+    <!-- 底部说明 -->
+    <text x="20" y="232" font-size="10.5" fill="#555555">f[i][j] 只依赖左上、正上、正左三格；相等加 1，不等取 max。</text>
+    <text x="20" y="249" font-size="10.5" fill="#555555">从 f[n][m] 沿来源方向走到 f[0][0]，收集到的字符即一条最长公共子序列。</text>
+  </g>
+</svg>

@@ -8,7 +8,7 @@
 'use strict';
 
 const ARENA_KEY = 'oj.arena.v1';
-const ARENA_BASE = { 1: 120, 2: 180, 3: 280, 4: 400, 5: 560 };
+const ARENA_BASE = { 1: 120, 2: 180, 3: 280, 4: 400, 5: 560, 6: 760, 7: 1000 };
 const ARENA_MAX_HISTORY = 18;
 
 const ARENA_MODES = {
@@ -28,8 +28,8 @@ const ARENA_MODES = {
     name: '标准赛',
     duration: 45,
     count: 3,
-    bands: [[1, 2], [2, 3], [4, 5]],
-    difficultyText: '1 – 5 星',
+    bands: [[1, 2], [3, 4], [5, 6]],
+    difficultyText: '1 – 6 星',
     tone: 'blue',
     blurb: '最经典的赛制：一道稳、一道想、一道拼。',
     kicker: 'STANDARD',
@@ -39,8 +39,8 @@ const ARENA_MODES = {
     name: '远征赛',
     duration: 75,
     count: 4,
-    bands: [[1, 2], [2, 3], [3, 4], [4, 5]],
-    difficultyText: '1 – 5 星',
+    bands: [[1, 2], [2, 3], [4, 5], [6, 7]],
+    difficultyText: '1 – 7 星',
     tone: 'violet',
     blurb: '四道题的耐力考验，留给愿意多坐一会儿的人。',
     kicker: 'EXPEDITION',
@@ -151,8 +151,8 @@ function arenaYesterdayKey(ts) {
 }
 
 function arenaDiffStars(diff) {
-  const d = Math.max(1, Math.min(5, Number(diff) || 1));
-  return '★'.repeat(d) + '☆'.repeat(5 - d);
+  const d = Math.max(1, Math.min(7, Number(diff) || 1));
+  return '★'.repeat(d) + '☆'.repeat(7 - d);
 }
 
 function arenaStatusLabel(status, attempts) {
@@ -246,7 +246,7 @@ function arenaPickProblems(mode) {
 }
 
 function arenaMakeEntry(problem, label) {
-  const diff = Math.max(1, Math.min(5, Number(problem.difficulty) || 1));
+  const diff = Math.max(1, Math.min(7, Number(problem.difficulty) || 1));
   return {
     id: problem.id,
     label,

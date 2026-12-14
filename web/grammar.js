@@ -252,114 +252,87 @@ cerr << "l=" << l << " r=" << r
   },
 ];
 
+const GRAMMAR_TRACKS = [
+  { id: 'io', title: '输入与循环', focus: '整行读取、多组数据、循环边界' },
+  { id: 'types', title: '类型与下标', focus: '整数除法、乘法溢出、区间长度' },
+  { id: 'stl', title: 'STL 容器', focus: 'vector、map、stack' },
+  { id: 'alg', title: 'STL 算法', focus: '排序、二分、去重' },
+];
+
 const GRAMMAR_QUIZ = [
-  {
-    q: '#include <bits/stdc++.h> 在竞赛代码里通常意味着什么？',
-    code: `#include <bits/stdc++.h>
-using namespace std;`,
-    options: [
-      '只包含 cin / cout',
-      '把 C++ 标准库的大部分头文件一次性引入',
-      '自动开启 -O2 优化',
-      '把所有 int 自动变成 long long',
-    ],
-    answer: 1,
-    why: '它是竞赛常用的“万能头”，方便但会拉长编译时间；本地 g++ 17 可以直接使用。',
-  },
-  {
-    q: '下面代码读取 `3\\nhello\\n`，变量 s 最可能是什么？',
-    code: `int n;
-string s;
-cin >> n;
-getline(cin, s);`,
-    options: ['"hello"', '空字符串', '"3hello"', '"\\nhello"'],
-    answer: 1,
-    why: '`cin >> n` 把换行留在了缓冲区；`getline` 先读到了这个换行，所以 s 是空串。读整行前要 `cin.ignore()`。',
-  },
-  {
-    q: '这段代码最可能发生什么？',
-    code: `vector<int> v;
-v[0] = 7;`,
-    options: ['正常写入', '越界访问，v 还没有元素', '自动扩容到 1', '编译错误'],
-    answer: 1,
-    why: '空的 vector 没有 `v[0]`；要写入先用 `push_back` 或 `resize` / 构造时给大小。',
-  },
-  {
-    q: '变量 c 的结果为什么可能是错的？',
-    code: `int a = 100000, b = 100000;
-long long c = a * b;`,
-    options: [
-      'long long 不能存 1e10',
-      'a * b 先按 int 计算，溢出后才赋给 c',
-      'int 和 long long 不能相乘',
-      '没有加 using namespace std',
-    ],
-    answer: 1,
-    why: '乘法表达式先按 int 求值，再隐式转换成 long long。写成 `1LL * a * b` 才能先提升类型。',
-  },
-  {
-    q: '`if (a = 3)` 和 `if (a == 3)` 的区别是？',
-    code: `int a = 1;
-if (a = 3) {
-    cout << "yes";
-}`,
-    options: [
-      '完全一样',
-      '前者是赋值，条件永远为真',
-      '前者是相等比较，后者是赋值',
-      '编译一定失败',
-    ],
-    answer: 1,
-    why: '`=` 是赋值，赋值表达式的值就是 3（非零，视为真）。比较要用 `==`。',
-  },
-  {
-    q: 'C++ 中 `cout << (-7 % 3)` 的结果通常是？',
-    code: `cout << (-7 % 3) << '\\n';`,
-    options: ['2', '-1', '1', '0'],
-    answer: 1,
-    why: 'C++11 起整数除法向零截断，余数与被除数同号，所以 `-7 % 3` 是 -1；需要非负余数时要额外调整。',
-  },
-  {
-    q: '这个比较器最大的问题是？',
-    code: `sort(v.begin(), v.end(), [](int a, int b) {
-    return a <= b;
-});`,
-    options: [
-      '不能使用 lambda',
-      '`<=` 把相等元素也当作“小于”，不满足严格弱序',
-      '必须写 a > b',
-      'sort 只能排字符串',
-    ],
-    answer: 1,
-    why: '比较器要对相等元素返回 false。用 `<` 或 `>`，不要在比较器里写 `<=` / `>=`。',
-  },
-  {
-    q: '`while (cin >> n)` 通常在什么情况下结束？',
-    code: `int n;
-while (cin >> n) {
-    cout << n << '\\n';
-}`,
-    options: [
-      'n 等于 0 时',
-      '读到文件结束或输入流进入失败状态',
-      '只循环一次',
-      'n 为负数时',
-    ],
-    answer: 1,
-    why: '`cin >> n` 返回流对象，读取失败（例如 EOF 或类型不匹配）会让条件为 false；不是靠 n == 0 停。',
-  },
+  { id: 'line', track: 'io', topic: 'io-line', kind: 'output',
+    q: '输入两行，第一行是 3，第二行是 hello world。屏幕上实际输出什么？',
+    code: 'int n;\nstring s;\ncin >> n;\ngetline(cin, s);\ncout << "[" << s << "]";',
+    answer: '[]', why: 'cin >> n 读到 3 就停，行尾换行仍在缓冲区。getline 读到这个换行，得到空串。要读下一整行，先用 cin.ignore(numeric_limits<streamsize>::max(), \'\\n\') 跳过第一行剩余内容。' },
+  { id: 'eof', track: 'io', topic: 'io-multitest', kind: 'choice',
+    q: '题目未给组数，每组两个整数，直到文件结束。如果最后只能读到一个整数，哪种循环能保证只处理完整的一组？',
+    code: 'int a, b;\n// 补循环条件\nwhile (/* ? */) {\n    cout << a + b << "\\n";\n}',
+    options: ['!cin.eof()', 'cin >> a', 'cin >> a >> b', 'a && b'],
+    answer: 2, why: '先读 a，再尝试读 b。两个读取都成功，流才为真，循环体才执行。只检查 eof() 或只读 a，都可能处理到半组数据。' },
+  { id: 'loop', track: 'io', topic: 'fl-for', kind: 'output',
+    q: '循环实际打印哪几个数字？数字之间用空格隔开。',
+    code: 'for (int i = 1; i < 4; ++i) {\n    cout << i << " ";\n}',
+    answer: '1 2 3', why: 'i 等于 1、2、3 时条件为真。i 加到 4 时先检查 i < 4，条件失败，所以 4 不会进入循环体。' },
+  { id: 'division', track: 'types', topic: 'ty-cast', kind: 'output',
+    q: 'x 的值是多少？可以输入 2 或 2.0 这样的数值写法。',
+    code: 'double x = 5 / 2;',
+    answer: 2, numeric: true, why: '两个操作数都是 int，先得到整数 2，再转成 double。把表达式写成 5.0 / 2 才会在除法发生时保留小数。' },
+  { id: 'multiply', track: 'types', topic: 'ty-ll', kind: 'choice',
+    q: '在本地 OJ 的 32 位 int 环境下，怎样改写才能在乘法发生前提升类型？',
+    code: 'int a = 100000, b = 100000;\nlong long total = a * b;',
+    options: ['long long total = static_cast<long long>(a * b);', 'long long total = 1LL * a * b;', 'long long total = (a * b) * 1LL;'],
+    answer: 1, why: '1LL * a 先得到 long long，接下来的乘法也按 long long 计算。乘完再转，已经来不及避免 int 溢出。' },
+  { id: 'range', track: 'types', topic: 'ar-1d', kind: 'output',
+    q: '要处理下标 2 到 5，两个端点都算，一共处理几个元素？',
+    code: 'for (int i = 2; i <= 5; ++i) {\n    // 处理 a[i]\n}',
+    answer: '4', why: '实际访问 2、3、4、5。闭区间 [l, r] 有 r - l + 1 项，左闭右开区间 [l, r) 有 r - l 项。' },
+  { id: 'vector', track: 'stl', topic: 'ct-vector', kind: 'choice',
+    q: '怎样在空 vector 的尾部添加一个值为 7 的元素？',
+    code: 'vector<int> v;\n// 补一行',
+    options: ['v.reserve(1); v[0] = 7;', 'v[0] = 7;', 'v.push_back(7);'],
+    answer: 2, why: '空 vector 的 size 是 0。reserve 只预留容量，不创建元素。push_back 把 7 作为新元素加进去，size 才变成 1。' },
+  { id: 'map', track: 'stl', topic: 'ct-map', kind: 'output',
+    q: '最后输出的 size() 是多少？',
+    code: 'map<int, int> cnt;\nint before = cnt[42];\ncout << cnt.size();',
+    answer: '1', why: '对不存在的键使用 [] 会插入这个键，并将 int 值初始化为 0。只想查询键是否存在，用 find 或 count。' },
+  { id: 'stack', track: 'stl', topic: 'ct-stack', kind: 'output',
+    q: '最后一行会打印什么？',
+    code: 'stack<int> s;\ns.push(3);\ns.push(8);\ns.pop();\ncout << s.top();',
+    answer: '3', why: '栈后进先出。8 是最后压入的，所以先被 pop() 移除，3 成为新的栈顶。pop() 本身不返回被移除的值。' },
+  { id: 'sort', track: 'alg', topic: 'al-sort', kind: 'choice',
+    q: '想让 v 按从大到小排列，哪种写法对？',
+    code: 'vector<int> v = {4, 1, 3};',
+    options: ['sort(v.begin(), v.end());', 'sort(v.rbegin(), v.rend());', 'reverse(v.begin(), v.end());'],
+    answer: 1, why: 'sort 默认在给定的迭代器方向上升序。反向迭代器从尾走向头，因此从 v 的头部看是降序。reverse 只反转原顺序。' },
+  { id: 'bound', track: 'alg', topic: 'al-bound', kind: 'output',
+    q: '最后输出的零基下标是多少？',
+    code: 'vector<int> v = {1, 3, 3, 5};\nauto it = lower_bound(v.begin(), v.end(), 3);\ncout << it - v.begin();',
+    answer: '1', why: 'lower_bound 找第一个大于等于目标的位置。下标 1 是第一个 3；若用 upper_bound，会找第一个严格大于 3 的值，下标为 3。' },
+  { id: 'unique', track: 'alg', topic: 'al-unique', kind: 'output',
+    q: '下面代码最后输出的 v.size() 是多少？',
+    code: 'vector<int> v = {1, 1, 2, 2};\nauto last = unique(v.begin(), v.end());\ncout << v.size();',
+    answer: '4', why: 'unique 把相邻重复项压到逻辑末尾之后，并返回新逻辑结尾。它不改变容器 size。再执行 v.erase(last, v.end()) 才会实际缩短容器。' },
 ];
 
 let grammar = null;
+let grammarLib = null;
 let grammarState = {
+  view: 'practice',
+  track: 'io',
   symptom: 'ce',
   card: 'starter',
+  libCat: 'io',
+  libTopic: null,
+  libQuery: '',
+  libRun: {},
+  libSearchFocus: null,
   quiz: null,
   quizIndex: 0,
   quizSelected: -1,
+  quizInput: '',
+  quizReview: false,
   quizDone: false,
   quizResult: [],
-  setCounted: false,
   scannedCode: null,
   diagnostics: [],
   focusLine: null,
@@ -391,11 +364,17 @@ function grammarLoad() {
     copies: 0,
     drills: { answered: 0, correct: 0, sets: 0, best: 0, streak: 0, lastDate: '' },
     daily: { date: '', answered: 0, correct: 0 },
+    learned: {},
+    practice: {},
+    lib: { cat: '', topic: '' },
   };
   if (!saved || typeof saved !== 'object') return base;
   const result = Object.assign(base, saved);
   result.drills = Object.assign(base.drills, saved.drills || {});
   result.daily = Object.assign(base.daily, saved.daily || {});
+  result.learned = Object.assign({}, saved.learned || {});
+  result.practice = Object.assign({}, saved.practice || {});
+  result.lib = Object.assign({ cat: '', topic: '' }, saved.lib || {});
   return result;
 }
 
@@ -639,54 +618,19 @@ function grammarDiagnosticsHtml(diagnostics) {
 }
 
 function grammarHeroHtml() {
-  const problem = grammarCurrentProblem();
-  const stats = grammar || grammarLoad();
   const today = grammarTodayStats();
-  const todayCount = today.answered || 0;
-  const meter = Math.min(100, Math.round((todayCount / 3) * 100));
-  const meterText = todayCount ? todayCount + '/3' : '0/3';
-  return `
-    <section class="grammar-hero">
-      <div class="grammar-hero-copy">
-        <div class="grammar-kicker">SYNTAX SERVICE STATION · 98# · C++17</div>
-        <h1>语法<em>加油站</em></h1>
-        <p>把卡住你的语法，拆成可以马上用的一块知识。先体检代码，再对症下药；不用离开题库。</p>
-        <div class="grammar-hero-actions">
-          <button class="grammar-btn primary" type="button" data-g-scan>体检当前代码</button>
-          <button class="grammar-btn ghost" type="button" data-g-scroll-cards>翻开语法货架</button>
-          <button class="grammar-btn" type="button" data-g-new-quiz>5 分钟小练习</button>
-        </div>
-        <div class="grammar-current-pill">
-          <span>CURRENT PROBLEM</span>
-          <b>${problem ? grammarEsc((problem.label ? problem.label + ' · ' : '') + (problem.title || problem.id)) : '自由练习 · 还没有选题'}</b>
-          ${problem ? '<button type="button" data-g-open-problem>回到题目</button>' : ''}
-        </div>
-        <div class="grammar-hero-meta">
-          <span><b>${stats.scans || 0}</b> 次体检</span>
-          <span><b>${stats.drills.answered || 0}</b> 题已练</span>
-          <span><b>${stats.drills.correct || 0}</b> 题答对</span>
-          <span><b>${stats.copies || 0}</b> 个片段复制</span>
-        </div>
-      </div>
-      <aside class="grammar-pass" aria-label="今日加注">
-        <div class="grammar-pass-top">
-          <span class="grammar-pass-label">DAILY FUEL · 今日加注</span>
-          <span class="grammar-pass-mark">+</span>
-        </div>
-        <div class="grammar-meter" style="--meter:${meter}%">
-          <div class="grammar-meter-inner"><b>${meterText}</b><small>语法值</small></div>
-        </div>
-        <div class="grammar-pass-foot">
-          <div class="grammar-pass-stat"><span>连续答题</span><b>${stats.drills.streak || 0} DAY</b></div>
-          <div class="grammar-pass-stat"><span>最佳小练</span><b>${stats.drills.best || 0} / 5</b></div>
-        </div>
-      </aside>
-    </section>`;
+  const pending = GRAMMAR_QUIZ.filter((q) => grammar.practice[q.id] === 'retry').length;
+  const views = [['practice','专项训练'], ['manual','语法手册'], ['diagnose','代码排错']];
+  return `<div class="g-study-head">
+    <div><h1>语法加油站</h1><p>C++17 · 读代码、写输出、查易错点</p></div>
+    <div class="g-study-metrics"><span>今日答对 <b>${today.correct} / ${today.answered}</b></span><span>待复练 <b>${pending}</b></span></div>
+  </div>
+  <nav class="g-study-nav" aria-label="语法加油站">${views.map(([id,label]) =>
+    `<button type="button" data-g-view="${id}" aria-pressed="${grammarState.view === id}">${label}</button>`).join('')}</nav>`;
 }
 
 function grammarScanHtml() {
   const code = grammarCurrentCode();
-  const diagnostics = grammarState.diagnostics;
   const codeHash = code;
   if (grammarState.scannedCode !== codeHash) {
     grammarState.scannedCode = codeHash;
@@ -695,18 +639,18 @@ function grammarScanHtml() {
   const issueCount = grammarState.diagnostics.length;
   const errorCount = grammarState.diagnostics.filter((d) => d.severity === 'error').length;
   const statusClass = !code.trim() ? '' : (errorCount ? 'error' : (issueCount ? 'warn' : ''));
-  const statusText = !code.trim() ? '待检测' : (errorCount ? `${errorCount} 个错误` : (issueCount ? `${issueCount} 条提示` : '通过'));
+  const statusText = !code.trim() ? '待检测' : (errorCount ? `${errorCount} 个错误` : (issueCount ? `${issueCount} 条提示` : '未发现常见问题'));
   return `
     <section class="grammar-scan" id="grammarScanner">
       <header class="grammar-scan-head">
-        <div class="grammar-scan-title"><i></i>CAR CHECK · 当前代码体检</div>
+        <div class="grammar-scan-title"><i></i>当前代码体检</div>
         <span class="grammar-scan-status ${statusClass}">${statusText}</span>
         <button class="grammar-btn subtle" type="button" data-g-scan>重新扫描</button>
       </header>
       <div class="grammar-scan-grid">
         <div class="grammar-codebox" aria-label="当前编辑器代码">${grammarCodePreview(code, grammarState.diagnostics)}</div>
         <div class="grammar-diags">
-          <div class="grammar-diags-head"><span>LOCAL HEURISTICS</span><b>${issueCount ? issueCount + ' 条结果' : '0 条结果'}</b></div>
+          <div class="grammar-diags-head"><span>静态检查线索</span><b>${issueCount ? issueCount + ' 条结果' : '0 条结果'}</b></div>
           ${grammarDiagnosticsHtml(grammarState.diagnostics)}
           ${code.trim() ? `<div class="grammar-diags-foot"><button class="grammar-btn subtle" type="button" data-g-ask>把体检结果交给 AI</button></div>` : ''}
         </div>
@@ -760,47 +704,309 @@ function grammarCardsHtml() {
     </section>`;
 }
 
-function grammarQuizHtml() {
-  if (!grammarState.quiz) grammarNewQuiz();
-  const quiz = grammarState.quiz || [];
-  const index = grammarState.quizIndex || 0;
-  const q = quiz[index];
-  const selected = grammarState.quizSelected;
-  const done = grammarState.quizDone;
-  const result = grammarState.quizResult || [];
-  const correctCount = result.filter(Boolean).length;
-  const dots = quiz.map((_, i) => {
-    const answered = i < result.length;
-    return `<i class="${answered ? 'on' : ''} ${i === index && !done ? 'now' : ''}"></i>`;
+/* ---------------- 语法手册（全常用语法讲解） ---------------- */
+
+function grammarLoadLib() {
+  fetch('/static/grammar_lib.json?v=20261119g3')
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+    .then((data) => {
+      grammarLib = data;
+      const ids = new Set((data.topics || []).map((t) => t.id));
+      const cats = new Set((data.categories || []).map((c) => c.id));
+      if (grammar && grammar.lib) {
+        if (cats.has(grammar.lib.cat)) grammarState.libCat = grammar.lib.cat;
+        if (ids.has(grammar.lib.topic)) grammarState.libTopic = grammar.lib.topic;
+      }
+      if (!grammarState.libTopic && data.topics && data.topics.length) grammarState.libTopic = data.topics[0].id;
+      grammarRender();
+    })
+    .catch(() => {
+      grammarLib = { categories: [], topics: [], error: true };
+      grammarRender();
+    });
+}
+
+function grammarLibAll() {
+  return (grammarLib && grammarLib.topics) || [];
+}
+
+function grammarLibFiltered() {
+  const q = grammarState.libQuery.trim().toLowerCase();
+  return grammarLibAll().filter((t) => {
+    if (!q && t.cat !== grammarState.libCat) return false;
+    if (!q) return true;
+    const hay = (t.title + ' ' + t.summary + ' ' + t.id + ' ' + (t.points || []).join(' ')).toLowerCase();
+    return hay.includes(q);
+  });
+}
+
+function grammarLibCurrent() {
+  const list = grammarLibFiltered();
+  const found = list.find((t) => t.id === grammarState.libTopic);
+  return found || list[0] || null;
+}
+
+function grammarLearnedCount() {
+  if (!grammar || !grammar.learned) return 0;
+  const ids = new Set(grammarLibAll().map((t) => t.id));
+  return Object.keys(grammar.learned).filter((id) => ids.has(id)).length;
+}
+
+function grammarInline(text) {
+  return grammarEsc(text).replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+
+/* 轻量 C++ 高亮：注释 / 字符串 / 预处理 / 数字 / 关键字 / 类型与库名字 */
+const GRAMMAR_HL_RE = /(\/\/[^\n]*|\/\*[^\n]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(#\s*[a-z_]+)|(\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(?:LL|ll|ULL|ull|f|F)?\b)|(\b(?:if|else|for|while|do|switch|case|default|break|continue|return|struct|class|template|typename|namespace|using|typedef|const|constexpr|static|inline|auto|decltype|sizeof|operator|new|delete|try|catch|throw|public|private|protected|virtual|override|explicit|friend|enum|union|extern|goto|signed|unsigned|true|false|nullptr|this|and|or|not)\b)|(\b(?:int|long|short|char|bool|void|double|float|wchar_t|char16_t|char32_t|size_t|streamsize|vector|string|map|set|multiset|multimap|unordered_map|unordered_set|pair|tuple|stack|queue|deque|priority_queue|bitset|array|list|function|initializer_list|numeric_limits|mt19937|mt19937_64|random_device|uniform_int_distribution|chrono|steady_clock|system_clock|milliseconds|microseconds|duration_cast|__int128|cout|cin|cerr|endl|ios|sort|stable_sort|lower_bound|upper_bound|binary_search|unique|reverse|rotate|next_permutation|prev_permutation|min|max|min_element|max_element|minmax_element|accumulate|count|count_if|fill|fill_n|swap|move|make_pair|make_tuple|tie|get|begin|end|rbegin|rend|push_back|pop_back|emplace_back|push_front|pop_front|insert|erase|find|size|empty|clear|resize|reserve|capacity|back|front|top|push|pop|substr|npos|to_string|stoi|stoll|stod|strlen|strcpy|memcpy|memset|printf|scanf|sprintf|sscanf|snprintf|getchar|putchar|getline|ignore|fixed|setprecision|boolalpha|setw|setfill|left|right|scientific|abs|fabs|sqrt|pow|ceil|floor|round|llround|log|log2|log10|exp|sin|cos|tan|atan2|gcd|lcm|__gcd|__builtin_popcount|__builtin_popcountll|__builtin_ctz|__builtin_clz|assert|freopen|exit|isdigit|isalpha|isalnum|isspace|tolower|toupper|multiplies|greater|less|shuffle|ignore)\b)/g;
+
+function grammarHighlightLine(line) {
+  let out = '';
+  let last = 0;
+  let m;
+  GRAMMAR_HL_RE.lastIndex = 0;
+  while ((m = GRAMMAR_HL_RE.exec(line)) !== null) {
+    out += grammarEsc(line.slice(last, m.index));
+    const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'p' : m[4] ? 'n' : m[5] ? 'k' : 't';
+    out += '<span class="tk-' + cls + '">' + grammarEsc(m[0]) + '</span>';
+    last = m.index + m[0].length;
+  }
+  out += grammarEsc(line.slice(last));
+  return out || ' ';
+}
+
+function grammarCodeLines(code) {
+  return code.split('\n').map((ln, i) =>
+    `<div class="gml-cl"><span class="gml-ln">${i + 1}</span><span class="gml-lc">${grammarHighlightLine(ln)}</span></div>`
+  ).join('');
+}
+
+function grammarMark(text, q) {
+  const safe = grammarEsc(text);
+  if (!q) return safe;
+  const eq = grammarEsc(q);
+  const idx = safe.toLowerCase().indexOf(eq.toLowerCase());
+  if (idx < 0) return safe;
+  return safe.slice(0, idx) + '<mark>' + safe.slice(idx, idx + eq.length) + '</mark>' + safe.slice(idx + eq.length);
+}
+
+function grammarNormOut(s) {
+  return String(s == null ? '' : s).replace(/\r\n/g, '\n').split('\n').map((l) => l.replace(/\s+$/, '')).join('\n').replace(/^\n+|\n+$/g, '');
+}
+
+function grammarManualHtml() {
+  if (!grammarLib) {
+    return `<section class="grammar-panel" id="grammarManual"><div class="grammar-panel-head"><div><span class="grammar-section-num">03 · MANUAL</span><h3>语法手册</h3></div><span class="grammar-label">LOADING…</span></div><p class="grammar-triage-lead">正在加载手册内容…</p></section>`;
+  }
+  if (grammarLib.error || !grammarLibAll().length) {
+    return `<section class="grammar-panel" id="grammarManual"><div class="grammar-panel-head"><div><span class="grammar-section-num">03 · MANUAL</span><h3>语法手册</h3></div><span class="grammar-label">OFFLINE</span></div><p class="grammar-triage-lead">手册数据没有加载成功，刷新页面重试；体检与急救卡不受影响。</p></section>`;
+  }
+  const cats = grammarLib.categories || [];
+  const all = grammarLibAll();
+  const list = grammarLibFiltered();
+  const cur = grammarLibCurrent();
+  const learned = grammar.learned || {};
+  const searching = !!grammarState.libQuery.trim();
+  const rail = cats.map((c) => {
+    const ts = all.filter((t) => t.cat === c.id);
+    const done = ts.filter((t) => learned[t.id]).length;
+    const on = !searching && grammarState.libCat === c.id;
+    return `<button class="gml-cat ${on ? 'on' : ''}" type="button" data-g-lib-cat="${c.id}" title="${grammarEsc(c.desc)}">
+      <span class="gml-cat-en">${grammarEsc(c.en)}</span><b>${grammarEsc(c.name)}</b>
+      <span class="gml-cat-cnt">${done}/${ts.length}</span>
+      <span class="gml-cat-bar"><i style="width:${ts.length ? Math.round((done / ts.length) * 100) : 0}%"></i></span></button>`;
   }).join('');
-  let body = '';
-  if (done) {
-    const message = correctCount >= 5 ? '语法值拉满，今天可以下班。' : (correctCount >= 4 ? '很稳，只差一个边角。' : (correctCount >= 3 ? '基础在线，错题值得再看一眼。' : '别急，把这几张卡翻回来看一遍。'));
-    body = `<div class="grammar-quiz-complete"><div class="grammar-quiz-complete-mark">${correctCount >= 4 ? '✦' : '◷'}</div><h4>${correctCount} / ${quiz.length} 答对</h4><p>${message}<br>本轮记录已留在本机，下一组会换题。</p><button class="grammar-btn primary" type="button" data-g-new-quiz>再来一组</button><button class="grammar-btn ghost" type="button" data-g-scroll-cards>翻语法货架</button></div>`;
-  } else if (q) {
-    const feedback = selected >= 0 ? `<div class="grammar-quiz-feedback ${selected === q.answer ? '' : 'wrong'}"><b>${selected === q.answer ? '✓ 正确' : '× 再看一眼'}</b><span>${grammarEsc(q.why)}</span></div>` : '';
-    body = `
-      <div class="grammar-quiz-kicker">QUESTION <b>${String(index + 1).padStart(2, '0')}</b> / ${String(quiz.length).padStart(2, '0')} · 本地题库</div>
-      <div class="grammar-quiz-q">${grammarEsc(q.q)}</div>
-      ${q.code ? `<pre class="grammar-quiz-code">${grammarEsc(q.code)}</pre>` : ''}
-      <div class="grammar-options">
-        ${q.options.map((opt, i) => {
-          let cls = '';
-          if (selected >= 0) {
-            if (i === q.answer) cls = 'correct';
-            else if (i === selected) cls = 'wrong';
-          }
-          return `<button class="grammar-option ${cls}" type="button" data-g-answer="${i}" ${selected >= 0 ? 'disabled' : ''}><b>${String.fromCharCode(65 + i)}</b><span>${grammarEsc(opt)}</span></button>`;
-        }).join('')}
-      </div>
-      ${feedback}
-      <div class="grammar-quiz-foot"><span class="grammar-quiz-hint">${selected >= 0 ? '看完解析再进入下一题' : '选一个答案，答错也会告诉你为什么'}</span><button class="grammar-btn primary" type="button" data-g-next ${selected < 0 ? 'disabled' : ''}>${index >= quiz.length - 1 ? '看本轮结果' : '下一题'} →</button></div>`;
+  const items = list.map((t, i) => {
+    const on = cur && cur.id === t.id;
+    const lv = t.level || 1;
+    const catTag = searching ? `<span class="gml-item-cat">${grammarEsc((cats.find((c) => c.id === t.cat) || {}).en || t.cat)}</span>` : '';
+    return `<button class="gml-item ${on ? 'on' : ''} ${learned[t.id] ? 'done' : ''}" type="button" data-g-lib-topic="${t.id}" style="--i:${Math.min(i, 12)}">
+      <span class="gml-lv lv${lv}">${lv}</span><span class="gml-item-t">${grammarMark(t.title, grammarState.libQuery.trim())}</span>
+      ${catTag}<span class="gml-item-mark">${learned[t.id] ? '✓' : ''}</span></button>`;
+  }).join('') || '<div class="gml-empty">没有匹配的讲次，换个关键词试试。</div>';
+  let detail = '<div class="gml-empty">这一类还没有讲次。</div>';
+  if (cur) {
+    const run = grammarState.libRun[cur.id];
+    const lvName = { 1: '入门', 2: '进阶', 3: '高手' }[cur.level || 1];
+    let runBox = '';
+    if (run && run.status === 'running') {
+      runBox = '<div class="gml-run running"><b>COMPILING…</b><span>本机 g++17 正在编译并运行示例</span></div>';
+    } else if (run && run.status === 'ok') {
+      runBox = `<div class="gml-run ok"><b>✓ 输出与期望一致${run.time != null ? ` · ${run.time} ms` : ''}</b><pre>${grammarEsc(run.actual)}</pre></div>`;
+    } else if (run && run.status === 'bad') {
+      runBox = `<div class="gml-run bad"><b>× ${grammarEsc(run.verdict || '输出不一致')}</b><span>实际输出</span><pre>${grammarEsc(run.actual || '(空)')}</pre><span>期望输出</span><pre>${grammarEsc(cur.output)}</pre>${run.stderr ? `<span>stderr</span><pre>${grammarEsc(run.stderr)}</pre>` : ''}</div>`;
+    } else if (run && run.status === 'err') {
+      runBox = `<div class="gml-run bad"><b>× 运行请求失败</b><pre>${grammarEsc(run.actual)}</pre></div>`;
+    }
+    detail = `
+      <div class="gml-detail">
+        <div class="gml-detail-head">
+          <span class="gml-lv lv${cur.level || 1}">${cur.level || 1}</span>
+          <div><h4 id="grammarLectureTitle" tabindex="-1">${grammarEsc(cur.title)}</h4><span class="gml-detail-sub">${grammarEsc(lvName)} · ${grammarEsc(cur.id)}</span></div>
+          <button class="gml-learn ${learned[cur.id] ? 'on' : ''}" type="button" data-g-lib-learn="${cur.id}">${learned[cur.id] ? '✓ 已学' : '标记已学'}</button>
+        </div>
+        <p class="gml-summary">${grammarEsc(cur.summary)}</p>
+        <ul class="gml-points">${(cur.points || []).map((p) => `<li>${grammarInline(p)}</li>`).join('')}</ul>
+        <div class="gml-code">
+          <div class="gml-code-head"><span>RUNNABLE EXAMPLE · C++17</span>
+            <span class="gml-code-actions">
+              <button class="grammar-btn subtle" type="button" data-g-lib-run="${cur.id}" ${run?.status === 'running' ? 'disabled' : ''}>运行示例</button>
+              <button class="grammar-btn subtle" type="button" data-g-lib-copy="${cur.id}">复制</button>
+            </span>
+          </div>
+          <div class="gml-code-pre">${grammarCodeLines(cur.code)}</div>
+          ${cur.input ? `<div class="gml-io"><span>stdin</span><pre>${grammarEsc(cur.input)}</pre></div>` : ''}
+          <div class="gml-io"><span>期望 stdout</span><pre>${grammarEsc(cur.output)}</pre></div>
+          ${runBox}
+        </div>
+        <div class="gml-pits"><span class="gml-pits-title">PITFALLS · 易坑</span><ul>${(cur.pitfalls || []).map((p) => `<li>${grammarInline(p)}</li>`).join('')}</ul></div>
+        <div class="gml-actions">
+          <button class="grammar-card-book" type="button" data-g-book="${cur.book}" data-g-book-label="${grammarEsc(cur.bookLabel || '')}">去原书 · ${grammarEsc(cur.bookLabel || cur.book)}</button>
+          <button class="grammar-btn subtle" type="button" data-g-lib-insert="${cur.id}">放入编辑器</button>
+          <button class="grammar-btn subtle" type="button" data-g-lib-ask="${cur.id}">请 AI 讲这一讲</button>
+          <button class="grammar-btn primary" type="button" data-g-lib-next="${cur.id}">下一讲 →</button>
+        </div>
+      </div>`;
   }
   return `
-    <section class="grammar-drill" id="grammarDrill">
-      <aside class="grammar-drill-side"><span class="grammar-label">5 MIN DRILL</span><h3>小练习</h3><p>不用等一整道题。<br>一次只修一个语法点。</p><div class="grammar-drill-score"><b>${correctCount}</b><span>/ ${quiz.length || 5}</span></div><div class="grammar-progress-dots">${dots}</div></aside>
-      <div class="grammar-drill-main">${body}</div>
+    <section class="grammar-panel" id="grammarManual">
+      <div class="grammar-panel-head"><div><span class="grammar-section-num">03 · MANUAL</span><h3>语法手册 · 常用语法全讲解</h3></div><span class="grammar-label">${all.length} LECTURES · ${grammarLearnedCount()} LEARNED</span></div>
+      <div class="gml-layout">
+        <aside class="gml-rail">${rail}</aside>
+        <div class="gml-main">
+          <div class="gml-listhead">
+            <input id="grammarLibSearch" class="gml-search" type="search" placeholder="搜索语法：lower_bound / 引用 / 取模 / lambda…（按 / 聚焦，Enter 打开首条，Esc 清空）" value="${grammarEsc(grammarState.libQuery)}" autocomplete="off">
+            <span class="gml-listcnt">${searching ? '全站搜索 · ' + list.length + ' 讲' : (cats.find((c) => c.id === grammarState.libCat) || {}).name + ' · ' + list.length + ' 讲'}</span>
+          </div>
+          <div class="gml-list">${items}</div>
+          ${detail}
+        </div>
+      </div>
     </section>`;
+}
+
+function grammarLibRun(id) {
+  const t = grammarLibAll().find((x) => x.id === id);
+  if (!t || grammarState.libRun[id]?.status === 'running') return;
+  grammarState.libRun[id] = { status: 'running' };
+  grammarRender();
+  fetch('/api/selfrun', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code: t.code, input: t.input || '' }),
+  })
+    .then((r) => r.json())
+    .then((res) => {
+      const c = (res.cases || [])[0] || {};
+      const ok = res.verdict === 'OK' && grammarNormOut(c.actual) === grammarNormOut(t.output);
+      grammarState.libRun[id] = { status: ok ? 'ok' : 'bad', verdict: res.verdict || res.error || 'WA', actual: c.actual || res.message || res.error || '', stderr: c.stderr || '', time: c.time != null ? Math.round(c.time) : null };
+      grammarRender();
+    })
+    .catch((e) => {
+      grammarState.libRun[id] = { status: 'err', actual: String(e && e.message ? e.message : e) };
+      grammarRender();
+    });
+}
+
+function grammarLibInsert(id) {
+  const t = grammarLibAll().find((x) => x.id === id);
+  if (!t) return;
+  const draft = grammarCurrentCode();
+  if (draft.trim() && draft !== TEMPLATE && draft !== t.code && !confirm('用手册示例替换当前编辑器草稿？')) return;
+  if (typeof editorSetValue === 'function') editorSetValue(t.code, 0, 0);
+  else {
+    const ed = document.getElementById('code');
+    if (ed) ed.value = t.code;
+  }
+  if (typeof setView === 'function') setView('oj');
+  grammarToast('示例已放入编辑器 · ' + t.title);
+}
+
+function grammarLibLearn(id) {
+  if (!grammar) return;
+  if (!grammar.learned) grammar.learned = {};
+  if (grammar.learned[id]) delete grammar.learned[id];
+  else grammar.learned[id] = grammarToday();
+  grammarSave();
+  grammarRender();
+  grammarToast(grammar.learned[id] ? '已标记学会：' + id : '已取消标记：' + id);
+}
+
+function grammarLibRemember() {
+  if (!grammar) return;
+  grammar.lib = { cat: grammarState.libCat, topic: grammarState.libTopic || '' };
+  grammarSave();
+}
+
+function grammarLibNext(id) {
+  const list = grammarLibFiltered();
+  if (!list.length) return;
+  const idx = Math.max(0, list.findIndex((t) => t.id === id));
+  const learned = (grammar && grammar.learned) || {};
+  const order = list.slice(idx + 1).concat(list.slice(0, idx + 1));
+  const pick = order.find((t) => !learned[t.id]) || order[0];
+  grammarState.libTopic = pick.id;
+  if (!grammarState.libQuery.trim()) grammarState.libCat = pick.cat;
+  grammarLibRemember();
+  grammarRender();
+  grammarScrollTo('.gml-detail');
+  grammarToast('下一讲 · ' + pick.title);
+}
+
+function grammarLibAsk(id) {
+  const t = grammarLibAll().find((x) => x.id === id);
+  if (!t) return;
+  grammarAskAI(`你是我的 C++ 语法教练。请讲清楚语法手册这一讲：「${t.title}」。\n\n讲解要点：\n${(t.points || []).join('\n')}\n\n示例代码：\n\`\`\`cpp\n${t.code}\n\`\`\`\n\n易坑：\n${(t.pitfalls || []).join('\n')}\n\n请先用一个生活化比喻讲它解决什么问题，再逐行点出示例里最关键的 2～3 行，最后给一个 2 分钟能做完的小练习（不要直接给答案）。不要重写我当前的题目代码。`);
+}
+
+function grammarPracticeHtml() {
+  const gs = grammarState;
+  const tracks = GRAMMAR_TRACKS.map((track) => {
+    const questions = GRAMMAR_QUIZ.filter((q) => q.track === track.id);
+    const passed = questions.filter((q) => grammar.practice[q.id] === 'passed').length;
+    return `<button type="button" class="g-study-track" data-g-track="${track.id}" aria-pressed="${!gs.quizReview && gs.track === track.id}">
+      <strong>${track.title}</strong><span>${track.focus}</span><small>${passed} / ${questions.length} 已答对</small>
+    </button>`;
+  }).join('');
+  const retry = GRAMMAR_QUIZ.filter((q) => grammar.practice[q.id] === 'retry').length;
+  const q = gs.quiz[gs.quizIndex];
+  const answered = gs.quizIndex < gs.quizResult.length;
+  const trackTitle = gs.quizReview ? '错题复练' : GRAMMAR_TRACKS.find((t) => t.id === gs.track).title;
+  let body;
+  if (gs.quizDone) {
+    const missed = gs.quiz.filter((_, i) => gs.quizResult[i] === false);
+    body = `<h3 tabindex="-1" id="grammarQuestion">本轮答对 ${gs.quiz.length - missed.length} / ${gs.quiz.length} 题</h3>
+      ${missed.length ? `<ul class="g-study-missed">${missed.map((item) => `<li>${grammarEsc(item.q)} ${grammarLessonLink(item)}</li>`).join('')}</ul>
+        <button class="grammar-btn primary" type="button" data-g-round-review>重练本轮错题</button>` : '<p>本轮全部答对，可以换一个专题。</p>'}
+      <button class="grammar-btn subtle" type="button" data-g-track="${gs.track}">重练当前专题</button>`;
+  } else {
+    const correct = gs.quizResult[gs.quizIndex];
+    body = `<div class="g-study-kicker"><span>${trackTitle}</span><span>第 ${gs.quizIndex + 1} / ${gs.quiz.length} 题</span></div>
+      <h3 id="grammarQuestion" tabindex="-1">${grammarEsc(q.q)}</h3>
+      <pre class="grammar-quiz-code">${grammarEsc(q.code)}</pre>
+      <form id="grammarAnswerForm">
+        ${q.kind === 'choice' ? `<fieldset ${answered ? 'disabled' : ''}><legend>选一个答案</legend>
+          ${q.options.map((option, i) => `<label class="g-study-choice ${answered && i === q.answer ? 'correct' : answered && i === gs.quizSelected ? 'incorrect' : ''}">
+            <input type="radio" name="answer" value="${i}" ${i === gs.quizSelected ? 'checked' : ''}><code>${grammarEsc(option)}</code></label>`).join('')}
+          </fieldset>` : `<label class="g-study-output">你的答案<textarea name="answer" rows="2" spellcheck="false" ${answered ? 'readonly' : ''}>${grammarEsc(gs.quizInput)}</textarea></label>`}
+        ${answered ? '' : '<button class="grammar-btn primary" type="submit">检查答案</button>'}
+      </form>
+      ${answered ? `<div class="g-study-feedback ${correct ? 'correct' : 'incorrect'}" id="grammarFeedback" tabindex="-1">
+        <strong>${correct ? '答对了' : '正确答案'}${correct ? '' : ' · ' + grammarEsc(q.kind === 'choice' ? q.options[q.answer] : q.answer)}</strong>
+        <p>${grammarEsc(q.why)}</p>
+        ${grammarLessonLink(q)}
+        </div><button class="grammar-btn primary" type="button" data-g-next>${gs.quizIndex + 1 < gs.quiz.length ? '下一题' : '看本轮结果'}</button>` : ''}`;
+  }
+  return `<div class="g-study-layout">
+    <aside class="g-study-sidebar"><h2>训练专题</h2>${tracks}
+      <button class="grammar-btn ghost" type="button" data-g-review ${retry ? '' : 'disabled'}>复练错题（${retry}）</button>
+    </aside>
+    <section class="grammar-panel g-study-lesson" id="grammarDrill">${body}</section>
+  </div>`;
+}
+
+function grammarLessonLink(question) {
+  const topic = grammarLibAll().find((item) => item.id === question.topic);
+  return topic ? `<button class="grammar-btn subtle" type="button" data-g-lesson="${topic.id}">补这一讲 · ${grammarEsc(topic.title)}</button>` : '';
 }
 
 function grammarRender() {
@@ -809,56 +1015,64 @@ function grammarRender() {
   if (!grammar) grammar = grammarLoad();
   if (!grammarState.quiz) grammarNewQuiz();
   const keep = ws.scrollTop;
-  ws.innerHTML = `<div class="grammar-shell">
-    ${grammarHeroHtml()}
-    <div class="grammar-section-head"><div class="grammar-section-head-copy"><span class="grammar-section-num">00 · DIAGNOSTIC BAY</span><h2>先给代码做个体检</h2><p>只在本机做静态检查，不会上传代码；点结果可直接跳回编辑器对应行。</p></div><span class="grammar-head-note">LOCAL ONLY · NO API KEY NEEDED</span></div>
-    ${grammarScanHtml()}
-    <div class="grammar-columns">${grammarSymptomHtml()}${grammarCardsHtml()}</div>
-    ${grammarQuizHtml()}
-    <div class="grammar-footnote"><span>本地 OJ · 从语法到算法</span><i class="dot"></i><span>语法加油站不生成新题、不修改题库</span><i class="dot"></i><span>记录保存在 <b>localStorage['oj.grammar.v1']</b></span></div>
-  </div>`;
+  const content = {
+    practice: grammarPracticeHtml,
+    manual: grammarManualHtml,
+    diagnose: () => grammarScanHtml() + `<div class="grammar-columns">${grammarSymptomHtml()}${grammarCardsHtml()}</div>`,
+  };
+  ws.innerHTML = `<div class="grammar-shell">${grammarHeroHtml()}${content[grammarState.view]()}</div>`;
   ws.scrollTop = keep;
+  if (grammarState.libSearchFocus) {
+    const box = document.getElementById('grammarLibSearch');
+    if (box) {
+      box.focus({ preventScroll: true });
+      box.setSelectionRange(...grammarState.libSearchFocus);
+    }
+    grammarState.libSearchFocus = null;
+  }
 }
 
-/* ---------------- 小练习 ---------------- */
-
-function grammarNewQuiz() {
-  const pool = GRAMMAR_QUIZ.slice().sort(() => Math.random() - 0.5).slice(0, 5);
-  grammarState.quiz = pool;
-  grammarState.quizIndex = 0;
-  grammarState.quizSelected = -1;
-  grammarState.quizDone = false;
-  grammarState.quizResult = [];
-  grammarState.setCounted = false;
+function grammarNewQuiz(questions = GRAMMAR_QUIZ.filter((q) => q.track === grammarState.track), review = false) {
+  if (!questions.length) return;
+  Object.assign(grammarState, {
+    quiz: questions, quizIndex: 0, quizSelected: -1, quizInput: '',
+    quizDone: false, quizResult: [], quizReview: review,
+  });
 }
 
-function grammarAnswer(option) {
-  if (!grammarState.quiz || grammarState.quizSelected >= 0 || grammarState.quizDone) return;
-  const q = grammarState.quiz[grammarState.quizIndex];
-  if (!q) return;
-  grammarState.quizSelected = option;
-  const correct = option === q.answer;
-  grammarState.quizResult.push(correct);
+function grammarAnswer(value) {
+  const gs = grammarState;
+  if (gs.quizDone || gs.quizIndex < gs.quizResult.length) return;
+  const q = gs.quiz[gs.quizIndex];
+  const raw = String(value ?? '').trim();
+  if (!raw) { grammarToast(q.kind === 'choice' ? '先选一个答案' : '先写下你的答案'); return; }
+  gs.quizSelected = q.kind === 'choice' ? Number(raw) : -1;
+  gs.quizInput = raw;
+  const correct = q.kind === 'choice' ? gs.quizSelected === q.answer
+    : q.numeric ? /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw) && Number(raw) === q.answer
+      : raw.replace(/\s+/g, ' ') === q.answer;
+  gs.quizResult.push(correct);
+  grammar.practice[q.id] = correct ? 'passed' : 'retry';
   grammarRecordAnswer(correct);
   grammarRender();
+  document.getElementById('grammarFeedback')?.focus();
 }
 
 function grammarNext() {
-  if (!grammarState.quiz || grammarState.quizSelected < 0) return;
-  if (grammarState.quizIndex >= grammarState.quiz.length - 1) {
-    grammarState.quizDone = true;
-    if (grammar && !grammarState.setCounted) {
-      grammar.drills.sets = (grammar.drills.sets || 0) + 1;
-      const correct = grammarState.quizResult.filter(Boolean).length;
-      grammar.drills.best = Math.max(grammar.drills.best || 0, correct);
-      grammarSave();
-      grammarState.setCounted = true;
-    }
+  const gs = grammarState;
+  if (gs.quizDone || gs.quizIndex >= gs.quizResult.length) return;
+  if (gs.quizIndex === gs.quiz.length - 1) {
+    gs.quizDone = true;
+    grammar.drills.sets++;
+    grammar.drills.best = Math.max(grammar.drills.best, gs.quizResult.filter(Boolean).length);
+    grammarSave();
   } else {
-    grammarState.quizIndex += 1;
-    grammarState.quizSelected = -1;
+    gs.quizIndex++;
+    gs.quizSelected = -1;
+    gs.quizInput = '';
   }
   grammarRender();
+  document.getElementById('grammarQuestion')?.focus();
 }
 
 /* ---------------- 操作 / AI / 原书 ---------------- */
@@ -973,8 +1187,52 @@ function grammarBind() {
   if (!ws || ws.dataset.bound === '1') return;
   ws.dataset.bound = '1';
   ws.addEventListener('click', (e) => {
-    const target = e.target.closest('[data-g-scan],[data-g-symptom],[data-g-card],[data-g-copy-card],[data-g-copy-symptom],[data-g-ask],[data-g-ask-symptom],[data-g-ask-card],[data-g-book],[data-g-open-problem],[data-g-answer],[data-g-next],[data-g-new-quiz],[data-g-scroll-cards],[data-g-line]');
+    const action = e.target.closest('[data-g-view],[data-g-track],[data-g-review],[data-g-round-review],[data-g-lesson]');
+    if (action) {
+      const { gView, gTrack, gReview, gRoundReview, gLesson } = action.dataset;
+      if (gView) {
+        grammarState.view = gView;
+      } else if (gTrack) {
+        grammarState.track = gTrack;
+        grammarNewQuiz();
+      } else if (gLesson) {
+        const topic = grammarLibAll().find((t) => t.id === gLesson);
+        if (!topic) return;
+        grammarState.libCat = topic.cat;
+        grammarState.libQuery = '';
+        grammarState.libTopic = topic.id;
+        grammarState.view = 'manual';
+        grammarLibRemember();
+      } else if (gReview !== undefined) {
+        grammarNewQuiz(GRAMMAR_QUIZ.filter((q) => grammar.practice[q.id] === 'retry'), true);
+      } else if (gRoundReview !== undefined) {
+        grammarNewQuiz(grammarState.quiz.filter((_, i) => grammarState.quizResult[i] === false), true);
+      }
+      grammarRender();
+      if (gLesson) {
+        document.getElementById('grammarLectureTitle')?.focus();
+      } else if (gView) {
+        ws.querySelector('[data-g-view][aria-pressed="true"]')?.focus({ preventScroll: true });
+      } else {
+        document.getElementById('grammarQuestion')?.focus();
+      }
+      return;
+    }
+    const target = e.target.closest('[data-g-scan],[data-g-symptom],[data-g-card],[data-g-copy-card],[data-g-copy-symptom],[data-g-ask],[data-g-ask-symptom],[data-g-ask-card],[data-g-book],[data-g-open-problem],[data-g-next],[data-g-scroll-cards],[data-g-scroll-manual],[data-g-line],[data-g-lib-cat],[data-g-lib-topic],[data-g-lib-run],[data-g-lib-copy],[data-g-lib-insert],[data-g-lib-ask],[data-g-lib-learn],[data-g-lib-next]');
     if (!target) return;
+    if (target.dataset.gLibCat) { grammarState.libCat = target.dataset.gLibCat; grammarState.libQuery = ''; grammarLibRemember(); grammarRender(); return; }
+    if (target.dataset.gLibTopic) { grammarState.libTopic = target.dataset.gLibTopic; grammarLibRemember(); grammarRender(); return; }
+    if (target.dataset.gLibNext) { grammarLibNext(target.dataset.gLibNext); return; }
+    if (target.dataset.gLibRun) { grammarLibRun(target.dataset.gLibRun); return; }
+    if (target.dataset.gLibCopy) {
+      const t = grammarLibAll().find((x) => x.id === target.dataset.gLibCopy);
+      if (t) grammarCopy(t.code, '手册示例');
+      return;
+    }
+    if (target.dataset.gLibInsert) { grammarLibInsert(target.dataset.gLibInsert); return; }
+    if (target.dataset.gLibAsk) { grammarLibAsk(target.dataset.gLibAsk); return; }
+    if (target.dataset.gLibLearn) { grammarLibLearn(target.dataset.gLibLearn); return; }
+    if (target.dataset.gScrollManual !== undefined) { grammarScrollTo('#grammarManual'); return; }
     if (target.dataset.gScan !== undefined) { grammarScan(); return; }
     if (target.dataset.gSymptom) { grammarState.symptom = target.dataset.gSymptom; grammarRender(); return; }
     if (target.dataset.gCard) { grammarState.card = target.dataset.gCard; grammarRender(); return; }
@@ -994,13 +1252,58 @@ function grammarBind() {
     if (target.dataset.gLine) { grammarJumpLine(Number(target.dataset.gLine)); return; }
     if (target.dataset.gBook) { grammarOpenBook(target.dataset.gBook, target.dataset.gBookLabel || ''); return; }
     if (target.dataset.gOpenProblem !== undefined) { grammarOpenProblem(); return; }
-    if (target.dataset.gAnswer !== undefined) { grammarAnswer(Number(target.dataset.gAnswer)); return; }
     if (target.dataset.gNext !== undefined) { grammarNext(); return; }
-    if (target.dataset.gNewQuiz !== undefined) { grammarNewQuiz(); grammarRender(); grammarScrollTo('#grammarDrill'); return; }
     if (target.dataset.gScrollCards !== undefined) {
       const cards = document.getElementById('grammarCards');
       if (cards) cards.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
+    }
+  });
+  ws.addEventListener('submit', (e) => {
+    if (e.target.id !== 'grammarAnswerForm') return;
+    e.preventDefault();
+    grammarAnswer(new FormData(e.target).get('answer'));
+  });
+  const search = (box) => {
+    if (box.value === grammarState.libQuery) return;
+    grammarState.libQuery = box.value;
+    grammarState.libSearchFocus = [box.selectionStart, box.selectionEnd];
+    grammarRender();
+  };
+  ws.addEventListener('input', (e) => {
+    if (e.target.id === 'grammarLibSearch' && !e.isComposing) search(e.target);
+    if (e.target.form?.id === 'grammarAnswerForm') {
+      if (e.target.type === 'radio') grammarState.quizSelected = Number(e.target.value);
+      else grammarState.quizInput = e.target.value;
+    }
+  });
+  ws.addEventListener('compositionend', (e) => {
+    if (e.target.id === 'grammarLibSearch') search(e.target);
+  });
+  ws.addEventListener('keydown', (e) => {
+    const inBox = e.target && e.target.id === 'grammarLibSearch';
+    if (e.isComposing || e.keyCode === 229) return;
+    if (e.key === '/' && !inBox && !e.target.closest('textarea,input,[contenteditable]')) {
+      const box = document.getElementById('grammarLibSearch');
+      if (box) { e.preventDefault(); box.focus(); box.select(); }
+      return;
+    }
+    if (e.key === 'Escape' && inBox) {
+      grammarState.libQuery = '';
+      grammarState.libSearchFocus = [0, 0];
+      grammarRender();
+      return;
+    }
+    if (e.key === 'Enter' && inBox) {
+      const list = grammarLibFiltered();
+      if (list.length) {
+        grammarState.libTopic = list[0].id;
+        grammarState.libQuery = '';
+        grammarState.libCat = list[0].cat;
+        grammarLibRemember();
+        grammarRender();
+        grammarScrollTo('.gml-detail');
+      }
     }
   });
 }
@@ -1015,6 +1318,7 @@ function grammarBoot() {
   if (!grammarState.quiz) grammarNewQuiz();
   grammarBind();
   grammarRender();
+  grammarLoadLib();
 }
 
 function grammarAfterData() {

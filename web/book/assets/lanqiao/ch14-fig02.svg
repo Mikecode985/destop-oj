@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="250" viewBox="0 0 520 250" version="1.1">
+  <defs>
+    <marker id="ar142" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="520" height="250" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#1b1b18">
+
+    <text x="20" y="24" font-weight="bold">R 格式：把小数乘 2^n 后四舍五入，全程字符串运算</text>
+
+    <!-- 流程节点 -->
+    <g font-size="10.5" text-anchor="middle">
+      <rect x="20" y="44" width="120" height="40" rx="4" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="80" y="61">输入 n 与小数 d</text>
+      <text x="80" y="76" font-size="9.5" fill="#555">如 2 与 3.14</text>
+
+      <rect x="170" y="44" width="120" height="40" rx="4" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="230" y="61">去小数点得 num</text>
+      <text x="230" y="76" font-size="9.5" fill="#555">num = d×10^k，k 为小数位数</text>
+
+      <rect x="320" y="44" width="120" height="40" rx="4" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="380" y="61">连乘 2 共 n 次</text>
+      <text x="380" y="76" font-size="9.5" fill="#555">每次一位数乘，O(n·L)</text>
+
+      <rect x="170" y="112" width="120" height="40" rx="4" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="230" y="129">按 10^k 切分</text>
+      <text x="230" y="144" font-size="9.5" fill="#555">整数部分 + 第一位小数</text>
+
+      <rect x="320" y="112" width="120" height="40" rx="4" fill="#fff4e0" stroke="#e0a43a"/>
+      <text x="380" y="129">第一位小数 ≥ 5？</text>
+      <text x="380" y="144" font-size="9.5" fill="#555">是则进位，否则舍去</text>
+
+      <rect x="170" y="180" width="120" height="40" rx="4" fill="#e7f6ec" stroke="#1a9e54"/>
+      <text x="230" y="197">整数部分加 1</text>
+      <text x="230" y="212" font-size="9.5" fill="#555">仅在四舍五入时</text>
+
+      <rect x="320" y="180" width="120" height="40" rx="4" fill="#2f6fed"/>
+      <text x="380" y="197" fill="#ffffff">输出整数</text>
+      <text x="380" y="212" font-size="9.5" fill="#dce6ff">如 3.14×4=12.56 → 13</text>
+    </g>
+
+    <!-- 箭头 -->
+    <line x1="140" y1="64" x2="168" y2="64" stroke="#333" stroke-width="1.2" marker-end="url(#ar142)"/>
+    <line x1="290" y1="64" x2="318" y2="64" stroke="#333" stroke-width="1.2" marker-end="url(#ar142)"/>
+    <line x1="380" y1="84" x2="380" y2="110" stroke="#333" stroke-width="1.2" marker-end="url(#ar142)"/>
+    <line x1="320" y1="132" x2="292" y2="132" stroke="#333" stroke-width="1.2" marker-end="url(#ar142)"/>
+    <line x1="230" y1="152" x2="230" y2="178" stroke="#333" stroke-width="1.2" marker-end="url(#ar142)"/>
+    <line x1="290" y1="200" x2="318" y2="200" stroke="#333" stroke-width="1.2" marker-end="url(#ar142)"/>
+    <text x="236" y="172" font-size="9.5" fill="#1a9e54">是</text>
+    <line x1="380" y1="152" x2="380" y2="178" stroke="#333" stroke-width="1.2" marker-end="url(#ar142)"/>
+    <text x="388" y="172" font-size="9.5" fill="#555">否：直接输出</text>
+
+    <text x="20" y="240" font-size="10" fill="#555">关键：不能用 double，n=1000 时 2^n 远超浮点精确范围；先放大成整数串再定点切分。</text>
+  </g>
+</svg>

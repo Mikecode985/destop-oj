@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="493.319055pt" height="187.177323pt" viewBox="0 0 493.319055 187.177323" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 187.177323 
+L 493.319055 187.177323 
+L 493.319055 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 19.887874 93.588661 
+L 121.935118 93.588661 
+L 121.935118 36.895748 
+L 19.887874 36.895748 
+z
+" clip-path="url(#pb81d01c890)" style="fill: #ffffff; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 138.942992 93.588661 
+L 240.990236 93.588661 
+L 240.990236 36.895748 
+L 138.942992 36.895748 
+z
+" clip-path="url(#pb81d01c890)" style="fill: #ffffff; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 257.99811 93.588661 
+L 360.045354 93.588661 
+L 360.045354 36.895748 
+L 257.99811 36.895748 
+z
+" clip-path="url(#pb81d01c890)" style="fill: #ffffff; stroke: #8c2f22; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 377.053228 93.588661 
+L 479.100472 93.588661 
+L 479.100472 36.895748 
+L 377.053228 36.895748 
+z
+" clip-path="url(#pb81d01c890)" style="fill: #ffffff; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 286.344567 121.935118 
+L 263.667402 121.935118 
+" clip-path="url(#pb81d01c890)" style="fill: none; stroke: #1b1b18; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(49.967496 62.000711)">读入 m、n</text>
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(48.655746 73.472198)">与 n 个事件</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 123.434103 65.242205 
+Q 130.436957 65.242205 136.209974 65.242205 
+" clip-path="url(#pb81d01c890)" style="fill: none; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 133.409974 63.842205 
+L 136.209974 65.242205 
+L 133.409974 66.642205 
+z
+" clip-path="url(#pb81d01c890)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(163.566614 62.000711)">初始化座位表</text>
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(159.166614 73.472198)">账本与等待队列</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 242.489221 65.242205 
+Q 249.492075 65.242205 255.265092 65.242205 
+" clip-path="url(#pb81d01c890)" style="fill: none; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 252.465092 63.842205 
+L 255.265092 65.242205 
+L 252.465092 66.642205 
+z
+" clip-path="url(#pb81d01c890)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(287.021732 56.264967)">逐事件处理</text>
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(275.54667 67.736455)">A：找空位或排队</text>
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(279.59467 79.207942)">D：释放并补位</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 361.544339 65.242205 
+Q 368.547193 65.242205 374.32021 65.242205 
+" clip-path="url(#pb81d01c890)" style="fill: none; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 371.52021 63.842205 
+L 374.32021 65.242205 
+L 371.52021 66.642205 
+z
+" clip-path="url(#pb81d01c890)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(410.47685 62.000711)">逐行输出</text>
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(402.410413 73.472198)">A / D / P 结果</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 286.344567 95.086954 
+Q 286.344567 107.762159 286.344567 119.319329 
+" clip-path="url(#pb81d01c890)" style="fill: none; stroke: #1b1b18; stroke-linecap: round"/>
+    <path d="M 287.744567 116.519329 
+L 286.344567 119.319329 
+L 284.944567 116.519329 
+z
+" clip-path="url(#pb81d01c890)" style="fill: #1b1b18; stroke: #1b1b18; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 263.667402 120.436825 
+Q 263.667402 107.761621 263.667402 96.204451 
+" clip-path="url(#pb81d01c890)" style="fill: none; stroke: #1b1b18; stroke-linecap: round"/>
+    <path d="M 262.267402 99.004451 
+L 263.667402 96.204451 
+L 265.067402 99.004451 
+z
+" clip-path="url(#pb81d01c890)" style="fill: #1b1b18; stroke: #1b1b18; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #5e5e56" x="297.68315" y="124.429368" transform="rotate(-0 297.68315 124.429368)">下一个事件</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="246.659528" y="152.775825" transform="rotate(-0 246.659528 152.775825)">满员时到达者进入等待队列；有人离开时，队首补进刚空出的座位</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb81d01c890">
+   <rect x="2.88" y="2.88" width="487.559055" height="181.417323"/>
+  </clipPath>
+ </defs>
+</svg>

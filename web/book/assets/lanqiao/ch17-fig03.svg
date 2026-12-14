@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="236" viewBox="0 0 520 236" version="1.1">
+  <defs>
+    <marker id="ar173" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="520" height="236" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1b1b18">
+    <text x="20" y="22" font-weight="bold">连通块染色：四方向 DFS 标记顺序，每发现一个未访问陆地块数 +1</text>
+
+    <!-- 3x3 grid, cell 38, origin (40,44) -->
+    <g>
+      <rect x="40" y="44" width="38" height="38" fill="#eaf3ff" stroke="#2f6fed"/>
+      <rect x="80" y="44" width="38" height="38" fill="#eaf3ff" stroke="#2f6fed"/>
+      <rect x="120" y="44" width="38" height="38" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="40" y="84" width="38" height="38" fill="#eaf3ff" stroke="#2f6fed"/>
+      <rect x="80" y="84" width="38" height="38" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="120" y="84" width="38" height="38" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="40" y="124" width="38" height="38" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="80" y="124" width="38" height="38" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="120" y="124" width="38" height="38" fill="#eaf3ff" stroke="#2f6fed"/>
+      <text x="55" y="68" font-weight="bold" fill="#1d4ed8">①</text>
+      <text x="95" y="68" font-weight="bold" fill="#1d4ed8">②</text>
+      <text x="55" y="108" font-weight="bold" fill="#1d4ed8">③</text>
+      <text x="135" y="148" font-weight="bold" fill="#1d4ed8">④</text>
+    </g>
+    <text x="40" y="182" font-size="10.5" fill="#555">左上 3 格为同一岛（①②③），右下 1 格为另一岛（④）</text>
+
+    <rect x="220" y="44" width="280" height="128" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="232" y="64" font-weight="bold">染色类 DFS 的要点</text>
+    <text x="232" y="84">上下左右四方向相邻的 1 属同一岛；</text>
+    <text x="232" y="102">标记可永久保留：染色后不回退到兄弟分支；</text>
+    <text x="232" y="120">每遇到一个未访问的 1，块数加一；</text>
+    <text x="232" y="138">斜对角相邻不算四方向连通，题面要求八方向时另写；</text>
+    <text x="232" y="156">越界先判 0≤x&lt;m、0≤y&lt;n，再判访问标记。</text>
+
+    <text x="20" y="206">连通块用 DFS 或 BFS 都能遍历；本章取 DFS 视角，求网格最短步数的层序扩散归第 18 章。</text>
+    <text x="20" y="224">路径枚举类回溯则相反：标记后必须撤销，否则兄弟分支会读到被污染的状态。</text>
+  </g>
+</svg>

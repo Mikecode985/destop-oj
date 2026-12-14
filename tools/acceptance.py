@@ -142,14 +142,17 @@ def main():
     kinds = {}
     for p in plist:
         kinds[p["kind"]] = kinds.get(p["kind"], 0) + 1
-    check("题目总数 399", len(plist) == 399, "实际 %d" % len(plist))
+    file_problems = json.load(open(os.path.join(DATA, "problems.json"), encoding="utf-8"))["problems"]
+    check("题目总数与题库文件一致", len(plist) == len(file_problems), "实际 %d" % len(plist))
     check("例题 94", kinds.get("example") == 94, str(kinds))
     check("可判题习题 118", kinds.get("exercise") == 118)
     check("思考题 51", kinds.get("think") == 51)
     check("附录 C 36", kinds.get("appendix") == 36)
     check("贵阳原创 100", kinds.get("local") == 100)
+    check("互联网经典题 73", kinds.get("classic") == 73, str(kinds))
     judged = [p for p in plist if p["has_judge"]]
-    check("可判题全部有测试数据", len(judged) == 348, "%d 道可判题" % len(judged))
+    check("可判题全部有测试数据", len(judged) == len([p for p in file_problems if p.get("tests")]),
+          "%d 道可判题" % len(judged))
     check("列表带难度标签", all(p.get("difficulty_label") for p in plist), "字段 difficulty_label")
 
     print("== 2. 详情接口 ==")

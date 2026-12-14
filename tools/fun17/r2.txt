@@ -1,0 +1,595 @@
+[[PAGE 1]]
+                      The 17th UESTC Fun Programming Contest Round 2
+                             UESTC, November 22nd, 2026
+Problem A. No More, Only Three per Hour
+
+     Input file:         standard input
+    Output file:       standard output
+    Time limit:        1 second
+    Memory limit:     1024 megabytes
+
+A group chat has a bot that responds to messages whose entire content is exactly laizhiniukeniang
+(“send me a Nowcoder Girl”). For each such message, the bot checks how many matching messages it has
+received during the current hour, including this one:
+
+
+   • For the first, second, and third matching messages, it sends a photo of the Nowcoder Girl.
+
+   • For the fourth matching message, it replies with meiyoula (“no more”).
+
+   • For the fifth and all subsequent matching messages, it does not respond.
+
+
+Messages with any other content receive no response and do not count towards this limit. Matching is
+case-sensitive. A message that contains laizhiniukeniang together with additional characters does not
+match. The matching-message count resets to zero at the beginning of each new hour.
+
+You are given n messages, each with an identifier, a timestamp, and its content. The messages are already
+in chronological order. Messages within the same hour are processed in input order. All message identifiers
+are distinct, but they are not necessarily in increasing order.
+
+To simplify time handling, each timestamp is a nonnegative integer h: the number of hours elapsed since
+the start of the recording period. Two timestamps belong to the same hour if and only if they are equal.
+For example, 0 and 24 refer to different hours. You do not need to handle dates or minutes.
+
+Determine the bot’s response to each message in order. Output photo if it sends a photo, meiyoula if
+it replies with that string, or none if it does not respond. Only these strings are required; you do
+not need to process any image files. The bot’s own messages are not included among the n given
+messages.
+
+Input
+
+The first line contains an integer n, the number of messages.
+
+Each of the next n lines contains two integers idi and hi, followed by a string si: the identifier, elapsed
+hour, and content of the i-th message. The three fields are separated by single spaces. Message contents
+contain no spaces.
+
+The following constraints hold:
+
+   • 1 ≤n ≤105;
+
+   • 1 ≤idi ≤109, and all identifiers are distinct;
+
+   • 0 ≤hi ≤109, and h1 ≤h2 ≤· · · ≤hn;
+
+   • 1 ≤|si| ≤100, and each si contains only uppercase and lowercase English letters and digits;
+
+   • The total length of all message contents does not exceed 2 × 106.
+
+Output
+
+Print n lines in the same order as the input messages.
+
+On the i-th line, print idi and the corresponding response, separated by one space. The response must be
+photo, meiyoula, or none.
+
+
+                                         Page 1 of 11
+
+[[PAGE 2]]
+                      The 17th UESTC Fun Programming Contest Round 2
+                             UESTC, November 22nd, 2026
+
+Example
+
+             standard input                          standard output
+ 8                                       7 photo
+ 7 0 laizhiniukeniang                    8 none
+ 8 0 laizhiniukeniangx                   2 photo
+ 2 0 laizhiniukeniang                    9 none
+ 9 0 Laizhiniukeniang                    70 photo
+ 70 0 laizhiniukeniang                   13 meiyoula
+ 13 0 laizhiniukeniang                   4 none
+ 4 0 laizhiniukeniang                    3 photo
+ 3 24 laizhiniukeniang
+
+Note
+
+During hour 0, messages 7, 2, and 70 are the first three exact matches, so each receives a photo. Messages
+8 and 9 do not match and do not count. Message 13 is the fourth match and receives meiyoula; message
+4 is the fifth and receives no response. At hour 24, the count resets, so message 3 receives a photo.
+
+The input size is large. It is recommended to use fast input/output methods. For example, in Python, we
+recommend use sys.stdin.read() instead of input().
+
+
+
+
+
+                                         Page 2 of 11
+
+[[PAGE 3]]
+                      The 17th UESTC Fun Programming Contest Round 2
+                             UESTC, November 22nd, 2026
+Problem B. Alice and the Dolls
+
+     Input file:         standard input
+    Output file:       standard output
+    Time limit:        1 second
+    Memory limit:     1024 megabytes
+
+Alice has n dolls. Doll i has an initial height of ai and a target height of bi.
+
+In one operation, Alice chooses any subset of the dolls, including the empty subset.
+
+   • Each chosen doll’s height increases by 1.
+
+   • Each unchosen doll’s height decreases by 1.
+
+For the next t days, Alice’s friend Marisa visits her to borrow books. Each day, Alice starts with the initial
+heights ai and performs exactly k operations. For each day, determine whether all dolls can reach their
+target heights bi.
+
+Input
+
+The first line contains an integer t (1 ≤t ≤104) — the number of days.
+
+For each test case:
+
+   • The first line contains two integers n and k (1 ≤n ≤2 × 105, 0 ≤k ≤109).
+
+   • The second line contains n integers a1, a2, . . . , an (−109 ≤ai ≤109).
+
+   • The third line contains n integers b1, b2, . . . , bn (−109 ≤bi ≤109).
+
+The sum of n over all test cases does not exceed 2 × 105.
+
+Output
+
+For each test case, print YES if Alice can reach all target heights, and NO otherwise.
+
+Capitalization does not matter.
+
+Example
+
+             standard input                          standard output
+ 5                                       YES
+ 3 3                                     NO
+ 2 -1 5                                  NO
+ 3 2 2                                   YES
+ 2 4                                     NO
+ 10 0
+ 10 3
+ 1 5
+ 1
+ 8
+ 2 0
+ -5 7
+ -5 7
+ 4 2
+ 0 0 0 0
+ 2 -2 0 1
+
+
+
+                                         Page 3 of 11
+
+[[PAGE 4]]
+                      The 17th UESTC Fun Programming Contest Round 2
+                             UESTC, November 22nd, 2026
+
+Note
+
+In the first test case, Alice can choose the first doll in operations 1 and 2, and the second doll in all
+three operations. She never chooses the third doll. The dolls’ heights then change by +1, +3, and −3,
+respectively, so their final heights are [3, 2, 2]. Thus, the answer is YES.
+
+In the second, third, and fifth test cases, no sequence of exactly k operations can make every doll reach
+its target height. Thus, the answer is NO in all three cases.
+
+In the fourth test case, k = 0, so Alice performs no operations. All dolls already have their target heights,
+and the answer is YES.
+
+
+
+
+
+                                         Page 4 of 11
+
+[[PAGE 5]]
+                      The 17th UESTC Fun Programming Contest Round 2
+                             UESTC, November 22nd, 2026
+Problem C. Frogs Are Afraid at Night
+
+     Input file:         standard input
+    Output file:       standard output
+    Time limit:        2 seconds
+    Memory limit:     1024 megabytes
+
+There is a grid consisting of n columns and m rows. There are exactly n frogs on the grid.
+
+The position of a frog is represented by (x, y), where x is its column and y is its row.
+
+At night, the frogs become afraid. In order to make them feel safe, for every pair of frogs in adjacent
+columns, the absolute difference between their y-coordinates must not exceed 1.
+
+All frogs face in the direction of decreasing y-coordinates. During the day, a frog may only jump forward
+by one cell. Each jump decreases its y-coordinate by 1 and costs 1 unit of stamina. Therefore, a frog’s
+y-coordinate can only decrease and can never increase.
+
+Find the minimum total amount of stamina required so that all frogs satisfy the condition before night
+comes.
+
+Input
+
+The first line contains two integers n and m (1 ≤n ≤2 × 105, 1 ≤m ≤109) — the number of columns
+and rows of the grid.
+
+Each of the next n lines contains two integers xi and yi (1 ≤xi ≤n, 1 ≤yi ≤m), representing the
+position of the i-th frog.
+
+It is guaranteed that all xi are pairwise distinct. Therefore, every column contains exactly one frog.
+
+The frogs may be given in an arbitrary order.
+
+Output
+
+Print one integer — the minimum total amount of stamina required.
+
+Examples
+
+             standard input                          standard output
+ 3 5                                     0
+ 2 2
+ 1 1
+ 3 3
+
+ 5 10                                    30
+ 4 10
+ 1 10
+ 3 1
+ 5 10
+ 2 10
+
+Note
+
+In the first example, after ordering the frogs by their columns, their y-coordinates are [1, 2, 3]. The
+difference between every pair of frogs in adjacent columns is already at most 1, so no frog needs to
+jump.
+
+In the second example,  after ordering the  frogs by  their columns,  their  initial y-coordinates are
+[10, 10, 1, 10, 10]. One optimal final configuration is [3, 2, 1, 2, 3]. Thus, the minimum total stamina required
+is
+                       (10 −3) + (10 −2) + (1 −1) + (10 −2) + (10 −3) = 30.
+
+
+
+                                         Page 5 of 11
+
+[[PAGE 6]]
+                      The 17th UESTC Fun Programming Contest Round 2
+                             UESTC, November 22nd, 2026
+Problem D. Slacking Off with Git
+
+     Input file:         standard input
+    Output file:       standard output
+    Time limit:        1 second
+    Memory limit:     1024 megabytes
+
+This is a multi-pass problem.
+
+Alice and Bob want to chat secretly at work. To avoid being caught by their boss, they decide to send
+messages by modifying an unimportant string in a Git repository. However, they can change only a limited
+number of characters each time.
+
+Specifically, during the first run, you are given a string s of length n and a message x of length m. You
+must change at most k characters in s to obtain a string t. You may not insert or delete characters. During
+the second run, you are given the original string s from the first run and the string t that your program
+output in the first run. You must recover the message x.
+
+Input
+
+Your program will run twice: first as sender, then as receiver. Read the first input string, alice or bob,
+to determine which role to simulate.
+
+
+First Run
+
+For the  first run, the  first  line contains a string alice. The second  line contains one integer T
+(1 ≤T ≤1000), indicating the number of test cases.
+
+For each test case, the first line contains three integers n, m, and k, indicating the length of s, the length
+of x, and the maximum number of characters that Alice may change, respectively.
+
+The next two lines contain s and x, indicating the string to modify and the message to send. All strings
+consist only of lowercase English letters, with |s| = n and |x| = m.
+
+
+Second Run
+
+For the second run, the  first  line contains a string bob. The second  line contains one integer T
+(1 ≤T ≤1000), indicating the number of test cases. The number and order of test cases are the same as
+the first run.
+
+For each test case, the first line contains two integers n and m, indicating the length of s and the length
+of the message that Alice wants to transmit.
+
+The next two lines contain s and t, indicating the original string s from the first run and the string
+received from the first run. All strings consist only of lowercase English letters, with |s| = n and |t| = n.
+
+In all non-sample tests, n = 600, m = 40, and k = 20. For readability, the sample uses n = 40, m = 2,
+and k = 1 instead. However, your program does not need to handle the sample setting.
+
+Output
+
+
+First Run
+
+For the first run, output T lines, one for each test case in order.
+
+For each test case, output one line containing a string t consisting only of lowercase English letters,
+representing the message sent to Bob. You should make sure that the length of t is n, and it must differ
+from the corresponding string s in at most k positions.
+
+
+
+                                         Page 6 of 11
+
+[[PAGE 7]]
+                      The 17th UESTC Fun Programming Contest Round 2
+                             UESTC, November 22nd, 2026
+
+Second Run
+
+For the second run, output T lines, one for each test case in order.
+
+For each test case, output the recovered message x on each line. It must be exactly the same as the
+message for the corresponding test case in the first run.
+
+Examples
+
+             standard input                          standard output
+ alice                                   zbcdefghijklmnopqrst
+ 2                                       uvwxyzabcdefghijklmn
+ 40 2 1                                  zyxwvutsrqponmlkjihg
+ abcdefghijklmnopqrst                    fedcbazyxwvutsrqpona
+ uvwxyzabcdefghijklmn
+ hi
+ 40 2 1
+ zyxwvutsrqponmlkjihg
+ fedcbazyxwvutsrqponm
+ ok
+
+ bob                                     hi
+ 2                                       ok
+ 40 2
+ abcdefghijklmnopqrst
+ uvwxyzabcdefghijklmn
+ zbcdefghijklmnopqrst
+ uvwxyzabcdefghijklmn
+ 40 2
+ zyxwvutsrqponmlkjihg
+ fedcbazyxwvutsrqponm
+ zyxwvutsrqponmlkjihg
+ fedcbazyxwvutsrqpona
+
+Note
+
+The line breaks in the sample input/output are included for better formatting and readability only. Please
+note that these line breaks are not present during testing.
+
+In the first test case, only the first character changes, from a to z. In the second test case, only the last
+character changes, from m to a. Each test case uses one modification. In the second run, Bob receives the
+corresponding original and modified strings and outputs the original message.
+
+These examples illustrate the two runs and the modification limit. The displayed outputs are only one
+possible illustration for these particular test cases; they do not specify a general communication scheme.
+Your program may output different valid strings t if it can recover the messages in the second run.
+
+
+Local Testing
+
+The attached script git-fish-chat-checker.py can automatically run your program twice and check
+the results:
+
+g++ git-fish-chat.cpp -o git-fish-chat &&
+python3 git-fish-chat-checker.py --input 1.txt ./git-fish-chat
+
+The file 1.txt must use the input format for the first run.
+
+
+
+
+                                         Page 7 of 11
+
+[[PAGE 8]]
+                      The 17th UESTC Fun Programming Contest Round 2
+                             UESTC, November 22nd, 2026
+Problem E. Pensive Xiao Zhou
+
+     Input file:         standard input
+    Output file:       standard output
+    Time limit:        1 second
+    Memory limit:     1024 megabytes
+
+Xiao Zhou from UESTC-XCPC wants to win a gold medal at his first ICPC regional. He plans to train
+for n days. He has chosen n past contests, numbered 1, 2, . . . , n. He plans to virtually participate (VP) in
+exactly one of these contests each day.
+
+Contest i has two parameters ai and bi. If he participates in contest i on day j (1 ≤i, j ≤n), his
+excitement on that day is ai + j · bi. His excitement depends only on the chosen contest and the day
+number, not on earlier days.
+
+If he gets too excited, he will hold his belly and burst out laughing in Room A232. This will reveal his
+true species and make him banned by VegiCat. So he needs to stay “pensive”. However, the higher his
+maximum daily excitement is, the harder it becomes to maintain this state.
+
+He can participate in the n contests in any order. Find the smallest possible maximum daily excitement.
+Print only this value, not the order of contests.
+
+Formally, determine
+
+
+                               min  max  apj + j · bpj   ,
+                                                      p1,p2,...,pn 1≤j≤n
+
+where p1, p2, . . . , pn is a permutation of 1, 2, . . . , n.
+
+Input
+
+The first line contains a single integer n (1 ≤n ≤2 × 105) — the number of days and also the number of
+contests.
+Each of the next n lines contains two integers ai and bi (−109 ≤ai, bi ≤109) — the parameters of contest
+i.
+
+Output
+
+Print a single integer — the minimum possible value of the maximum daily excitement. The answer may
+be negative.
+
+Examples
+
+             standard input                          standard output
+ 3                                       9
+ 8 1
+ 0 4
+ 3 -1
+
+ 4                                       4
+ 0 3
+ 8 -1
+ 7 -1
+ 2 0
+
+Note
+
+In the first sample, one optimal schedule is to play the contests in the given order:
+
+
+   • Day 1: contest 1, excitement 8 + 1 · 1 = 9.
+
+
+                                         Page 8 of 11
+
+[[PAGE 9]]
+                      The 17th UESTC Fun Programming Contest Round 2
+                             UESTC, November 22nd, 2026
+
+   • Day 2: contest 2, excitement 0 + 2 · 4 = 8.
+
+   • Day 3: contest 3, excitement 3 + 3 · (−1) = 0.
+
+
+The maximum is 9.
+
+If the first two contests are swapped, the excitements become 4, 10 and 0, so the maximum is 10, which
+is worse. It can be shown that 9 is optimal.
+
+Note that the answer may not fit into a 32-bit integer type, so you should use 64-bit integers (like long
+long in C++) to avoid integer overflow.
+
+
+
+
+
+                                         Page 9 of 11
+
+[[PAGE 10]]
+                      The 17th UESTC Fun Programming Contest Round 2
+                             UESTC, November 22nd, 2026
+Problem F. Kamui
+
+     Input file:         standard input
+    Output file:       standard output
+    Time limit:        3 seconds
+    Memory limit:     1024 megabytes
+
+The player fights a robot for n moments, numbered from 1 to n. The robot starts with m health, and the
+player wins as soon as his total damage reaches m. At moment 1 both sides can act, the player is not
+shielded, and his shield is ready.
+
+Each moment. At moment i three events happen in this order.
+
+
+   1. The player may use his shield, which takes effect immediately.
+
+   2. The robot attacks the player.
+
+   3. The player may attack the robot for ai damage.
+
+
+Hits. Whenever either side lands a hit at moment j, both sides enter a cooldown of t moments: neither
+side can act at moments j, j + 1, . . . , j + t −1, and both can act again at moment j + t. Only the robot
+loses health from a hit: the player loses no health when being hit.
+
+The shield. The player may attack only while shielded. A shield used at moment i protects the player
+during moments i, i + 1, . . . , i + d −1, where d = k if pi = 0 (short shield) and d = x if pi = 1 (long
+shield). During these moments the robot’s attacks miss and no cooldown starts. Each use allows at most
+one attack:
+
+
+   • attacking at moment j (i ≤j ≤i + d −1) ends the shield at once;
+
+   •  if he does not attack, the shield ends after moment i+d−1, and from moment i+d he is unshielded
+      again: he may use the shield once more if it is ready.
+
+
+Every use counts, whether or not an attack is made.
+
+Cooldown of the shield. After a use at moment i, the shield cannot be used again before moment i+c.
+
+Your task is to find the minimum number of shield uses that brings the total damage to at least m by
+moment n. If it is impossible, output -1.
+
+Input
+
+The first line contains six integers n, m, k, x, t, and c (2 ≤n ≤2000, 1 ≤m ≤1018, 1 ≤k < x ≤n,
+1 ≤c ≤t ≤n), denoting the number of moments, the health of the robot, the duration of the short shield,
+the duration of the long shield, the cooldown after a hit, and the cooldown of the shield, respectively.
+The second line contains n integers a1, a2, . . . , an (0 ≤ai ≤109), where ai is the damage the player deals
+by attacking the robot at moment i.
+
+The third line contains a binary string p of length n, where pi indicates the type of the shield used at
+moment i, as described in the statement.
+
+Output
+
+Output a single integer: the minimum number of shield uses, or -1 if the player cannot win.
+
+
+
+
+
+                                        Page 10 of 11
+
+[[PAGE 11]]
+                      The 17th UESTC Fun Programming Contest Round 2
+                             UESTC, November 22nd, 2026
+
+Examples
+
+             standard input                          standard output
+ 6 10 2 4 6 2                            2
+ 1 1 1 1 1 10
+ 001000
+
+ 5 6 1 5 5 5                             -1
+ 1 2 3 4 5
+ 10000
+
+ 3 10 1 2 2 2                            1
+ 1 1 10
+ 000
+
+Note
+
+In the first example, the player uses the short shield at moment 1 (otherwise the robot’s hit starts a
+cooldown covering all 6 moments), then the long shield at moment 3 (p3 = 1, allowed by c = 2), which
+protects moment 6, where he attacks for a6 = 10. One use cannot suffice: it must be made at moment 1,
+where the short shield allows at most max(a1, a2) = 1 damage. Hence the answer is 2.
+
+In the second example, the first use must be at moment 1, because otherwise the robot’s hit and the t = 5
+cooldown cover all five moments. That use is the long shield, but it allows only one attack, for at most
+max1≤j≤5 aj = 5 < m = 6. Since c = 5, no second use is possible before moment 6 > n, so the answer is
+−1.
+
+In the third example, the player takes the robot’s hit at moment 1 and waits out the t = 2 cooldown. At
+moment 3 he uses the short shield and attacks immediately for a3 = 10 ≥m = 10 damage. Zero uses deal
+no damage, so the answer is 1.
+
+
+
+
+
+                                        Page 11 of 11

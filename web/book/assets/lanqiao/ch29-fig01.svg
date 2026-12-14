@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="296" viewBox="0 0 520 296" version="1.1">
+  <rect x="0" y="0" width="520" height="296" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" fill="#1b1b18">
+    <text x="14" y="22" font-weight="bold" font-size="12.5">考前七天日程：每天有主题、有默写、有产出（教学建议，正式安排以官方通知为准）</text>
+
+    <!-- D1 -->
+    <rect x="12" y="38" width="496" height="30" rx="7" fill="#f4f6fb" stroke="#d4dae6"/>
+    <rect x="18" y="44" width="40" height="18" rx="4" fill="#2f6fed"/>
+    <text x="38" y="57" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">D1</text>
+    <text x="66" y="57" font-size="10.5" font-weight="bold" fill="#1d4ed8">摸底清单</text>
+    <text x="150" y="57" font-size="9.5">闭卷默并查集、最短路、背包，对照附录 A 记下错点</text>
+
+    <!-- D2 -->
+    <rect x="12" y="72" width="496" height="30" rx="7" fill="#f4f6fb" stroke="#d4dae6"/>
+    <rect x="18" y="78" width="40" height="18" rx="4" fill="#2f6fed"/>
+    <text x="38" y="91" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">D2</text>
+    <text x="66" y="91" font-size="10.5" font-weight="bold" fill="#1d4ed8">图论模板</text>
+    <text x="150" y="91" font-size="9.5">默 A.3／A.4／A.7，限时练 P3367、P4779</text>
+
+    <!-- D3 -->
+    <rect x="12" y="106" width="496" height="30" rx="7" fill="#f4f6fb" stroke="#d4dae6"/>
+    <rect x="18" y="112" width="40" height="18" rx="4" fill="#2f6fed"/>
+    <text x="38" y="125" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">D3</text>
+    <text x="66" y="125" font-size="10.5" font-weight="bold" fill="#1d4ed8">动态规划</text>
+    <text x="150" y="125" font-size="9.5">默 A.6／A.11，限时练 P1048 采药</text>
+
+    <!-- D4 -->
+    <rect x="12" y="140" width="496" height="30" rx="7" fill="#f4f6fb" stroke="#d4dae6"/>
+    <rect x="18" y="146" width="40" height="18" rx="4" fill="#2f6fed"/>
+    <text x="38" y="159" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">D4</text>
+    <text x="66" y="159" font-size="10.5" font-weight="bold" fill="#1d4ed8">限时小题</text>
+    <text x="150" y="159" font-size="9.5">30 分钟限时组合，2 道填空用程序验算</text>
+
+    <!-- D5 -->
+    <rect x="12" y="174" width="496" height="30" rx="7" fill="#f4f6fb" stroke="#d4dae6"/>
+    <rect x="18" y="180" width="40" height="18" rx="4" fill="#2f6fed"/>
+    <text x="38" y="193" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">D5</text>
+    <text x="66" y="193" font-size="10.5" font-weight="bold" fill="#1d4ed8">整套模拟</text>
+    <text x="150" y="193" font-size="9.5">第 28 章一套卷按节奏限时，到点切换不恋战</text>
+
+    <!-- D6 -->
+    <rect x="12" y="208" width="496" height="30" rx="7" fill="#f4f6fb" stroke="#d4dae6"/>
+    <rect x="18" y="214" width="40" height="18" rx="4" fill="#2f6fed"/>
+    <text x="38" y="227" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">D6</text>
+    <text x="66" y="227" font-size="10.5" font-weight="bold" fill="#1d4ed8">错题回灌</text>
+    <text x="150" y="227" font-size="9.5">错题按附录 C 分组回查，重默卡壳模板</text>
+
+    <!-- D7 -->
+    <rect x="12" y="242" width="496" height="30" rx="7" fill="#f4f6fb" stroke="#d4dae6"/>
+    <rect x="18" y="248" width="40" height="18" rx="4" fill="#2f6fed"/>
+    <text x="38" y="261" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">D7</text>
+    <text x="66" y="261" font-size="10.5" font-weight="bold" fill="#1d4ed8">轻量复盘</text>
+    <text x="150" y="261" font-size="9.5">默 3 个核心模板，备齐证件设备，早睡不熬夜</text>
+
+    <text x="14" y="288" font-size="9.5" fill="#555555">每天结束在表 29-1 登记当日产出与过关判据；分钟数为教学建议，按个人节奏与当年试卷调整。</text>
+  </g>
+</svg>

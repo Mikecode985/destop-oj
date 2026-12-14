@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="459.303307pt" height="249.539528pt" viewBox="0 0 459.303307 249.539528" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 249.539528 
+L 459.303307 249.539528 
+L 459.303307 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 138.942992 36.895748 
+L 320.360315 36.895748 
+L 320.360315 14.218583 
+L 138.942992 14.218583 
+z
+" clip-path="url(#p6c3d45200e)" style="fill: #dededa; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 138.942992 70.911496 
+L 320.360315 70.911496 
+L 320.360315 45.399685 
+L 138.942992 45.399685 
+z
+" clip-path="url(#p6c3d45200e)" style="fill: #f2f2ec; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 138.942992 104.927244 
+L 320.360315 104.927244 
+L 320.360315 79.415433 
+L 138.942992 79.415433 
+z
+" clip-path="url(#p6c3d45200e)" style="fill: #f2f2ec; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 138.942992 138.942992 
+L 320.360315 138.942992 
+L 320.360315 113.431181 
+L 138.942992 113.431181 
+z
+" clip-path="url(#p6c3d45200e)" style="fill: #f2f2ec; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 138.942992 172.95874 
+L 320.360315 172.95874 
+L 320.360315 147.446929 
+L 138.942992 147.446929 
+z
+" clip-path="url(#p6c3d45200e)" style="fill: #ffffff; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 138.942992 206.974488 
+L 320.360315 206.974488 
+L 320.360315 181.462677 
+L 138.942992 181.462677 
+z
+" clip-path="url(#p6c3d45200e)" style="fill: #ffffff; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 337.368189 107.76189 
+L 445.084724 107.76189 
+L 445.084724 76.580787 
+L 337.368189 76.580787 
+z
+" clip-path="url(#p6c3d45200e)" style="fill: #ffffff; stroke: #8c2f22; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 14.218583 141.777638 
+L 127.604409 141.777638 
+L 127.604409 110.596535 
+L 14.218583 110.596535 
+z
+" clip-path="url(#p6c3d45200e)" style="fill: #ffffff; stroke: #8c2f22; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="229.651654" y="28.051415" transform="rotate(-0 229.651654 28.051415)">答案错误 WA</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(190.051654 54.854697)">先对样例与输出格式</text>
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(191.001779 66.444984)">（换行/空格/多组）</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(170.902029 89.10172)">再查边界、类型（long long）</text>
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(216.451654 100.757457)">与取模</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(190.270966 122.945593)">查方向、下标 0/1 基</text>
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(207.651654 134.41708)">与循环边界</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(198.851654 156.961341)">缩小到最小反例</text>
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(181.251654 168.432828)">二分定位第一个出错输入</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(194.451654 190.977089)">在最小反例上比对</text>
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(203.251654 202.448576)">输出与中间量</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 229.651654 38.394733 
+Q 229.651654 41.146434 229.651654 42.780101 
+" clip-path="url(#p6c3d45200e)" style="fill: none; stroke: #1b1b18; stroke-linecap: round"/>
+    <path d="M 231.051654 39.980101 
+L 229.651654 42.780101 
+L 228.251654 39.980101 
+z
+" clip-path="url(#p6c3d45200e)" style="fill: #1b1b18; stroke: #1b1b18; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 229.651654 72.410481 
+Q 229.651654 75.162182 229.651654 76.795849 
+" clip-path="url(#p6c3d45200e)" style="fill: none; stroke: #1b1b18; stroke-linecap: round"/>
+    <path d="M 231.051654 73.995849 
+L 229.651654 76.795849 
+L 228.251654 73.995849 
+z
+" clip-path="url(#p6c3d45200e)" style="fill: #1b1b18; stroke: #1b1b18; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 229.651654 106.426229 
+Q 229.651654 109.17793 229.651654 110.811597 
+" clip-path="url(#p6c3d45200e)" style="fill: none; stroke: #1b1b18; stroke-linecap: round"/>
+    <path d="M 231.051654 108.011597 
+L 229.651654 110.811597 
+L 228.251654 108.011597 
+z
+" clip-path="url(#p6c3d45200e)" style="fill: #1b1b18; stroke: #1b1b18; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 229.651654 140.441977 
+Q 229.651654 143.193678 229.651654 144.827345 
+" clip-path="url(#p6c3d45200e)" style="fill: none; stroke: #1b1b18; stroke-linecap: round"/>
+    <path d="M 231.051654 142.027345 
+L 229.651654 144.827345 
+L 228.251654 142.027345 
+z
+" clip-path="url(#p6c3d45200e)" style="fill: #1b1b18; stroke: #1b1b18; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 229.651654 174.457725 
+Q 229.651654 177.209426 229.651654 178.843093 
+" clip-path="url(#p6c3d45200e)" style="fill: none; stroke: #1b1b18; stroke-linecap: round"/>
+    <path d="M 231.051654 176.043093 
+L 229.651654 178.843093 
+L 228.251654 176.043093 
+z
+" clip-path="url(#p6c3d45200e)" style="fill: #1b1b18; stroke: #1b1b18; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #8c2f22" transform="translate(367.501519 88.57042)">类型/取模错</text>
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #8c2f22" transform="translate(344.690957 100.576507)">改 long long、核对模数</text>
+   </g>
+   <g id="patch_15">
+    <path d="M 321.8593 92.171339 
+Q 328.862154 92.171339 334.746974 92.171339 
+" clip-path="url(#p6c3d45200e)" style="fill: none; stroke: #8c2f22; stroke-linecap: round"/>
+    <path d="M 331.946974 90.771339 
+L 334.746974 92.171339 
+L 331.946974 93.571339 
+z
+" clip-path="url(#p6c3d45200e)" style="fill: #8c2f22; stroke: #8c2f22; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #8c2f22" transform="translate(47.186559 122.945593)">方向反/越界</text>
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #8c2f22" transform="translate(40.111496 134.41708)">核对题意与下标</text>
+   </g>
+   <g id="patch_16">
+    <path d="M 137.445391 126.187087 
+Q 133.276909 126.187087 130.226461 126.187087 
+" clip-path="url(#p6c3d45200e)" style="fill: none; stroke: #8c2f22; stroke-linecap: round"/>
+    <path d="M 133.026461 127.587087 
+L 130.226461 126.187087 
+L 133.026461 124.787087 
+z
+" clip-path="url(#p6c3d45200e)" style="fill: #8c2f22; stroke: #8c2f22; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #1b1b18" x="19.887874" y="11.043541" transform="rotate(-0 19.887874 11.043541)">图 27-3</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="229.651654" y="229.311258" transform="rotate(-0 229.651654 229.311258)">不要在大数据上肉眼盯代码；最小反例通常只有几个数，先稳定复现再定位。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6c3d45200e">
+   <rect x="2.88" y="2.88" width="453.543307" height="243.779528"/>
+  </clipPath>
+ </defs>
+</svg>

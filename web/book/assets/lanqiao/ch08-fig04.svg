@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="487.649764pt" height="136.153701pt" viewBox="0 0 487.649764 136.153701" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 136.153701 
+L 487.649764 136.153701 
+L 487.649764 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 70.911496 25.557165 
+L 428.07685 25.557165 
+" clip-path="url(#p2ab2892dde)" style="fill: none; stroke: #1b1b18; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 70.911496 30.659528 
+L 70.911496 20.454803 
+" clip-path="url(#p2ab2892dde)" style="fill: none; stroke: #1b1b18; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 428.07685 30.659528 
+L 428.07685 20.454803 
+" clip-path="url(#p2ab2892dde)" style="fill: none; stroke: #1b1b18; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 150.281575 51.068976 
+L 348.706772 51.068976 
+" clip-path="url(#p2ab2892dde)" style="fill: none; stroke: #1b1b18; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 150.281575 56.171339 
+L 150.281575 45.966614 
+" clip-path="url(#p2ab2892dde)" style="fill: none; stroke: #1b1b18; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 348.706772 56.171339 
+L 348.706772 45.966614 
+" clip-path="url(#p2ab2892dde)" style="fill: none; stroke: #1b1b18; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 201.305197 76.580787 
+L 297.68315 76.580787 
+" clip-path="url(#p2ab2892dde)" style="fill: none; stroke: #1b1b18; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 201.305197 81.68315 
+L 201.305197 71.478425 
+" clip-path="url(#p2ab2892dde)" style="fill: none; stroke: #1b1b18; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 297.68315 81.68315 
+L 297.68315 71.478425 
+" clip-path="url(#p2ab2892dde)" style="fill: none; stroke: #1b1b18; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 240.990236 102.092598 
+L 257.99811 102.092598 
+" clip-path="url(#p2ab2892dde)" style="fill: none; stroke: #1b1b18; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 240.990236 107.194961 
+L 240.990236 96.990236 
+" clip-path="url(#p2ab2892dde)" style="fill: none; stroke: #1b1b18; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 257.99811 107.194961 
+L 257.99811 96.990236 
+" clip-path="url(#p2ab2892dde)" style="fill: none; stroke: #1b1b18; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="42.565039" y="28.051415" transform="rotate(-0 42.565039 28.051415)">初始区间</text>
+   </g>
+   <g id="line2d_13">
+    <path d="M 249.494173 25.557165 
+" clip-path="url(#p2ab2892dde)" style="fill: none; stroke: #8c2f22; stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="m48af9af9b5" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #8c2f22"/>
+    </defs>
+    <g clip-path="url(#p2ab2892dde)">
+     <use xlink:href="#m48af9af9b5" x="249.494173" y="25.557165" style="fill: #8c2f22; stroke: #8c2f22"/>
+    </g>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #8c2f22" x="249.494173" y="19.547478" transform="rotate(-0 249.494173 19.547478)">mid</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="249.494173" y="39.956927" transform="rotate(-0 249.494173 39.956927)">l=0，r=10</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="42.565039" y="53.563226" transform="rotate(-0 42.565039 53.563226)">第 1 次</text>
+   </g>
+   <g id="line2d_14">
+    <path d="M 249.494173 51.068976 
+" clip-path="url(#p2ab2892dde)" style="fill: none; stroke: #8c2f22; stroke-width: 1.5; stroke-linecap: square"/>
+    <g clip-path="url(#p2ab2892dde)">
+     <use xlink:href="#m48af9af9b5" x="249.494173" y="51.068976" style="fill: #8c2f22; stroke: #8c2f22"/>
+    </g>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #8c2f22" x="249.494173" y="45.059289" transform="rotate(-0 249.494173 45.059289)">mid</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="249.494173" y="65.468738" transform="rotate(-0 249.494173 65.468738)">mid=5，区间减半</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="42.565039" y="79.075037" transform="rotate(-0 42.565039 79.075037)">第 2 次</text>
+   </g>
+   <g id="line2d_15">
+    <path d="M 249.494173 76.580787 
+" clip-path="url(#p2ab2892dde)" style="fill: none; stroke: #8c2f22; stroke-width: 1.5; stroke-linecap: square"/>
+    <g clip-path="url(#p2ab2892dde)">
+     <use xlink:href="#m48af9af9b5" x="249.494173" y="76.580787" style="fill: #8c2f22; stroke: #8c2f22"/>
+    </g>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #8c2f22" x="249.494173" y="70.5711" transform="rotate(-0 249.494173 70.5711)">mid</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="249.494173" y="90.980549" transform="rotate(-0 249.494173 90.980549)">mid=7.5，继续收缩</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="42.565039" y="104.767661" transform="rotate(-0 42.565039 104.767661)">达到 eps</text>
+   </g>
+   <g id="line2d_16">
+    <path d="M 249.494173 102.092598 
+" clip-path="url(#p2ab2892dde)" style="fill: none; stroke: #8c2f22; stroke-width: 1.5; stroke-linecap: square"/>
+    <g clip-path="url(#p2ab2892dde)">
+     <use xlink:href="#m48af9af9b5" x="249.494173" y="102.092598" style="fill: #8c2f22; stroke: #8c2f22"/>
+    </g>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #8c2f22" x="249.494173" y="96.082911" transform="rotate(-0 249.494173 96.082911)">mid</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="249.494173" y="116.673173" transform="rotate(-0 249.494173 116.673173)">r-l &lt; eps，停止</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="243.824882" y="126.058441" transform="rotate(-0 243.824882 126.058441)">浮点二分不写 l&lt;r 的整数收缩，改用固定次数或 r-l&lt;eps</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2ab2892dde">
+   <rect x="2.88" y="2.88" width="481.889764" height="130.393701"/>
+  </clipPath>
+ </defs>
+</svg>

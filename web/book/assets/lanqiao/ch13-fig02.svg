@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="268" viewBox="0 0 520 268" version="1.1">
+  <rect x="0" y="0" width="520" height="268" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#1b1b18">
+    <text x="20" y="22" font-weight="bold">next[i]：前缀 p[0..i] 的最长相等真前缀与真后缀长度（模式串 ababa）</text>
+
+    <!-- 模式串盒子 -->
+    <g font-size="13" text-anchor="middle">
+      <rect x="180" y="32" width="40" height="28" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="200" y="51">a</text>
+      <rect x="226" y="32" width="40" height="28" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="246" y="51">b</text>
+      <rect x="272" y="32" width="40" height="28" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="292" y="51">a</text>
+      <rect x="318" y="32" width="40" height="28" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="338" y="51">b</text>
+      <rect x="364" y="32" width="40" height="28" rx="3" fill="#e6e9f2" stroke="#9aa3b8"/>
+      <text x="384" y="51">a</text>
+    </g>
+    <g font-size="9.5" fill="#777" text-anchor="middle">
+      <text x="200" y="72">0</text><text x="246" y="72">1</text><text x="292" y="72">2</text>
+      <text x="338" y="72">3</text><text x="384" y="72">4</text>
+    </g>
+    <!-- 前缀括号 0..2 -->
+    <path d="M180,80 L180,86 L312,86 L312,80" fill="none" stroke="#2f6fed" stroke-width="1.4"/>
+    <text x="246" y="98" font-size="10" fill="#2f6fed" text-anchor="middle">真前缀 aba</text>
+    <!-- 后缀括号 2..4 -->
+    <path d="M272,104 L272,110 L404,110 L404,104" fill="none" stroke="#1f9d6b" stroke-width="1.4"/>
+    <text x="338" y="122" font-size="10" fill="#1f9d6b" text-anchor="middle">真后缀 aba</text>
+    <text x="430" y="58" font-size="10.5">最长公共部分</text>
+    <text x="430" y="74" font-size="10.5">长度 = 3，故</text>
+    <text x="430" y="90" font-size="10.5">next[4] = 3</text>
+
+    <!-- 表格 -->
+    <line x1="20" y1="132" x2="500" y2="132" stroke="#333" stroke-width="1.2"/>
+    <line x1="20" y1="152" x2="500" y2="152" stroke="#c9cedb" stroke-width="1"/>
+    <g font-size="10.5" font-weight="bold">
+      <text x="48" y="146" text-anchor="middle">i</text>
+      <text x="135" y="146" text-anchor="middle">前缀 p[0..i]</text>
+      <text x="300" y="146" text-anchor="middle">最长相等真前缀 / 后缀</text>
+      <text x="452" y="146" text-anchor="middle">next[i]</text>
+    </g>
+    <g font-size="10.5" text-anchor="middle">
+      <text x="48" y="168">0</text><text x="135" y="168">a</text><text x="300" y="168">无（空）</text><text x="452" y="168">0</text>
+      <text x="48" y="188">1</text><text x="135" y="188">ab</text><text x="300" y="188">无</text><text x="452" y="188">0</text>
+      <text x="48" y="208">2</text><text x="135" y="208">aba</text><text x="300" y="208" fill="#2f6fed">a = a</text><text x="452" y="208">1</text>
+      <text x="48" y="228">3</text><text x="135" y="228">abab</text><text x="300" y="228" fill="#2f6fed">ab = ab</text><text x="452" y="228">2</text>
+      <text x="48" y="248">4</text><text x="135" y="248">ababa</text><text x="300" y="248" fill="#2f6fed">aba = aba</text><text x="452" y="248" font-weight="bold">3</text>
+    </g>
+    <line x1="20" y1="174" x2="500" y2="174" stroke="#e3e6ee"/>
+    <line x1="20" y1="194" x2="500" y2="194" stroke="#e3e6ee"/>
+    <line x1="20" y1="214" x2="500" y2="214" stroke="#e3e6ee"/>
+    <line x1="20" y1="234" x2="500" y2="234" stroke="#e3e6ee"/>
+    <line x1="20" y1="254" x2="500" y2="254" stroke="#333" stroke-width="1.2"/>
+    <line x1="80" y1="132" x2="80" y2="254" stroke="#e3e6ee"/>
+    <line x1="190" y1="132" x2="190" y2="254" stroke="#e3e6ee"/>
+    <line x1="408" y1="132" x2="408" y2="254" stroke="#e3e6ee"/>
+  </g>
+</svg>

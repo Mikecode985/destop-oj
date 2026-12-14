@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="272" viewBox="0 0 520 272" version="1.1">
+  <defs>
+    <marker id="ar191" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#2f6fed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="520" height="272" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#1b1b18">
+    <text x="20" y="22" font-weight="bold" font-size="12.5">二维状态表 f[i][j]：行＝物品 i，列＝容量 j，格内＝最优价值</text>
+
+    <!-- 坐标轴标题 -->
+    <text x="150" y="46" text-anchor="middle" font-size="10.5" fill="#1d4ed8">容量 j（列）→</text>
+    <text x="26" y="120" font-size="10.5" fill="#1d4ed8" transform="rotate(-90 26 120)">物品 i（行）↓</text>
+
+    <!-- 表头：列 j=0..6 -->
+    <g font-size="10.5" text-anchor="middle">
+      <rect x="74" y="50" width="31" height="16" fill="#eaf3ff" stroke="#2f6fed"/>
+      <text x="89.5" y="62">j=0</text>
+      <rect x="105" y="50" width="31" height="16" fill="#eaf3ff" stroke="#2f6fed"/>
+      <text x="120.5" y="62">1</text>
+      <rect x="136" y="50" width="31" height="16" fill="#eaf3ff" stroke="#2f6fed"/>
+      <text x="151.5" y="62">2</text>
+      <rect x="167" y="50" width="31" height="16" fill="#eaf3ff" stroke="#2f6fed"/>
+      <text x="182.5" y="62">3</text>
+      <rect x="198" y="50" width="31" height="16" fill="#eaf3ff" stroke="#2f6fed"/>
+      <text x="213.5" y="62">4</text>
+      <rect x="229" y="50" width="31" height="16" fill="#eaf3ff" stroke="#2f6fed"/>
+      <text x="244.5" y="62">5</text>
+      <rect x="260" y="50" width="31" height="16" fill="#eaf3ff" stroke="#2f6fed"/>
+      <text x="275.5" y="62">6</text>
+    </g>
+
+    <!-- 数据格 4 行 x 7 列 -->
+    <g>
+      <!-- i=0 -->
+      <rect x="74" y="66" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="105" y="66" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="136" y="66" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="167" y="66" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="198" y="66" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="229" y="66" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="260" y="66" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <text x="66" y="82" text-anchor="end" font-size="10.5">i=0</text>
+      <!-- i=1 -->
+      <rect x="74" y="91" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="105" y="91" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="136" y="91" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="167" y="91" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="198" y="91" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="229" y="91" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="260" y="91" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <text x="66" y="107" text-anchor="end" font-size="10.5">i=1</text>
+      <!-- i=2 -->
+      <rect x="74" y="116" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="105" y="116" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="136" y="116" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="167" y="116" width="31" height="25" fill="#f4f6fb" stroke="#2f6fed"/>
+      <text x="182.5" y="132" text-anchor="middle" font-size="9.5">f[2][3]</text>
+      <rect x="198" y="116" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="229" y="116" width="31" height="25" fill="#f4f6fb" stroke="#2f6fed"/>
+      <text x="244.5" y="132" text-anchor="middle" font-size="9.5">f[2][5]</text>
+      <rect x="260" y="116" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <text x="66" y="132" text-anchor="end" font-size="10.5">i=2</text>
+      <!-- i=3 目标格 -->
+      <rect x="74" y="141" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="105" y="141" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="136" y="141" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="167" y="141" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="198" y="141" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <rect x="229" y="141" width="31" height="25" fill="#eaf3ff" stroke="#2f6fed" stroke-width="1.6"/>
+      <text x="244.5" y="157" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1d4ed8">f[3][5]</text>
+      <rect x="260" y="141" width="31" height="25" fill="#ffffff" stroke="#d4dae6"/>
+      <text x="66" y="157" text-anchor="end" font-size="10.5">i=3</text>
+    </g>
+
+    <!-- 两条转移箭头 -->
+    <line x1="244.5" y1="128.5" x2="244.5" y2="140" stroke="#2f6fed" marker-end="url(#ar191)"/>
+    <line x1="182.5" y1="128.5" x2="236" y2="143" stroke="#2f6fed" marker-end="url(#ar191)"/>
+
+    <!-- 右侧公式面板 -->
+    <rect x="318" y="48" width="182" height="158" rx="8" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="330" y="70" font-weight="bold" fill="#1d4ed8">单格转移（第 i 件，容量 j）</text>
+    <text x="330" y="92">f[i][j] = max(</text>
+    <text x="344" y="112">f[i-1][j]　不选第 i 件</text>
+    <text x="344" y="132">f[i-1][j-w_i]+v_i　选</text>
+    <text x="330" y="152">)</text>
+    <text x="330" y="174" fill="#1d4ed8">两个候选取更优，是 max</text>
+    <text x="330" y="192" fill="#1d4ed8">不是把价值相加（sum）</text>
+
+    <!-- 底部说明 -->
+    <text x="20" y="232" font-size="10.5" fill="#555555">f[i][j]：只看前 i 件物品、容量不超过 j 时的最大价值；沿物品行推进，容量列决定能否装下。</text>
+    <text x="20" y="250" font-size="10.5" fill="#555555">不选则继承 f[i-1][j]；选则从 f[i-1][j-w_i] 转移并加上 v_i，二者取较大者。</text>
+  </g>
+</svg>

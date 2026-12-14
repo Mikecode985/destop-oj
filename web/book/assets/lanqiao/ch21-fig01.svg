@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="322" viewBox="0 0 520 322" version="1.1">
+  <defs>
+    <marker id="ar211" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#2f6fed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="520" height="322" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#1b1b18">
+    <text x="20" y="22" font-weight="bold" font-size="12.5">邻接表存树：每条无向边在两个方向各存一次，根任选 1 号</text>
+
+    <!-- 左侧无向树 -->
+    <g stroke="#9aa3b2" stroke-width="1.6">
+      <line x1="105" y1="64" x2="60" y2="134"/>
+      <line x1="105" y1="64" x2="150" y2="134"/>
+      <line x1="60" y1="134" x2="36" y2="206"/>
+      <line x1="60" y1="134" x2="84" y2="206"/>
+      <line x1="150" y1="134" x2="126" y2="206"/>
+      <line x1="150" y1="134" x2="174" y2="206"/>
+    </g>
+    <g font-size="10.5" text-anchor="middle">
+      <circle cx="105" cy="64" r="13" fill="#2f6fed" stroke="#2f6fed"/>
+      <text x="105" y="68" fill="#ffffff" font-weight="bold">1</text>
+      <g fill="#ffffff" stroke="#2f6fed" stroke-width="1.6">
+        <circle cx="60" cy="134" r="12"/><circle cx="150" cy="134" r="12"/>
+        <circle cx="36" cy="206" r="12"/><circle cx="84" cy="206" r="12"/>
+        <circle cx="126" cy="206" r="12"/><circle cx="174" cy="206" r="12"/>
+      </g>
+      <g fill="#1b1b18">
+        <text x="60" y="138">2</text><text x="150" y="138">3</text>
+        <text x="36" y="210">4</text><text x="84" y="210">5</text>
+        <text x="126" y="210">6</text><text x="174" y="210">7</text>
+      </g>
+    </g>
+    <text x="105" y="240" font-size="9.5" text-anchor="middle" fill="#555555">任选 1 号为根，箭头方向由 DFS 父节点确定</text>
+
+    <!-- 右侧邻接表 -->
+    <rect x="222" y="44" width="280" height="214" rx="8" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="234" y="63" font-size="10.5" font-weight="bold" fill="#1d4ed8">vector&lt;vector&lt;int&gt;&gt; g（下标 1 起）</text>
+    <g font-size="10.5" font-family="Noto Sans Mono CJK SC, monospace">
+      <text x="236" y="84">g[1] → 2, 3</text>
+      <text x="236" y="104">g[2] → 1, 4, 5</text>
+      <text x="236" y="124">g[3] → 1, 6, 7</text>
+      <text x="236" y="144">g[4] → 2</text>
+      <text x="236" y="164">g[5] → 2</text>
+      <text x="236" y="184">g[6] → 3</text>
+      <text x="236" y="204">g[7] → 3</text>
+    </g>
+    <text x="234" y="232" font-size="9.5" fill="#555555">边 (u,v) 同时写入 g[u] 与 g[v]，共存两次</text>
+
+    <!-- 底部说明 -->
+    <rect x="20" y="268" width="480" height="46" rx="8" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="32" y="286">DFS 时把父节点 p 传进去，遇到 p 就跳过，避免把回边当成新子边反复递归。</text>
+    <text x="32" y="302" fill="#1d4ed8">无向树 n 个点、n-1 条边，连通且无环；根只决定遍历方向，不改变边的存储。</text>
+  </g>
+</svg>

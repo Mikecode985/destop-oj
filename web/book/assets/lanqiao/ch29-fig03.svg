@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="278" viewBox="0 0 520 278" version="1.1">
+  <rect x="0" y="0" width="520" height="278" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" fill="#1b1b18">
+    <text x="14" y="22" font-weight="bold" font-size="12.5">交卷前 5 项检查：逐项打勾，确认提交成功再离开</text>
+
+    <!-- 1 -->
+    <rect x="12" y="38" width="496" height="38" rx="7" fill="#f4f6fb" stroke="#d4dae6"/>
+    <circle cx="30" cy="57" r="10" fill="#e7f6ec" stroke="#22a06b"/>
+    <text x="30" y="61" font-size="11" font-weight="bold" fill="#1a7f4b" text-anchor="middle">✓</text>
+    <text x="48" y="54" font-size="10.5" font-weight="bold" fill="#1d4ed8">输出格式</text>
+    <text x="48" y="69" font-size="9.5">每行末尾换行、无多余空格，Y/N 与大小写按题面</text>
+
+    <!-- 2 -->
+    <rect x="12" y="80" width="496" height="38" rx="7" fill="#f4f6fb" stroke="#d4dae6"/>
+    <circle cx="30" cy="99" r="10" fill="#e7f6ec" stroke="#22a06b"/>
+    <text x="30" y="103" font-size="11" font-weight="bold" fill="#1a7f4b" text-anchor="middle">✓</text>
+    <text x="48" y="96" font-size="10.5" font-weight="bold" fill="#1d4ed8">类型与溢出</text>
+    <text x="48" y="111" font-size="9.5">距离与求和用 long long，乘法、取模与数组大小先估算</text>
+
+    <!-- 3 -->
+    <rect x="12" y="122" width="496" height="38" rx="7" fill="#f4f6fb" stroke="#d4dae6"/>
+    <circle cx="30" cy="141" r="10" fill="#e7f6ec" stroke="#22a06b"/>
+    <text x="30" y="145" font-size="11" font-weight="bold" fill="#1a7f4b" text-anchor="middle">✓</text>
+    <text x="48" y="138" font-size="10.5" font-weight="bold" fill="#1d4ed8">初始化与多组</text>
+    <text x="48" y="153" font-size="9.5">数组、cnt、dist、vis、dp 与队列在每组数据前清空</text>
+
+    <!-- 4 -->
+    <rect x="12" y="164" width="496" height="38" rx="7" fill="#f4f6fb" stroke="#d4dae6"/>
+    <circle cx="30" cy="183" r="10" fill="#e7f6ec" stroke="#22a06b"/>
+    <text x="30" y="187" font-size="11" font-weight="bold" fill="#1a7f4b" text-anchor="middle">✓</text>
+    <text x="48" y="180" font-size="10.5" font-weight="bold" fill="#1d4ed8">编译与提交</text>
+    <text x="48" y="195" font-size="9.5">文件名正确、编译 0 错误，提交后看到成功再离开</text>
+
+    <!-- 5 -->
+    <rect x="12" y="206" width="496" height="38" rx="7" fill="#f4f6fb" stroke="#d4dae6"/>
+    <circle cx="30" cy="225" r="10" fill="#e7f6ec" stroke="#22a06b"/>
+    <text x="30" y="229" font-size="11" font-weight="bold" fill="#1a7f4b" text-anchor="middle">✓</text>
+    <text x="48" y="222" font-size="10.5" font-weight="bold" fill="#1d4ed8">填空与边界</text>
+    <text x="48" y="237" font-size="9.5">填空手算后用程序验算，补 n=1、全相同、多组等边界</text>
+
+    <text x="14" y="266" font-size="9.5" fill="#555555">五项逐项打勾后再交卷；更完整的高频错误清单见附录 C。</text>
+  </g>
+</svg>

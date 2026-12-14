@@ -1,0 +1,125 @@
+/* A single scroll surface for both volumes. */
+#bookWorkspace {
+  --read-size: 17px;
+  position: relative;
+  padding: 12px; gap: 12px;
+}
+#bookWorkspace .book-stage, #readerShelf { border-radius: 14px; box-shadow: var(--soft-shadow); }
+#bookWorkspace .book-stage { background: white; }
+#bookWorkspace .book-topbar { background: white; gap: 10px; padding-inline: 14px; }
+#bookWorkspace .book-crumb { font-size: 14px; color: var(--ink); min-width: 0; }
+#bookWorkspace .book-read-progress { color: var(--muted); font-size: 12px; }
+#bookProgressFill { transition: width .18s ease-out; }
+.reader-tools {
+  display: flex; align-items: center; flex-wrap: wrap; flex: none;
+  gap: 6px; padding: 8px 12px; background: #f6f8f9; border-bottom: 1px solid var(--rule);
+}
+.reader-tools :is(button,select), #readerClose, #readerZoom button, .reader-demo :is(button,select) {
+  font: 550 13px var(--sans); color: var(--ink); background: white; border: 1px solid var(--rule);
+  border-radius: 8px; padding: 0 10px; height: 33px; cursor: pointer;
+}
+.reader-tools button:disabled, .reader-demo button:disabled { background: #edf0f2; color: #59636a; cursor: default; }
+.reader-tools button:hover:not(:disabled), .reader-demo button:hover:not(:disabled), #readerZoom button:hover,
+#readerMenu[aria-expanded=true] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+#readerOutline { flex: 1 1 180px; min-width: 0; text-overflow: ellipsis; }
+#readerRecall { color: var(--accent); }
+#readerClose, #bookWorkspace:not(.reader-shelf) #readerShelf { display: none; }
+#readerShelf { background: var(--panel); }
+#readerShelf .book-side-head { padding-block: 12px; }
+#readerShelf :is(.book-toc-label,.book-side-sub,.book-current-label,.book-related-empty) { color: var(--muted); font-size: 12px; }
+#readerShelf .book-toc-item { font-size: 13px; line-height: 1.5; }
+#bookToc { min-height: 120px; }
+#bookScroll { padding: 0; background: #f0f3f4; overscroll-behavior: contain; scroll-behavior: auto; }
+#bookScroll .book-paper {
+  width: 100%; max-width: calc(43 * var(--read-size) + 104px);
+  padding: 28px clamp(24px,4vw,52px) 80px;
+  border-radius: 0; background: #fffefb; border: none;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+#bookHeroTitle { font-size: clamp(22px,2vw,29px); line-height: 1.45; }
+#bookContent {
+  font: 400 var(--read-size)/1.95 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  color: var(--ink); overflow-wrap: anywhere; padding-top: 4px;
+}
+#bookContent p { text-align: left; margin-bottom: 1em; }
+#bookContent :is(.book-h2,.book-h3) { line-height: 1.55; scroll-margin: 16px; letter-spacing: 0; }
+#bookContent .book-h2 { font-size: 1.33em; color: var(--ink); margin: 2em 0 .85em; }
+#bookContent .book-h3 { font-size: 1.12em; color: var(--accent); margin: 1.65em 0 .6em; }
+#bookContent :is(.book-list,.book-list li,.book-quote) { font-size: 1em; line-height: 1.9; }
+#bookContent .book-list li { margin-bottom: .5em; }
+#bookContent .book-quote {
+  background: var(--wash); color: var(--ink); padding: 12px 16px;
+  border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0;
+  margin: 1.1em 0; min-width: 0;
+}
+#bookContent .book-quote > :last-child { margin-bottom: 0; }
+#bookContent code.inline { font: .9em/1.6 var(--mono); color: #233d52; background: #eaf0f5; white-space: pre-wrap; }
+#bookContent .book-table-wrap { overflow-x: auto; max-width: 100%; border: 1px solid var(--rule); border-radius: 10px; }
+#bookContent table { width: 100%; font-size: .91em; line-height: 1.7; }
+#bookContent :is(td,th) { padding: 9px 12px; min-width: 6em; font-size: inherit; color: var(--ink); vertical-align: top; }
+#bookContent th { background: var(--accent-soft); }
+#bookContent tbody tr:hover { background: var(--wash); }
+#bookContent .book-figure img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; cursor: zoom-in; }
+#bookContent figcaption { color: var(--muted); font-size: .84em; }
+#bookContent .book-code { border-radius: 11px; overflow: hidden; max-width: 100%; margin-block: 1.1em; }
+#bookContent .book-code-head { min-height: 39px; color: #daeae3; font-size: 13px; gap: 7px; }
+#bookContent .book-code-title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#bookContent .book-code-head button { border: 0; margin: 0; color: #e1f5ee; background: #ffffff14; font: 12px var(--sans); cursor: pointer; padding: 5px 9px; border-radius: 6px; white-space: nowrap; }
+#bookContent .book-code-head button:hover { background: #ffffff2b; }
+#bookContent .book-code pre { overflow-x: auto; white-space: pre; tab-size: 4; font: .88em/1.75 var(--mono); color: #e4f0ef; }
+#bookContent .book-code pre[hidden] { display: none; }
+#bookContent .tok-comment { color: #a6c8b0; }
+#bookContent :is(.tok-pre,.tok-control) { color: #d0b9ff; }
+#bookContent :is(.tok-key,.tok-builtin,.tok-var) { color: #9dddff; }
+#bookContent .tok-type { color: #8cebc5; }
+#bookContent :is(.tok-str,.tok-num,.tok-fn) { color: #ffda9d; }
+.reader-demo {
+  margin: 0 0 1.25em; padding: 16px; font: .93em/1.7 var(--sans);
+  background: linear-gradient(135deg,var(--wash),white); border: 1px solid var(--rule); border-radius: 14px;
+}
+.reader-demo :is(header,footer) { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.reader-demo strong { color: var(--accent); }
+.reader-demo label, .reader-demo footer span { font-size: 13px; color: var(--muted); }
+.reader-demo footer button:last-child { background: var(--accent); border-color: var(--accent); color: white; }
+.trace-cells { display: flex; gap: 6px; margin-block: 15px; }
+.trace-cells > span { flex: 1; min-width: 0; text-align: center; }
+.trace-cells small { display: block; color: var(--muted); font: 12px/1.9 var(--mono); white-space: nowrap; }
+.trace-cells b { display: block; font: 600 17px/2.55 var(--mono); border: 1px solid var(--rule); border-radius: 8px; background: white; }
+.trace-cells .active b { color: white; background: var(--accent); }
+.trace-cells .source b { color: #694104; background: #ffe5ab; }
+.trace-cells .excluded b { color: #5b6771; background: #ebeff1; text-decoration: line-through; }
+.trace-note { min-height: 3.4em; margin-bottom: 12px; }
+#readerZoom { padding: 0; width: min(1160px,96vw); max-height: 94dvh; background: white; color: var(--ink); border: none; border-radius: 15px; }
+#readerZoom::backdrop { background: #061b21a8; }
+#readerZoom > div { display: flex; align-items: center; gap: 8px; padding: 12px; }
+#readerCaption { flex: 1; font-size: 14px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#readerZoom section { overflow: auto; max-height: 78dvh; }
+#readerImage { display: block; width: 100%; max-height: 78dvh; object-fit: contain; cursor: zoom-in; }
+#readerZoom.enlarged img { width: max(170%, 1100px); max-height: none; cursor: zoom-out; }
+@media (max-height: 760px) {
+  #readerShelf .book-related { max-height: 118px; overflow-y: auto; }
+  #readerShelf .book-current { margin-block: 5px; padding-block: 7px; }
+  #readerShelf { overflow-y: auto; }
+  #bookToc { flex: 1 0 210px; }
+}
+@media (max-width: 980px) {
+  #bookWorkspace { padding: 6px; }
+  #readerShelf { position: absolute; inset: 6px auto 6px 6px; width: min(350px, calc(100% - 12px)); max-height: none; z-index: 3; box-shadow: 0 4px 30px #162c3840; }
+  #readerClose { display: block; flex: none; margin: 10px 10px 0; }
+  #bookScroll .book-paper { padding: 22px 16px 52px; }
+  .reader-tools { gap: 4px; padding: 6px; }
+  .reader-tools :is(button,select) { padding-inline: 7px; }
+  #bookWorkspace .book-crumb { display: block; }
+}
+@media (max-width: 560px) {
+  #readerOutline { flex-basis: calc(100% - 72px); max-width: calc(100% - 60px); }
+  #bookWorkspace .book-read-progress i, #bookWorkspace .book-crumb { display: none; }
+  #bookWorkspace .book-topbar { justify-content: space-between; }
+  .reader-demo { padding: 10px; }
+  .trace-cells { gap: 3px; }
+  .trace-cells small { font-size: 10px; }
+  .reader-demo :is(button,select) { padding: 0 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #bookWorkspace, #bookWorkspace *, #readerZoom { animation: none !important; transition: none !important; scroll-behavior: auto; }
+}

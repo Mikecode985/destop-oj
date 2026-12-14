@@ -7,12 +7,33 @@
 <link rel="icon" type="image/png" href="/static/app-icon.png?v=20261116z1">
 <link rel="apple-touch-icon" href="/static/app-icon.png?v=20261116z1">
 <link rel="shortcut icon" href="/static/favicon.ico?v=20261116z1">
-<link rel="stylesheet" href="/static/style.css?v=20261116z1">
+<link rel="stylesheet" href="/static/style.css?v=20261212caret">
 <link rel="stylesheet" href="/static/rpg.css?v=20261116z1">
 <link rel="stylesheet" href="/static/arena.css?v=20261116z1">
-<link rel="stylesheet" href="/static/grammar.css?v=20261116z1">
+<link rel="stylesheet" href="/static/grammar.css?v=20261212contrast">
+<link rel="stylesheet" href="/static/map.css?v=20261207atlas">
+<link rel="stylesheet" href="/static/studio.css?v=20261119cl2">
+<link rel="stylesheet" href="/static/debug.css?v=20261212caret">
+<link rel="stylesheet" href="/static/profile.css?v=20261119pf1">
+<link rel="stylesheet" href="/static/theme.css?v=20261119th1">
+<link rel="stylesheet" href="/static/exam.css?v=20261205fx1">
+<link rel="stylesheet" href="/static/design.css?v=20261208compare">
+<style id="themeRetint"></style>
+<link rel="stylesheet" href="/static/workspace.css?v=20261212contrast">
+<link rel="stylesheet" href="/static/reader.css?v=20261212read">
+<link rel="stylesheet" href="/static/tutor.css?v=20261213">
 </head>
-<body>
+<body data-module="oj">
+<div class="view-switch" id="viewSwitch" role="navigation" aria-label="主导航">
+    <span class="studio-nav-glider" id="studioNavGlider" aria-hidden="true"></span>
+    <button class="view-tab on" data-view="oj" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>做题</button>
+    <button class="view-tab" data-view="book"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>原书</button>
+    <button class="view-tab" data-view="stats"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-4m5 4V6m5 10V9"/></svg>学习</button>
+    <button class="view-tab map-tab" data-view="map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l6-3 6 3 6-3v14l-6 3-6-3-6 3zM9 4v14m6-11v14"/></svg>闯关</button>
+    <button class="view-tab arena-tab" data-view="arena"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3q0 6 5 6m9-6h4q0 6-5 6m-4 3v5m-4 0h8"/></svg>竞技场</button>
+    <button class="view-tab grammar-tab" data-view="grammar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16L16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4"/></svg>语法</button>
+    <button class="view-tab exam-tab" data-view="exam"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8 13l3 3 5-5"/></svg>测评卷</button>
+  </div>
 <header>
   <div class="brand">
     <img class="logo" src="/static/app-icon.png?v=20261116z1" alt="本地 OJ 图标" draggable="false">
@@ -21,12 +42,31 @@
       <div class="sub">从语法到算法 · 贵阳生活题库</div>
     </div>
   </div>
-  <div class="view-switch" id="viewSwitch">
-    <button class="view-tab on" data-view="oj">做题</button>
-    <button class="view-tab" data-view="book"><span class="view-spark">✦</span>原书</button>
-    <button class="view-tab" data-view="stats"><span class="view-spark">◔</span>学习</button>
-    <button class="view-tab arena-tab" data-view="arena"><span class="view-spark">◈</span>竞技场</button>
-    <button class="view-tab grammar-tab" data-view="grammar"><span class="view-spark">✎</span>语法</button>
+  <div class="practice-nav">
+    <button id="bankToggle" type="button" aria-controls="problemBank" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></svg>题库
+    </button>
+    <button id="prevProblem" type="button" aria-label="上一题" disabled>‹</button>
+    <span id="problemPosition" aria-live="polite"></span>
+    <button id="nextProblem" type="button" aria-label="下一题" disabled>›</button>
+  </div>
+  <span id="moduleName" hidden></span>
+  <div class="spacer"></div>
+  <div class="studio-actions">
+    <button class="studio-action" id="studioSearchOpen" aria-label="快速搜索" type="button" title="快速搜索题目与命令（Ctrl+K）">
+      <span class="studio-action-icon studio-action-search" aria-hidden="true"></span>
+      <span class="studio-action-label">快速搜索</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <button class="studio-action" id="outputCompareOpen" type="button" title="对比两段程序输出" aria-haspopup="dialog" aria-label="打开输出对比">对比</button>
+    <button class="studio-action studio-focus-btn" id="studioFocus" aria-label="专注模式" type="button" title="专注模式（Ctrl+Shift+F）">
+      <span class="studio-action-icon">⛶</span>
+      <span class="studio-action-label">专注</span>
+    </button>
+    <button class="theme-btn" id="themeBtn" aria-label="主题设置" type="button" title="主题色面板（Alt+G 切换皮肤）">
+      <span class="theme-btn-dot" aria-hidden="true"></span>
+      <span class="theme-btn-label">主题</span>
+    </button>
   </div>
   <div class="arena-head-live" id="arenaHeadLive">
     <span class="arena-head-pulse" aria-hidden="true"></span>
@@ -36,45 +76,56 @@
     <span class="arena-head-solved" id="arenaHeadSolved">0 / 3</span>
     <button class="arena-head-finish" id="arenaHeadFinish" type="button">交卷</button>
   </div>
-  <div class="spacer"></div>
   <div class="progress-wrap">
     <span class="progress-text">已通过 <b id="acCount">0</b> / <b id="totalCount">0</b></span>
     <div class="progress-bar"><i id="progressFill"></i></div>
   </div>
-  <button class="icon-btn" id="resetProgress" title="清空本机做题记录">重置进度</button>
 </header>
 
 <div class="layout">
-  <aside class="sidebar">
+  <div id="bankShade" hidden></div>
+  <aside class="sidebar" id="problemBank" aria-label="题库">
+    <div class="bank-heading"><strong>题库</strong><span id="bankSize"></span>
+      <button type="button" id="bankLocate">定位当前题</button>
+      <button type="button" aria-label="收起题库" id="bankClose">×</button>
+    </div>
     <div class="side-head">
       <div class="search-box">
-        <input id="searchInput" type="text" placeholder="搜索题号 / 标题 / 知识点…" autocomplete="off">
-        <button class="clear" id="clearSearch">×</button>
+        <input id="searchInput" aria-label="搜索题库" type="text" placeholder="搜索题号 / 标题 / 知识点…" autocomplete="off">
+        <button class="clear" id="clearSearch" aria-label="清空搜索">×</button>
       </div>
-      <div class="chips" id="filterChips">
-        <button class="chip on" data-filter="all">全部</button>
-        <button class="chip" data-filter="example">例题</button>
-        <button class="chip" data-filter="exercise">习题</button>
-        <button class="chip" data-filter="ai">AI 题</button>
-        <button class="chip" data-filter="guiyang">贵阳题</button>
-        <button class="chip" data-filter="think">思考题</button>
-        <button class="chip" data-filter="todo">未通过</button>
-        <button class="chip" data-filter="wrong">错题</button>
-        <button class="chip" data-filter="ac">已通过</button>
-        <button class="chip chip-star" data-filter="star">收藏</button>
-      </div>
-      <div class="sortbar">
-        <span class="sort-label">排序</span>
-        <div class="seg" id="sortSeg">
-          <button class="seg-btn on" data-sort="chapter">按章节</button>
-          <button class="seg-btn" data-sort="asc">难度 ↑</button>
-          <button class="seg-btn" data-sort="desc">难度 ↓</button>
-        </div>
+      <div class="bank-pickers">
+        <select id="filterChips" aria-label="筛选题目">
+          <option data-filter="all" value="all">全部题目</option>
+          <option data-filter="example" value="example">例题</option>
+          <option data-filter="exercise" value="exercise">习题</option>
+          <option data-filter="ai" value="ai">AI 题</option>
+          <option data-filter="guiyang" value="guiyang">贵阳题</option>
+          <option data-filter="classic" value="classic">经典题</option>
+          <option data-filter="fun" value="fun">趣味赛</option>
+          <option data-filter="think" value="think">思考题</option>
+          <option data-filter="fill" value="fill">结果填空</option>
+          <option data-filter="todo" value="todo">未通过</option>
+          <option data-filter="wrong" value="wrong">错题</option>
+          <option data-filter="ac" value="ac">已通过</option>
+          <option data-filter="star" value="star">收藏</option>
+        </select>
+        <select id="sortSeg" aria-label="题目排序">
+          <option data-sort="chapter" value="chapter">按章节</option>
+          <option data-sort="asc" value="asc">难度 ↑</option>
+          <option data-sort="desc" value="desc">难度 ↓</option>
+        </select>
       </div>
       <div class="side-quick">
         <button class="quick-btn" id="btnDaily" title="每天固定一道，按日期挑选"><span>◷</span>每日一题</button>
         <button class="quick-btn" id="btnRandom" title="从可判题中随机抽一道"><span>↻</span>随机一题</button>
       </div>
+    </div>
+    <div class="problem-list-tools" id="problemListTools" hidden>
+      <span id="problemListCount" role="status"></span>
+      <button type="button" id="problemFiltersReset">清除筛选</button>
+    </div>
+    <div class="side-list" id="sideList"></div>
       <button class="rpg-hud" id="rpgHud" type="button" aria-label="打开冒险者档案">
         <span class="rpg-emblem"><b id="rpgLevelNo">1</b><small>LV</small></span>
         <span class="rpg-hud-copy">
@@ -84,12 +135,14 @@
         </span>
         <span class="rpg-arrow" aria-hidden="true">›</span>
       </button>
-    </div>
-    <div class="side-list" id="sideList"></div>
     <section class="arena-side" id="arenaSide" aria-label="竞技场比赛面板"></section>
   </aside>
 
-  <div class="main">
+  <div class="main" data-pane="read">
+    <div class="pane-choices" role="group" aria-label="切换工作区">
+      <button type="button" id="paneRead" aria-pressed="true">题面</button>
+      <button type="button" id="paneWrite" aria-pressed="false">代码</button>
+    </div>
     <section class="statement-pane" id="statementPane">
       <div class="empty" id="welcome">
         <div>
@@ -97,26 +150,38 @@
           <h3>欢迎来到本地 OJ</h3>
           <p>题库取自《从语法到算法》，并新增 100 道贵阳生活原创题。</p>
           <p>难度按知识点、思维、实现、细节四个维度评估，可按难度排序。</p>
-          <p>左边选一道题，右边写代码，提交后由本机 <b>g++</b> 逐用例评测。</p>
+          <p>从题库选择一道题，写好代码，提交后由本机 <b>g++</b> 逐用例评测。</p>
           <p style="margin-top:16px"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> 提交　<kbd>Ctrl</kbd> + <kbd>S</kbd> 运行自测</p>
         </div>
       </div>
+      <div class="gm-practice" id="gmPractice" hidden>
+        <span id="gmPracticeStatus" role="status"></span>
+        <button type="button" id="gmPracticeNext" hidden>下一题</button>
+        <button type="button" id="gmPracticeBack">返回地图</button>
+      </div>
+      <nav id="sectionLinks" aria-label="题面导航" hidden></nav>
+      <div id="reader">
       <div class="problem-head" id="problemHead" style="display:none"></div>
       <div class="statement" id="statement" style="display:none"></div>
+      </div>
     </section>
 
+    <div class="studio-splitter" id="studioSplitter" role="separator" aria-orientation="vertical" aria-label="拖动调整题面与代码区宽度，双击复位" tabindex="0" title="拖动调整题面与代码区宽度，双击复位"></div>
+
     <section class="work-pane">
+      <div class="fill-box" id="fillBox"></div>
       <div class="editor-toolbar">
         <span class="lang-pill">C++17 · g++</span>
         <button class="tool-btn" id="btnTemplate">插入模板</button>
-        <button class="tool-btn" id="btnImport" title="从本地选择 .cpp / .c / .txt 代码文件，载入后直接提交评测">提交本地文件</button>
+        <button class="tool-btn" id="btnImport" title="把本地代码文件载入编辑器">导入代码</button>
         <input type="file" id="fileInput" accept=".cpp,.cc,.cxx,.c,.h,.hpp,.txt" hidden>
         <button class="tool-btn" id="btnSaveCode" title="把当前代码保存为 .cpp 文件（Ctrl+Shift+S）">保存代码</button>
-        <button class="tool-btn" id="btnSelf" title="展开 / 收起控制台">收起控制台</button>
+        <button class="tool-btn" id="btnSelf" aria-controls="consoleBox" aria-expanded="true" title="展开 / 收起控制台">收起控制台</button>
         <button class="tool-btn" id="btnResetCode">清空代码</button>
         <button class="tool-btn ai" id="btnAI" title="让 AI 助教讲思路、找错、解释考点">AI 助教</button>
         <div class="spacer" style="flex:1"></div>
         <span class="kbd" id="editorHint">Ctrl+Enter 提交</span>
+        <button class="tool-btn debug" id="btnDebug" title="断点调试：点击行号设断点，F5 继续 / F10 单步">调试</button>
         <button class="tool-btn run" id="btnRun">运行自测</button>
         <button class="tool-btn primary" id="btnSubmit">提交评测</button>
       </div>
@@ -125,22 +190,29 @@
         <div class="gutter" id="gutter">1</div>
         <div class="code-editor" id="codeEditor">
           <div class="code-active-line" id="codeActiveLine" aria-hidden="true"></div>
+          <div class="code-debug-line" id="codeDebugLine" aria-hidden="true"></div>
           <pre class="code-highlight" id="codeHighlight" aria-hidden="true"><code id="codeHighlightInner"></code></pre>
-          <textarea id="code" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="C++ 代码编辑器"></textarea>
+          <textarea id="code" wrap="off" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="C++ 代码编辑器"></textarea>
         </div>
       </div>
       <div class="editor-status" aria-live="polite">
         <span id="editorPos">Ln 1, Col 1</span>
         <span id="editorChars">0 字符 · 1 行</span>
         <span class="spacer"></span>
-        <span class="editor-status-hint">Tab 缩进 · Ctrl+Space 补全</span>
+        <span class="editor-status-hint">Tab 缩进 · Ctrl+Space 补全 · Ctrl+F 查找</span>
+        <button class="editor-find-open" id="editorFindOpen" type="button" title="在代码中查找（Ctrl+F）">查找</button>
       </div>
       <div class="code-suggest" id="codeSuggest" hidden></div>
 
+      <div class="dock-bar">
+        <button type="button" id="consoleTab" aria-controls="consoleBox" aria-expanded="true">自测</button>
+        <button type="button" id="resultHead" aria-controls="resultPanel" aria-expanded="false">评测<span class="verdict none" id="verdict" role="status">等待提交</span></button>
+        <button type="button" id="dockToggle" aria-label="收起面板" aria-expanded="true">⌄</button>
+      </div>
       <div class="console-box show" id="consoleBox">
         <div class="console-head">
-          <span class="console-title">控制台</span>
-          <span class="console-tip">自测：左边输入 → 运行 → 右边看输出（不判分、不记进度）</span>
+          <select id="samplePick" aria-label="选择自测样例" hidden></select>
+          <button type="button" id="sampleCheck" hidden></button>
           <div class="spacer"></div>
           <button id="btnFillSample">填入样例</button>
           <button id="btnClearInput">清空输入</button>
@@ -151,22 +223,46 @@
         <div class="console-grid">
           <div class="console-pane">
             <div class="console-cap"><span>输入 · stdin</span><span id="inputLines">0 行</span></div>
-            <textarea id="selfInput" spellcheck="false" placeholder="在这里输入数据，程序会从标准输入读它…"></textarea>
+            <textarea id="selfInput" aria-label="自测输入" spellcheck="false" placeholder="在这里输入数据，程序会从标准输入读它…"></textarea>
           </div>
           <div class="console-pane">
-            <div class="console-cap"><span>输出 · stdout</span><span id="consoleStatus">未运行</span></div>
+            <div class="console-cap"><span>输出 · stdout</span><span id="consoleStatus" role="status">未运行</span></div>
             <pre class="console-out" id="consoleOut">点「运行自测」后，程序输出会显示在这里</pre>
           </div>
         </div>
       </div>
 
-      <div class="result-panel" id="resultPanel">
-        <div class="result-head" id="resultHead">
-          <span class="verdict none" id="verdict">等待提交</span>
-          <span class="result-sum" id="resultSum"></span>
+      <div class="debug-box hide" id="debugBox">
+        <div class="debug-head">
+          <span class="debug-title">调试器</span>
+          <span class="debug-state" id="debugState">未启动</span>
           <div class="spacer"></div>
-          <span id="resultToggle" style="color:#8a958f;font-size:12px">展开</span>
+          <button id="dbgContinue" title="继续运行到下一个断点（F5）">继续</button>
+          <button id="dbgNext" title="单步跳过：不进入函数（F10）">单步跳过</button>
+          <button id="dbgStep" title="单步进入：走进函数内部（F11）">单步进入</button>
+          <button id="dbgFinish" title="执行完当前函数并返回（Shift+F11）">跳出</button>
+          <button id="dbgStop" class="danger" title="结束调试会话（Shift+F5）">停止</button>
         </div>
+        <div class="debug-note hide" id="debugNote"></div>
+        <div class="debug-grid">
+          <div class="debug-col">
+            <div class="debug-cap">变量 <span id="dbgLocCount"></span></div>
+            <div class="debug-vars" id="dbgVars"></div>
+            <div class="debug-cap">监视 <span class="debug-cap-hint">回车添加表达式</span></div>
+            <div class="debug-watch" id="dbgWatch"></div>
+            <input id="dbgWatchInput" spellcheck="false" placeholder="如 sum + n、a[0]、v.size()">
+          </div>
+          <div class="debug-col">
+            <div class="debug-cap">调用栈</div>
+            <div class="debug-stack" id="dbgStack"></div>
+            <div class="debug-cap">程序输出</div>
+            <pre class="debug-out" id="dbgOut"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-panel" id="resultPanel">
+        <div class="result-sum" id="resultSum"></div>
         <div class="result-body" id="resultBody"></div>
       </div>
 
@@ -183,11 +279,12 @@
 </div>
 
 <main class="book-workspace hide" id="bookWorkspace">
-  <aside class="book-side">
+  <aside class="book-side" id="readerShelf">
+    <button id="readerClose" type="button">收起目录</button>
     <div class="book-side-head">
-      <div class="book-kicker">ORIGINAL EDITION</div>
-      <h2>从语法到算法</h2>
-      <p class="book-side-sub">原书电子版 · 32 章 + 6 附录</p>
+      <div class="book-kicker" id="bookSideKicker">ORIGINAL EDITION</div>
+      <h2 id="bookSideTitle">从语法到算法</h2>
+      <p class="book-side-sub" id="bookSideSub">原书电子版 · 32 章 + 6 附录</p>
       <div class="book-search">
         <input id="bookSearch" type="text" placeholder="搜索章节 / 标题…" autocomplete="off">
         <span>⌕</span>
@@ -220,6 +317,16 @@
       <button class="book-pdf" id="bookPdf">PDF 原版 ↗</button>
     </div>
 
+    <div class="reader-tools" role="group" aria-label="阅读工具">
+      <button id="readerMenu" type="button" aria-controls="readerShelf">目录</button>
+      <select id="readerOutline" aria-label="跳转本章小节"></select>
+      <button id="readerDemo" type="button" hidden>看演示</button>
+      <button id="readerUndo" type="button" title="返回跳转前的位置" hidden>↶ 返回</button>
+      <button id="readerSmaller" type="button" aria-label="缩小字号">A−</button>
+      <button id="readerLarger" type="button" aria-label="放大字号">A+</button>
+      <button id="readerMark" type="button" title="在此处放置或更新本书的书签">留书签</button>
+      <button id="readerRecall" type="button" hidden>去书签</button>
+    </div>
     <div class="book-scroll" id="bookScroll" tabindex="-1">
       <div class="book-paper">
         <div class="book-hero" id="bookHero">
@@ -254,6 +361,7 @@
       <div class="stats-hero-actions">
         <button class="stats-refresh" id="statsExport">导出学习报告</button>
         <button class="stats-refresh" id="statsRefresh">刷新数据</button>
+        <button class="stats-refresh" id="resetProgress" title="清空本机做题记录">重置进度</button>
       </div>
     </header>
     <section class="rpg-profile" id="rpgProfile"></section>
@@ -290,8 +398,155 @@
   </section>
 </main>
 
+<main class="map-workspace hide" id="mapWorkspace">
+  <section class="gm-shell">
+    <header class="gm-hero">
+      <div class="gm-hero-copy">
+        <div class="gm-kicker"><span class="gm-kicker-dot" aria-hidden="true"></span> GUIYANG TRAIL · 26.6°N / 106.7°E</div>
+        <h1>贵阳算法地图</h1>
+        <p>从贵阳北站出发，翻过黔灵山、穿过喷水池、走到青岩与高坡。每通关一站收下一枚印章。九站主线之外，还有青云市集和进阶支线。</p>
+        <div class="gm-hero-meta">
+          <span class="gm-meta-chip"><b id="gmLevel">Lv.1</b><span id="gmRank">初入算法谷</span></span>
+          <span class="gm-meta-chip"><b id="gmSolved">0</b><small>/ <span id="gmTotal">0</span> 题</small></span>
+          <span class="gm-meta-chip gm-meta-chip-line"><b id="gmStations">0</b><small>/ 9 主线站</small></span>
+          <span class="gm-meta-chip gm-meta-chip-side"><b id="gmSideStars">0</b><small>副本星</small></span>
+        </div>
+      </div>
+      <div class="gm-hero-visual" aria-hidden="true">
+        <div class="gm-orbit" id="gmOrbit">
+          <span class="gm-orbit-ring"></span>
+          <span class="gm-orbit-ring ring2"></span>
+          <span class="gm-orbit-core"><b id="gmOrbitPct">0%</b><small>全图</small></span>
+          <i class="gm-orbit-dot dot1"></i><i class="gm-orbit-dot dot2"></i><i class="gm-orbit-dot dot3"></i>
+        </div>
+        <div class="gm-hero-stamp"><span>GUIYANG</span><b>算法旅行者</b><small>TRAIL PASS · 2026</small></div>
+      </div>
+    </header>
+
+    <div class="gm-layout">
+      <section class="gm-map-card">
+        <div class="gm-map-topbar">
+          <div class="gm-map-target"><span class="gm-pulse-dot" aria-hidden="true"></span><span>当前目标</span><b id="gmNextLabel">贵阳北站</b></div>
+          <div class="gm-map-tools">
+            <span class="gm-map-scale">贵阳地形示意</span>
+            <button type="button" id="gmLocate" class="gm-tool-btn" title="定位到下一座待通关的主线站">定位主线</button>
+            <button type="button" id="gmLegendBtn" aria-controls="gmMapLegend" aria-expanded="false" class="gm-tool-btn" title="查看地图图例">图例</button>
+          </div>
+        </div>
+        <div class="gm-map-viewport" id="gmMapViewport" tabindex="0" aria-label="贵阳闯关地图，窄屏可横向滚动">
+        <div class="gm-map" id="gmMap">
+          <svg class="gm-map-svg" viewBox="0 0 1200 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="gmPaper" x1="0%" y1="0%" x2="80%" y2="100%">
+                <stop stop-color="#fbf5e6"></stop>
+                <stop offset="1" stop-color="#efe6cf"></stop>
+              </linearGradient>
+              <pattern id="gmGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <circle cx="1" cy="1" r="1" fill="#817451" opacity=".20"></circle>
+              </pattern>
+              <linearGradient id="gmRelief" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop stop-color="#71977b"></stop>
+                <stop offset="1" stop-color="#b6c5a1"></stop>
+              </linearGradient>
+              <path id="gmRiverPath" d="M 118 806 C 170 776 240 736 282 700 C 300 684 310 676 318 668 C 330 622 344 580 372 546 C 386 528 392 520 398 512 C 420 500 430 470 452 462 C 470 456 480 470 500 476 C 520 482 536 476 552 470 C 570 464 588 458 606 452 C 626 446 648 444 664 444 C 676 444 682 446 684 452 C 688 468 688 484 692 494 C 696 502 706 504 716 500 C 730 494 744 482 758 472 C 772 462 786 448 798 434 C 812 420 830 416 848 414 C 866 412 876 398 884 382 C 894 362 912 344 934 330 C 962 312 998 292 1032 272 C 1064 254 1096 236 1128 218"></path>
+              <g id="gmRidge">
+                <path fill="url(#gmRelief)" d="M0 102 42 52 64 66 113 4 144 34 159 24 223 102Z"></path>
+                <path fill="#3c6c55" opacity=".48" d="m42 52 4 28-21 22H0Zm71-48-8 54-42 44H41Zm46 20 1 35-22 43h-28Z"></path>
+                <path fill="none" stroke="#f7f2db" stroke-opacity=".72" stroke-width="2" d="m38 77 14 5 12-16m24-24 16 7 9-45m22 57 13 2 11-39"></path>
+              </g>
+              <g id="gmGrove">
+                <path fill="#52775e" d="M14 0 28 25H0Zm30 8 12 22H32Zm25-4 13 24H56Z"></path>
+                <path fill="none" stroke="#785d48" stroke-width="2" d="M14 23v10m30-5v8m25-10v9"></path>
+              </g>
+            </defs>
+
+            <rect width="1200" height="900" fill="url(#gmPaper)"></rect>
+            <rect x="20" y="20" width="1160" height="860" rx="14" fill="url(#gmGrid)" stroke="#d1c3a4" stroke-width="2"></rect>
+            <g class="gm-landforms">
+              <path d="M20 260C158 208 230 148 314 163S428 141 473 116C556 65 642 36 760 20H20Z"></path>
+              <path d="M20 724C128 760 235 836 329 879H20ZM1180 95C1045 103 1001 142 925 159S800 161 773 194C735 251 900 260 1010 283S1155 351 1180 402Z"></path>
+              <path d="M1180 621C1043 582 964 618 835 630S644 660 625 722C613 771 744 817 885 880H1180Z"></path>
+            </g>
+            <g class="gm-relief-lines">
+              <path d="M20 221C140 166 210 140 293 140S413 134 484 89 624 30 664 20M20 196C145 131 205 116 287 115S415 103 458 75 563 30 593 20"></path>
+              <path d="M1180 155C1040 146 989 173 911 179S840 217 944 222 1101 258 1180 306M1180 184C1050 164 983 195 927 196S1025 211 1092 235 1150 250 1180 267"></path>
+              <path d="M1180 657C1088 619 987 647 884 656S721 673 681 719 755 806 938 880M1180 693C1100 659 1013 668 899 679S764 695 733 724 780 794 982 880M1180 728C1065 681 1008 700 924 705S797 726 789 752 886 833 1036 880"></path>
+              <path d="M20 763C133 791 274 866 290 880M20 800C91 818 173 864 200 880"></path>
+            </g>
+            <g class="gm-terrain-art">
+              <use href="#gmRidge" transform="translate(512 96) scale(.83)"></use>
+              <use href="#gmRidge" transform="translate(922 217) scale(.91)"></use>
+              <use href="#gmRidge" transform="translate(789 665) scale(1.35)"></use>
+              <use href="#gmRidge" transform="translate(63 565) scale(.7)"></use>
+              <use href="#gmGrove" transform="translate(44 200) scale(.84)"></use>
+              <use href="#gmGrove" transform="translate(360 152) scale(.72)"></use>
+              <use href="#gmGrove" transform="translate(207 693) scale(.8)"></use>
+              <use href="#gmGrove" transform="translate(1074 601) scale(.9)"></use>
+              <use href="#gmGrove" transform="translate(642 768) scale(.67)"></use>
+            </g>
+            <g class="gm-water">
+              <use href="#gmRiverPath" class="gm-water-shore"></use>
+              <use href="#gmRiverPath" class="gm-water-fill"></use>
+              <use href="#gmRiverPath" class="gm-water-glint"></use>
+              <path class="gm-lake-art" d="M61 123C85 106 120 103 137 112S145 129 127 136 111 157 81 156 29 145 61 123Z"></path>
+              <path class="gm-lake-glint" d="M63 130q12-8 26-7m-29 19q21 5 41-3"></path>
+              <text class="gm-water-text" dy="-22"><textPath href="#gmRiverPath" startOffset="70%">南明河</textPath></text>
+              <text class="gm-water-text" dy="-22"><textPath href="#gmRiverPath" startOffset="10%">花溪河</textPath></text>
+            </g>
+            <g class="gm-map-compass" transform="translate(1106 85)">
+              <text y="-34" text-anchor="middle">北</text>
+              <circle r="24"></circle>
+              <path d="M0-22 8 7 0 2-8 7Z"></path>
+            </g>
+            <g id="gmRouteLayer"></g>
+          </svg>
+
+          <div class="gm-node-layer" id="gmNodes"></div>
+        </div>
+        </div>
+        <div class="gm-map-legend hide" id="gmMapLegend">
+            <span><i class="gm-legend-dot cleared"></i>已通关</span>
+            <span><i class="gm-legend-dot next"></i>可挑战</span>
+            <span><i class="gm-legend-dot locked"></i>未解锁</span>
+            <span><i class="gm-legend-line side"></i>支线路线</span>
+        </div>
+        <div class="gm-map-foot">
+          <span><i class="gm-foot-dot" aria-hidden="true"></i> 点击任意站点，查看关卡与推荐题</span>
+          <span class="gm-foot-progress">主线 <b id="gmMainPct">0%</b> · 副本 <b id="gmSidePct">0%</b></span>
+        </div>
+      </section>
+
+      <aside class="gm-side">
+        <section class="gm-journey-card">
+          <div class="gm-side-kicker">YOUR JOURNEY</div>
+          <div class="gm-side-title-row"><h2>穿城而过</h2><span id="gmJourneyCount">0 / 9</span></div>
+          <p class="gm-side-intro">每一个主线站点通关后，下一站才会在地图上亮起。</p>
+          <div class="gm-rail" id="gmRail"></div>
+          <div class="gm-rail-current"><span>当前进度</span><b id="gmRailCurrent">贵阳北站</b></div>
+          <div class="gm-sidequest" id="gmSideQuest"></div>
+          <div class="gm-journey-note"><span class="gm-note-mark">“</span><p id="gmJourneyNote">先把第一道题变成第一枚印章。</p></div>
+        </section>
+
+        <section class="gm-station-card" id="gmStationCard"></section>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div class="gm-modal-backdrop hide" id="gmStageModal" role="dialog" aria-modal="true" aria-labelledby="gmModalTitle">
+  <section class="gm-modal">
+    <header class="gm-modal-head">
+      <div><div class="gm-modal-kicker">STAGE PROBLEMS</div><h3 id="gmModalTitle">本关题目</h3></div>
+      <button class="gm-modal-close" id="gmModalClose" type="button" title="关闭">×</button>
+    </header>
+    <div class="gm-modal-sub" id="gmModalSub"></div>
+    <div class="gm-modal-list" id="gmModalList"></div>
+  </section>
+</div>
+
 <main class="arena-workspace hide" id="arenaWorkspace"></main>
 <main class="grammar-workspace hide" id="grammarWorkspace"></main>
+<main class="exam-workspace hide" id="examWorkspace"></main>
 
 <div class="arena-modal hide" id="arenaConfirm" role="dialog" aria-modal="true" aria-labelledby="arenaConfirmTitle">
   <section class="arena-confirm-card">
@@ -353,11 +608,28 @@
         <div class="ai-sub" id="aiSub">讲思路、找错误、造数据、写题解、出题</div>
       </div>
       <div class="ai-head-actions">
+        <button class="ai-ghost" id="tutorSwitch" type="button">显示白板</button>
+        <button class="ai-ghost" id="aiProfileBtn" title="个人档案（可选）：让助教按你的基础与目标因材施教">档案</button>
         <button class="ai-ghost" id="aiExport" title="把当前对话导出为 Markdown">导出对话</button>
         <button class="ai-close" id="aiClose" title="关闭">×</button>
       </div>
     </header>
 
+    <div class="ai-modes" id="aiModes">
+      <button class="ai-mode on" data-ai-mode="coach">教练</button>
+      <button class="ai-mode" data-ai-mode="guide">引导</button>
+      <button class="ai-mode" data-ai-mode="debug">诊断</button>
+      <button class="ai-mode" data-ai-mode="data">造数据</button>
+      <button class="ai-mode" data-ai-mode="code">代码</button>
+      <button class="ai-mode" data-ai-mode="review">复盘</button>
+      <button class="ai-mode ai-mode-gen" data-ai-mode="gen">出题</button>
+    </div>
+    <div class="ai-contextbar">
+      <span class="ai-context-dot"></span>
+      <span id="aiContext">当前未选题</span>
+    </div>
+    <div class="tutor-layout" id="tutorLayout">
+    <div class="tutor-dialogue">
     <div class="ai-configbar">
       <button class="ai-config-toggle" id="aiConfigToggle">API 设置</button>
       <span class="ai-config-state" id="aiConfigState">未配置 API Key</span>
@@ -391,19 +663,6 @@
       </div>
     </div>
 
-    <div class="ai-modes" id="aiModes">
-      <button class="ai-mode on" data-ai-mode="coach">教练</button>
-      <button class="ai-mode" data-ai-mode="debug">诊断</button>
-      <button class="ai-mode" data-ai-mode="data">造数据</button>
-      <button class="ai-mode" data-ai-mode="code">代码</button>
-      <button class="ai-mode" data-ai-mode="review">复盘</button>
-      <button class="ai-mode ai-mode-gen" data-ai-mode="gen">出题</button>
-    </div>
-    <div class="ai-contextbar">
-      <span class="ai-context-dot"></span>
-      <span id="aiContext">当前未选题</span>
-    </div>
-
     <div class="ai-gen-panel hide" id="aiGenPanel">
       <div class="ai-gen-head">
         <span class="ai-gen-kicker">AI 出题</span>
@@ -414,7 +673,7 @@
       <textarea id="aiGenTopic" rows="2" spellcheck="false" placeholder="出题内容：知识点、场景、要求；留空则用原书选段 / 当前题"></textarea>
       <div class="ai-gen-controls">
         <label class="ai-gen-diff" for="aiGenDifficulty">难度
-          <input id="aiGenDifficulty" type="range" min="1" max="5" step="1" value="3">
+          <input id="aiGenDifficulty" type="range" min="1" max="7" step="1" value="3">
           <b id="aiGenDiffName">3 · 提高</b>
         </label>
         <button class="ai-gen-go" id="aiGenGo">生成题目</button>
@@ -440,15 +699,32 @@
       </details>
     </div>
 
+    <div class="ai-study" id="aiStudy">
+      <div class="ai-study-head">
+        <strong>分步提示</strong>
+        <button type="button" id="tutorDraw">画图讲解</button>
+        <button type="button" id="tutorStart">开始引导</button>
+        <button type="button" class="ai-study-local" id="aiLocalHint">看本地提示</button>
+      </div>
+      <div class="ai-hint-steps" id="aiHintSteps">
+        <button type="button" data-hint-step="1"><span>1</span>找观察点</button>
+        <button type="button" data-hint-step="2"><span>2</span>定义状态</button>
+        <button type="button" data-hint-step="3"><span>3</span>推导与边界</button>
+      </div>
+      <details class="ai-context-options">
+        <summary>随问题发送的材料</summary>
+        <div class="ai-attachment-options">
+          <label><input id="aiAttachCode" type="checkbox" checked> 编辑器代码</label>
+          <label><input id="aiAttachResult" type="checkbox" checked> 最近运行或评测结果</label>
+        </div>
+      </details>
+    </div>
     <div class="ai-scroll" id="aiScroll">
       <div class="ai-welcome" id="aiWelcome">
-        <div class="ai-welcome-title">六种用法，随题切换</div>
-        <p><b>教练</b>：一步步提示，不直接代写。　<b>诊断</b>：对着代码和判题结果找错。</p>
-        <p><b>造数据</b>：生成边界/随机输入，一键填入控制台。　<b>代码</b>：给可提交代码，一键插入。</p>
-        <p><b>复盘</b>：把这道题沉淀成题解笔记。　<b>出题</b>：按难度/知识点/原书选段生成可判题。</p>
-        <p class="ai-welcome-tip">首次使用请点「API 设置」填入自己的 Key。</p>
+        <div class="ai-welcome-title">卡在哪一步？</div>
+        <p>先选一层提示，也可以贴出你的推导或代码里看不懂的一行。</p>
       </div>
-      <div class="ai-messages" id="aiMessages"></div>
+      <div class="ai-messages" id="aiMessages" role="log" aria-label="助教对话" aria-live="polite"></div>
     </div>
 
     <div class="ai-quick" id="aiQuick">
@@ -459,12 +735,50 @@
     </div>
 
     <div class="ai-compose">
-      <textarea id="aiInput" rows="2" spellcheck="false" placeholder="例如：为什么这个 DP 会重复计数？"></textarea>
+      <textarea id="aiInput" aria-label="向助教提问" rows="2" spellcheck="false" placeholder="例如：为什么这个 DP 会重复计数？"></textarea>
       <button class="ai-send" id="aiSend">发送</button>
+    </div>
+    </div>
+    <section class="tutor-board" aria-label="助教白板">
+      <header class="tb-bar">
+        <strong>学习白板</strong>
+        <select id="tutorPages" aria-label="回看白板"></select>
+        <button type="button" id="tutorZoom" aria-pressed="false">放大</button>
+      </header>
+      <div id="tutorSurface" tabindex="0" aria-label="白板内容"></div>
+    </section>
     </div>
   </section>
 </div>
 
+<dialog class="output-compare" id="outputCompare" aria-labelledby="outputCompareTitle">
+  <header class="output-compare-head">
+    <h2 id="outputCompareTitle">输出对比</h2>
+    <form method="dialog">
+      <button type="submit" class="btn ghost">关闭</button>
+    </form>
+  </header>
+  <div class="output-compare-inputs">
+    <label>期望输出<textarea id="outputExpected" spellcheck="false" placeholder="粘贴期望输出" autofocus></textarea></label>
+    <label>实际输出<textarea id="outputActual" spellcheck="false" placeholder="粘贴程序输出"></textarea></label>
+  </div>
+  <div class="output-compare-actions">
+    <label for="outputCompareMode">比较规则</label>
+    <select id="outputCompareMode">
+      <option value="judge">按 OJ 规则</option>
+      <option value="strict">逐字符（统一换行符）</option>
+    </select>
+    <button type="button" class="btn ghost" id="outputCompareClear">清空</button>
+    <button type="button" class="btn" id="outputCompareRun">比较</button>
+  </div>
+  <section class="output-compare-result" id="outputCompareResult" hidden>
+    <p id="outputCompareSummary" role="status"></p>
+    <div class="output-compare-inputs" id="outputCompareDetail" hidden>
+      <div><span>期望</span><pre id="outputCompareLeft"></pre></div>
+      <div><span>实际</span><pre id="outputCompareRight"></pre></div>
+    </div>
+  </section>
+</dialog>
 <div class="toast" id="toast"></div>
 
 <div class="rpg-backdrop hide" id="rpgBackdrop">
@@ -510,8 +824,134 @@
     <button class="ai-debug-secondary" id="aiDebugLater" type="button">先自己看看</button>
   </div>
 </div>
-<script src="/static/app.js?v=20261116z1"></script>
-<script src="/static/arena.js?v=20261116z1"></script>
-<script src="/static/grammar.js?v=20261116z1"></script>
-</body>
+<div class="studio-palette hide" id="studioPalette" role="dialog" aria-modal="true" aria-hidden="true" aria-label="快速搜索题目和命令">
+  <div class="studio-palette-backdrop" id="studioPaletteBackdrop"></div>
+  <div class="studio-palette-panel">
+    <div class="studio-palette-head">
+      <span class="studio-palette-mark" aria-hidden="true"></span>
+      <input class="studio-palette-input" id="studioPaletteInput" type="text" placeholder="搜索题目、章节，或输入命令…" autocomplete="off" spellcheck="false" aria-label="快速搜索">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="studio-palette-results" id="studioPaletteResults"></div>
+    <div class="studio-palette-foot">
+      <span>↑↓ 选择</span><span>Enter 打开</span><span>Ctrl K 关闭</span>
+      <span class="spacer"></span>
+      <span>STUDIO / 2026</span>
+    </div>
+  </div>
+</div>
+
+<div class="profile-layer hide" id="profileLayer" role="dialog" aria-modal="true" aria-label="个人档案">
+  <div class="profile-backdrop" id="profileBackdrop"></div>
+  <div class="profile-panel">
+    <header class="profile-head">
+      <div class="profile-mark">✦</div>
+      <div>
+        <div class="profile-title">个人档案<span class="profile-opt">可选</span></div>
+        <div class="profile-sub">只存本机浏览器 · 调用 AI 助教时酌情附带，因材施教</div>
+      </div>
+      <button class="profile-close" id="profileClose" title="关闭">×</button>
+    </header>
+    <div class="profile-body">
+      <label class="profile-switch">
+        <input type="checkbox" id="pfEnabled" checked>
+        <span>调用 AI 助教时酌情附带我的档案</span>
+      </label>
+      <div class="profile-grid">
+        <div class="profile-field"><label for="pfName">称呼</label><input id="pfName" maxlength="20" placeholder="如：小廖 / 御钦"></div>
+        <div class="profile-field"><label for="pfStage">学习阶段</label><select id="pfStage"><option value="">不填写</option><option>初中</option><option>高中</option><option>准大一</option><option>本科在读</option><option>研究生</option><option>自学爱好者</option></select></div>
+        <div class="profile-field"><label for="pfMajor">专业方向</label><input id="pfMajor" maxlength="30" placeholder="如：光电信息 / 计算机"></div>
+        <div class="profile-field"><label for="pfLevel">编程基础</label><select id="pfLevel"><option value="">不填写</option><option>零基础</option><option>会语法</option><option>能独立做题</option><option>有竞赛经验</option></select></div>
+        <div class="profile-field wide"><label for="pfGoal">当前目标</label><input id="pfGoal" maxlength="60" placeholder="如：蓝桥杯省一 / 计算机二级 / 期末不挂科"></div>
+        <div class="profile-field wide"><label for="pfStyle">讲解偏好</label><select id="pfStyle"><option value="">不填写</option><option>循序渐进多举例</option><option>简洁直接给要点</option><option>苏格拉底式反问引导</option></select></div>
+        <div class="profile-field wide"><label for="pfWeak">薄弱点</label><input id="pfWeak" maxlength="80" placeholder="如：递归、DP 状态转移、指针"></div>
+        <div class="profile-field wide"><label for="pfNote">其它补充</label><textarea id="pfNote" rows="2" maxlength="200" placeholder="还有什么想让助教知道的（可不填）"></textarea></div>
+      </div>
+      <p class="profile-privacy">全部信息只保存在本机浏览器（localStorage），不会上传到 OJ 服务；只有在你主动调用 AI 助教时，才作为提问上下文的一部分发送给你自己配置的模型接口，并由助教按模式酌情选用字段。可随时一键清空。</p>
+    </div>
+    <footer class="profile-foot">
+      <button class="profile-danger" id="profileClear">清空档案</button>
+      <div class="spacer"></div>
+      <button class="profile-ghost" id="profileCancel">取消</button>
+      <button class="profile-save" id="profileSave">保存</button>
+    </footer>
+  </div>
+</div>
+
+<dialog id="readerZoom" aria-label="查看原图">
+  <div><strong id="readerCaption"></strong><button type="button" id="readerScale">放大</button><button type="button" id="readerDismiss">关闭</button></div>
+  <section><img id="readerImage" alt=""></section>
+</dialog>
+
+<script src="/static/map.js?v=20261207atlas"></script>
+<script src="/static/workspace.js?v=20261212a"></script>
+<script src="/static/reader.js?v=20261212read"></script>
+<script src="/static/tutor.js?v=20261213"></script>
+<script src="/static/app.js?v=20261213tutor"></script>
+<script src="/static/arena.js?v=20261119cl2"></script>
+<script src="/static/grammar.js?v=20261208practice"></script>
+<script src="/static/studio.js?v=20261212caret"></script>
+<script src="/static/debug.js?v=20261212caret"></script>
+<script src="/static/profile.js?v=20261119pf1"></script>
+<script src="/static/theme.js?v=20261212contrast"></script>
+<script src="/static/exam.js?v=20261205fx2"></script>
+
+<!-- oj-trace-v1:start -->
+<script>
+(() => {
+  const anchor = document.getElementById('outputCompareOpen') || document.getElementById('bankToggle');
+  if (!anchor) return;
+  const open = document.createElement('button');
+  open.type = 'button';
+  open.title = '算法推演 (Alt+J)';
+  open.textContent = '推演';
+  open.style.cssText = 'flex:none;cursor:pointer;white-space:nowrap;background:#e1f4ee;color:#00574d;border:1px solid #a0cfc7;border-radius:8px;padding:6px 10px;font:600 14px system-ui';
+  anchor.before(open);
+  const dlg = document.createElement('dialog');
+  dlg.setAttribute('aria-label','算法推演');
+  dlg.style.cssText='width:min(1180px,96vw);height:94vh;max-width:98vw;max-height:96vh;padding:0;border:none;border-radius:16px;background:#f3f6f8;box-shadow:0 0 0 100vmax rgba(10,28,40,.55);overflow:hidden';
+  document.body.append(dlg);
+  const frame = document.createElement('iframe');
+  frame.title = '算法推演练习';
+  frame.name = 'oj-algorithm-practice';
+  frame.style.cssText = 'width:100%;height:100%;display:block;border:none';
+  const close = document.createElement('button');
+  close.textContent = '关闭推演';
+  close.style.cssText = 'position:absolute;right:12px;top:10px';
+  close.onclick = () => dlg.close();
+  dlg.append(frame,close);
+  let loaded = false;
+  function show(){
+    if(dlg.open || document.querySelector('dialog[open]'))return;
+    dlg.showModal();
+    if(!loaded){
+      frame.onload=()=>{if(frame.contentDocument?.getElementById('close'))close.hidden=true};
+      frame.srcdoc = new TextDecoder().decode(Uint8Array.from(atob('PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9InpoLUNOIj48aGVhZD48bWV0YSBjaGFyc2V0PSJ1dGYtOCI+PG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCxpbml0aWFsLXNjYWxlPTEiPgo8dGl0bGU+566X5rOV5o6o5ryUIMK3IOacrOWcsCBPSjwvdGl0bGU+CjxzdHlsZT4KKntib3gtc2l6aW5nOmJvcmRlci1ib3h9Ym9keXttYXJnaW46MDtjb2xvcjojMTgyZjQwO2JhY2tncm91bmQ6I2YzZjZmODtmb250OjE1cHgvMS42NSBzeXN0ZW0tdWksIk1pY3Jvc29mdCBZYUhlaSIsc2Fucy1zZXJpZjstLWM6IzAwNjg1ODstLW11dGVkOiM0YzY0NzU7LS1saW5lOiNkNGRmZTY7LS1tb25vOkNvbnNvbGFzLG1vbm9zcGFjZX0KYnV0dG9ue2ZvbnQ6aW5oZXJpdDtjdXJzb3I6cG9pbnRlcjtjb2xvcjppbmhlcml0O2JhY2tncm91bmQ6d2hpdGU7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1saW5lKTtib3JkZXItcmFkaXVzOjEwcHg7cGFkZGluZzo5cHggMTVweDtmb250LXdlaWdodDo2MDB9CmJ1dHRvbjpob3ZlcjplbmFibGVke2JvcmRlci1jb2xvcjp2YXIoLS1jKTtiYWNrZ3JvdW5kOiNlZWY5ZjZ9YnV0dG9uOmZvY3VzLXZpc2libGV7b3V0bGluZTozcHggc29saWQgIzM1OGFmMjtvdXRsaW5lLW9mZnNldDoycHh9YnV0dG9uOmRpc2FibGVke2N1cnNvcjpkZWZhdWx0fQpoZWFkZXJ7YmFja2dyb3VuZDojMTAyYjNhO2NvbG9yOndoaXRlfWhlYWRlcj5kaXYsbWFpbnt3aWR0aDptaW4oMTEyMHB4LDk1JSk7bWFyZ2luOmF1dG99CmhlYWRlcj5kaXYsLnJvdywuYWN0aW9ucywudG9wLC5sb2dve2Rpc3BsYXk6ZmxleDthbGlnbi1pdGVtczpjZW50ZXI7Z2FwOjEycHh9LnJvdyxoZWFkZXI+ZGl2LC5hY3Rpb25zLC50b3B7anVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW47ZmxleC13cmFwOndyYXB9CmhlYWRlcj5kaXZ7cGFkZGluZzoxNXB4IDB9LmxvZ297Zm9udC1zaXplOjE4cHg7Zm9udC13ZWlnaHQ6Ym9sZH0ubG9nbyBzdmd7d2lkdGg6MzBweDtmaWxsOm5vbmU7c3Ryb2tlOiM3MWVlZDE7c3Ryb2tlLXdpZHRoOjIuNTtzdHJva2UtbGluZWpvaW46cm91bmR9CmhlYWRlciBidXR0b257YmFja2dyb3VuZDojMWU0MTUxO2NvbG9yOndoaXRlO2JvcmRlci1jb2xvcjojNGQ2OTc2O2ZvbnQtc2l6ZToxNHB4O3BhZGRpbmc6NXB4IDEycHh9aGVhZGVyIGJ1dHRvbjpob3ZlcjplbmFibGVke2JhY2tncm91bmQ6IzMxNWE2Yn0KbWFpbntkaXNwbGF5OmdyaWQ7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOjIyMnB4IG1pbm1heCgwLDFmcik7Z2FwOjIycHg7bWFyZ2luOjI0cHggYXV0byAzNnB4fQpzbWFsbCwubXV0ZWR7Y29sb3I6dmFyKC0tbXV0ZWQpO2ZvbnQtc2l6ZToxM3B4fWgxLGgyLGgzLHB7bWFyZ2luOjB9aDF7Zm9udC1zaXplOmNsYW1wKDIxcHgsMi4ydncsMjdweCk7bGluZS1oZWlnaHQ6MS40O21hcmdpbjoxMnB4IDAgNXB4fWgye2ZvbnQtc2l6ZToxN3B4O21hcmdpbjoxN3B4IDAgMTBweH1oM3tmb250LXNpemU6MTRweDtjb2xvcjp2YXIoLS1tdXRlZCk7bWFyZ2luOjhweCA2cHh9Cm5hdntkaXNwbGF5OmdyaWQ7Z2FwOjZweH1uYXYgYnV0dG9ue2Rpc3BsYXk6ZmxleDthbGlnbi1pdGVtczpjZW50ZXI7Z2FwOjExcHg7dGV4dC1hbGlnbjpsZWZ0O3BhZGRpbmc6MTFweDtib3JkZXItY29sb3I6dHJhbnNwYXJlbnQ7YmFja2dyb3VuZDp0cmFuc3BhcmVudH0KbmF2IGJ1dHRvbi5hY3RpdmV7YmFja2dyb3VuZDp3aGl0ZTtib3JkZXItY29sb3I6I2FkY2VjODtjb2xvcjp2YXIoLS1jKTtib3gtc2hhZG93OjAgM3B4IDdweCAjMTYzOTQ2MDl9bmF2IGJ7Zm9udDo2MDAgMTNweCB2YXIoLS1tb25vKTtjb2xvcjp2YXIoLS1tdXRlZCl9bmF2IGl7bWFyZ2luLWxlZnQ6YXV0bztmb250LXNpemU6MTJweDtmb250LXN0eWxlOm5vcm1hbDtmb250LXdlaWdodDo1MDA7Y29sb3I6Izg2NTAwYn0KYXNpZGUgYXJ0aWNsZXtwYWRkaW5nOjE2cHg7bWFyZ2luLXRvcDoyMnB4O2JvcmRlci10b3A6MXB4IHNvbGlkIHZhcigtLWxpbmUpfQphc2lkZSBzdHJvbmd7Zm9udC1zaXplOjI2cHg7Zm9udC12YXJpYW50LW51bWVyaWM6dGFidWxhci1udW1zfWFzaWRlIGFydGljbGUgcHttYXJnaW46OHB4IDB9Ci5jYXJke2JhY2tncm91bmQ6d2hpdGU7cGFkZGluZzpjbGFtcCgxN3B4LDIuNXZ3LDMycHgpO2JvcmRlcjoxcHggc29saWQgI2RjZTVlYTtib3JkZXItcmFkaXVzOjE5cHg7Ym94LXNoYWRvdzowIDZweCAyMnB4ICMxNjM5NDYwNn0KLnRhZ3tjb2xvcjp2YXIoLS1jKTtiYWNrZ3JvdW5kOiNlMWY0ZWU7Ym9yZGVyLXJhZGl1czo3cHg7cGFkZGluZzo0cHggMTBweDtmb250LXNpemU6MTNweDtmb250LXdlaWdodDpib2xkfQoucHJvZ3Jlc3N7ZGlzcGxheTpmbGV4O2dhcDo1cHg7YWxpZ24taXRlbXM6Y2VudGVyO2ZsZXgtd3JhcDp3cmFwfS5wcm9ncmVzcyBzcGFue3dpZHRoOjI0cHg7aGVpZ2h0OjZweDtiYWNrZ3JvdW5kOiNkYmU1ZWE7Ym9yZGVyLXJhZGl1czo0cHh9LnByb2dyZXNzIC5va3tiYWNrZ3JvdW5kOiMwMDgzNmJ9LnByb2dyZXNzIC5lcnJ7YmFja2dyb3VuZDojZGE4NzI3fS5wcm9ncmVzcyAubm93e2JhY2tncm91bmQ6IzQ1NmRiYX0KLnN0YWdle2JvcmRlci1yYWRpdXM6MTRweDtiYWNrZ3JvdW5kOiNmM2Y3ZmE7bWFyZ2luLXRvcDoxOHB4O3BhZGRpbmc6MThweDtvdmVyZmxvdzphdXRvfQouY2VsbHN7ZGlzcGxheTpmbGV4O2dhcDo3cHg7bWFyZ2luOjhweCBhdXRvIDE0cHg7bWF4LXdpZHRoOjY1MHB4O2p1c3RpZnktY29udGVudDpjZW50ZXJ9Ci5jZWxse3RleHQtYWxpZ246Y2VudGVyO2ZsZXg6MTttaW4td2lkdGg6MjlweDttYXgtd2lkdGg6OTBweH0uY2VsbCBzbWFsbHtmb250OjEzcHggdmFyKC0tbW9ubyk7ZGlzcGxheTpibG9jazttYXJnaW46NXB4IDB9LmNlbGwgYntkaXNwbGF5OmJsb2NrO2ZvbnQ6NjAwIDIxcHgvMi40IHZhcigtLW1vbm8pO2JhY2tncm91bmQ6d2hpdGU7Ym9yZGVyLXJhZGl1czo5cHg7Ym9yZGVyOjFweCBzb2xpZCAjYzlkN2UwfQouY2VsbCBlbXtkaXNwbGF5OmJsb2NrO2NvbG9yOiMwNzVmNTc7Zm9udDo2MDAgMTNweC8xLjcgdmFyKC0tbW9ubyk7d2hpdGUtc3BhY2U6bm93cmFwO21pbi1oZWlnaHQ6MS43ZW19Ci5jZWxsLmhpdCBiLC5saWdodC5oaXR7YmFja2dyb3VuZDojMDA2ODU4O2NvbG9yOndoaXRlO2JvcmRlci1jb2xvcjojMDA2ODU4O2FuaW1hdGlvbjpwb3AgLjIzcyBlYXNlLW91dH0uY2VsbC5zcmMgYntiYWNrZ3JvdW5kOiNkOGU3ZmY7Y29sb3I6IzE3M2Y4MDtib3JkZXItY29sb3I6Izk0YjZlY30KLmNlbGwuZGltIGJ7YmFja2dyb3VuZDojZTVlYmVlO2NvbG9yOiM1MjY2NzM7dGV4dC1kZWNvcmF0aW9uOmxpbmUtdGhyb3VnaH0KcHJle2JhY2tncm91bmQ6IzEwMmIzYTtjb2xvcjojZWRmZmY5O3BhZGRpbmc6MTJweCAxNnB4O2JvcmRlci1yYWRpdXM6MTBweDtvdmVyZmxvdzphdXRvO21hcmdpbjo4cHggMCAwO2ZvbnQ6MTRweC8xLjcgdmFyKC0tbW9ubyk7dGFiLXNpemU6NH0KLmNob2ljZXN7ZGlzcGxheTpncmlkO2dyaWQtdGVtcGxhdGUtY29sdW1uczoxZnIgMWZyO2dhcDoxMHB4fS5jaG9pY2VzIGJ1dHRvbntkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2dhcDoxMnB4O3RleHQtYWxpZ246bGVmdDtwYWRkaW5nOjEycHg7Zm9udC13ZWlnaHQ6NTAwO292ZXJmbG93LXdyYXA6YW55d2hlcmV9CmtiZHtiYWNrZ3JvdW5kOiNlZGYyZjY7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1saW5lKTtwYWRkaW5nOjRweCA4cHg7Ym9yZGVyLXJhZGl1czo2cHg7Y29sb3I6IzM4NTM2NDtmb250OjYwMCAxM3B4IHZhcigtLW1vbm8pfQpidXR0b24ucmlnaHR7Ym9yZGVyLWNvbG9yOiMwOTgxNmM7Y29sb3I6IzAwNTc0OTtiYWNrZ3JvdW5kOiNlN2Y3ZjF9YnV0dG9uLndyb25ne2JvcmRlci1jb2xvcjojYzU2NzQ0O2NvbG9yOiM4YjMyMWU7YmFja2dyb3VuZDojZmZmMmU5fQouYWN0aW9uc3ttYXJnaW4tdG9wOjE4cHh9LnByaW1hcnksLnByaW1hcnk6aG92ZXI6ZW5hYmxlZHtiYWNrZ3JvdW5kOnZhcigtLWMpO2NvbG9yOndoaXRlO2JvcmRlci1jb2xvcjp2YXIoLS1jKX0ucHJpbWFyeTpob3ZlcjplbmFibGVke2JhY2tncm91bmQ6IzAwNGU0MX0KLmZlZWRiYWNre3BhZGRpbmc6MTVweCAxN3B4O21hcmdpbi10b3A6MTZweDtiYWNrZ3JvdW5kOiNlYWY3ZjM7Ym9yZGVyLWxlZnQ6NHB4IHNvbGlkIHZhcigtLWMpO2JvcmRlci1yYWRpdXM6NnB4O2FuaW1hdGlvbjpwb3AgLjJzIGVhc2Utb3V0fQouZmVlZGJhY2suYmFke2JhY2tncm91bmQ6I2ZmZjRlNjtib3JkZXItY29sb3I6I2M1N2ExOH0uZmVlZGJhY2sgYntkaXNwbGF5OmJsb2NrO21hcmdpbi1ib3R0b206NHB4fQoubGlnaHRze2Rpc3BsYXk6Z3JpZDtncmlkLXRlbXBsYXRlLWNvbHVtbnM6cmVwZWF0KDUsMWZyKTtnYXA6NnB4O3dpZHRoOm1pbigxMDAlLDIzMnB4KTttYXJnaW46MTJweCBhdXRvfQoubGlnaHR7YXNwZWN0LXJhdGlvOjE7ZGlzcGxheTpncmlkO3BsYWNlLWl0ZW1zOmNlbnRlcjtiYWNrZ3JvdW5kOiNkYmU2ZWQ7Y29sb3I6IzM4NGU1Yjtmb250OmJvbGQgMTZweCB2YXIoLS1tb25vKTtib3JkZXItcmFkaXVzOjdweH0KLmxpZ2h0Lm9ue2JhY2tncm91bmQ6I2ZmZGI3ZTtjb2xvcjojNjk0MjA5fS5saWdodC5tYXJre291dGxpbmU6MnB4IHNvbGlkICMxNzUzOTM7b3V0bGluZS1vZmZzZXQ6MXB4fQoucmVzdWx0e3BhZGRpbmc6MTJweCAwO2JvcmRlci1ib3R0b206MXB4IHNvbGlkIHZhcigtLWxpbmUpfS5yZXN1bHQgYntmb250LXNpemU6MTZweH0uc2NvcmV7Zm9udC1zaXplOjQycHg7Y29sb3I6dmFyKC0tYyl9CiN3YXJuaW5ne2JhY2tncm91bmQ6I2ZmZjFjZTt0ZXh0LWFsaWduOmNlbnRlcn0gW2hpZGRlbl17ZGlzcGxheTpub25lIWltcG9ydGFudH0KQGtleWZyYW1lcyBwb3B7ZnJvbXt0cmFuc2Zvcm06dHJhbnNsYXRlWSg0cHgpO29wYWNpdHk6LjZ9fQpAbWVkaWEobWF4LXdpZHRoOjc4MHB4KXttYWlue2Rpc3BsYXk6YmxvY2s7bWFyZ2luLXRvcDoxMHB4fW5hdntkaXNwbGF5OmZsZXg7b3ZlcmZsb3c6YXV0bztwYWRkaW5nLWJvdHRvbTo5cHh9bmF2IGJ1dHRvbntmbGV4Om5vbmU7cGFkZGluZzo3cHggMTBweDtnYXA6NXB4O2ZvbnQtc2l6ZToxNHB4fWFzaWRlIGFydGljbGUsYXNpZGUgaDMsbmF2IGJ7ZGlzcGxheTpub25lfS5zdGFnZXtwYWRkaW5nOjEycHh9LmNlbGxze2dhcDo0cHh9LmNlbGwgYntmb250LXNpemU6MTZweH0uY2VsbCBlbXtmb250LXNpemU6MTFweH0uY2hvaWNlc3tncmlkLXRlbXBsYXRlLWNvbHVtbnM6MWZyfS5jaG9pY2VzIGJ1dHRvbntwYWRkaW5nOjlweH0ubG9nb3tmb250LXNpemU6MTZweH1oZWFkZXI+ZGl2e2dhcDo2cHh9LnByb2dyZXNzIHNwYW57d2lkdGg6MTVweH0uY2FyZHtib3JkZXItcmFkaXVzOjEzcHh9cHJle2ZvbnQtc2l6ZToxM3B4fS5hY3Rpb25zIHNtYWxse2Rpc3BsYXk6bm9uZX19CkBtZWRpYShwcmVmZXJzLXJlZHVjZWQtbW90aW9uOnJlZHVjZSl7KnthbmltYXRpb246bm9uZSFpbXBvcnRhbnR9fQo8L3N0eWxlPjwvaGVhZD48Ym9keT4KPGhlYWRlcj48ZGl2PjxkaXYgY2xhc3M9ImxvZ28iPjxzdmcgdmlld0JveD0iMCAwIDMyIDMyIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTQgN2gxMGw1IDktNSA5SDRsNS05ek0yMCA3bDYgOS02IDkiLz48L3N2Zz7nrpfms5XmjqjmvJQ8L2Rpdj48ZGl2IGNsYXNzPSJyb3ciPjxzcGFuIGlkPSJ0b3RhbCI+PC9zcGFuPjxidXR0b24gaWQ9ImNsb3NlIiBoaWRkZW4+6L+U5Zue5YGa6aKYIMOXPC9idXR0b24+PC9kaXY+PC9kaXY+PC9oZWFkZXI+CjxkaXYgaWQ9Indhcm5pbmciIGhpZGRlbj7lvZPliY3ml6Dms5Xkv53lrZjov5vluqbvvIzlhbPpl63lkI7mnKzmrKHorrDlvZXkvJrkuKLlpLHjgII8L2Rpdj4KPG1haW4+PGFzaWRlPjxoMz7pgInmi6norq3nu4M8L2gzPjxuYXYgaWQ9Im5hdiI+PC9uYXY+PGFydGljbGUgaWQ9InN0YXRzIj48L2FydGljbGU+PC9hc2lkZT4KPHNlY3Rpb24gaWQ9ImNhcmQiIGNsYXNzPSJjYXJkIiBhcmlhLWxhYmVsPSLmjqjmvJTnu4PkuaAiPjwvc2VjdGlvbj48L21haW4+CjxzY3JpcHQ+Cid1c2Ugc3RyaWN0JzsKY29uc3QgJD1pZD0+ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoaWQpLCBuYW1lcz1bJ+S6jOWIhui+ueeVjCcsJ+S4gOe7tOW3ruWIhicsJ+acieW6j+mbhuWQiCcsJ+WKqOaAgeinhOWIkicsJ+W8gOWFs+aemuS4viddOwpjb25zdCByYW5kPW49Pk1hdGguZmxvb3IoTWF0aC5yYW5kb20oKSpuKSwgcmFuZ2U9KGEsYik9PmErcmFuZChiLWErMSk7CmZ1bmN0aW9uIHNodWZmbGUoYXJyKXtjb25zdCBhPWFyci5zbGljZSgpO2ZvcihsZXQgaT1hLmxlbmd0aC0xO2k+MDtpLS0pe2NvbnN0IGo9cmFuZChpKzEpO1thW2ldLGFbal1dPVthW2pdLGFbaV1dfXJldHVybiBhfQpjb25zdCBlc2M9cz0+U3RyaW5nKHMpLnJlcGxhY2UoLyYvZywnJmFtcDsnKS5yZXBsYWNlKC88L2csJyZsdDsnKS5yZXBsYWNlKC8+L2csJyZndDsnKTsKZnVuY3Rpb24gY2VsbHMoYSxtYXJrcz17fSxoaXQ9W10sc3JjPVtdLGRpbT1bXSl7CiByZXR1cm4gJzxkaXYgY2xhc3M9ImNlbGxzIj4nK2EubWFwKCh2LGkpPT4nPGRpdiBjbGFzcz0iY2VsbCAnKyhoaXQuaW5jbHVkZXMoaSk/J2hpdCc6c3JjLmluY2x1ZGVzKGkpPydzcmMnOmRpbS5pbmNsdWRlcyhpKT8nZGltJzonJykrJyI+PHNtYWxsPicraSsnPC9zbWFsbD48Yj4nK2VzYyh2KSsnPC9iPjxlbT4nKyhtYXJrc1tpXXx8JycpKyc8L2VtPjwvZGl2PicpLmpvaW4oJycpKyc8L2Rpdj4nCn0KZnVuY3Rpb24gcXVlc3Rpb24oaWQsdGl0bGUsZGVzYyxiZWZvcmUsYWZ0ZXIsY29kZSxhc2ssYW5zd2VyLGRpc3RyYWN0b3JzLGhpbnQsd2h5KXsKIGNvbnN0IGNvcnJlY3Q9U3RyaW5nKGFuc3dlciksb3B0cz1zaHVmZmxlKFtjb3JyZWN0LC4uLnNodWZmbGUoWy4uLm5ldyBTZXQoZGlzdHJhY3RvcnMubWFwKFN0cmluZykpXS5maWx0ZXIoeD0+eCE9PWNvcnJlY3QpKS5zbGljZSgwLDMpXSk7CiByZXR1cm4ge2lkLHRpdGxlLGRlc2MsYmVmb3JlLGFmdGVyLGNvZGUsYXNrLGNvcnJlY3Qsb3B0cyxoaW50LHdoeSxwaWNrOm51bGwsaGVscDpmYWxzZX0KfQpmdW5jdGlvbiBiaW5hcnkoKXsKIGNvbnN0IGE9W3JhbmdlKDEsNCldO2ZvcihsZXQgaT0xO2k8NztpKyspYS5wdXNoKGFbaS0xXStyYW5nZSgxLDQpKTsKIGFbMl09YVszXTtjb25zdCB4PVthWzNdLGFbM10sYVs0XSsxLGFbNl0rMSxhWzBdLTFdW3JhbmQoNSldOwogbGV0IGw9MCxyPTYsYW5zPTc7Y29uc3QgZnJhbWVzPVtdOwogd2hpbGUobDw9cil7CiAgY29uc3QgbT0obCtyKT4+MSxvaz1hW21dPj14LG5sPW9rP2w6bSsxLG5yPW9rP20tMTpyLG5hPW9rP206YW5zOwogIGZyYW1lcy5wdXNoKHtsLHIsYW5zLG0sbmwsbnIsbmEsb2t9KTtsPW5sO3I9bnI7YW5zPW5hCiB9CiBjb25zdCBmPWZyYW1lc1tyYW5kKDIpXSxmbXQ9KGwscixhbnMpPT4nWycrbCsnLCAnK3IrJ13vvIxhbnMgPSAnK2FuczsKIGZ1bmN0aW9uIHZpZXcobCxyLGFucyxtKXsKICBjb25zdCBtYXJrcz17fTsgZm9yKGNvbnN0IFtpLGxhYmVsXSBvZiBbW2wsJ2wnXSxbciwnciddLFttLCdtaWQnXV0paWYoaSE9bnVsbCltYXJrc1tpXT1bbWFya3NbaV0sbGFiZWxdLmZpbHRlcihCb29sZWFuKS5qb2luKCcvJyk7CiAgcmV0dXJuICfnm67moIcgeCA9ICcreCsn44CAwrfjgIAnK2ZtdChsLHIsYW5zKStjZWxscyhhLG1hcmtzLG09PW51bGw/W106W21dLGFuczw3P1thbnNdOltdLGEubWFwKChfLGkpPT5pPGx8fGk+cj9pOi0xKSkKIH0KIGNvbnN0IHttLG9rLG5sLG5yLG5hfT1mOwogcmV0dXJuIHF1ZXN0aW9uKDAsJ+aJvuWIsOesrOS4gOS4quS4jeWwj+S6jiB4IOeahOaVsCcsJ+S9v+eUqOmXreWMuumXtCBbbCwgcl3jgIJhbnMg5Yid5aeL5Li65pWw57uE6ZW/5bqmIDfvvIzooajnpLrov5jmsqHmnInmib7liLDlgJnpgInkvY3nva7jgILok53oibLooajnpLrlt7LorrDlvZXnmoTlgJnpgInvvIznu7/oibLooajnpLrmnKzova4gbWlk44CCJyx2aWV3KGYubCxmLnIsZi5hbnMsbSksdmlldyhubCxucixuYSxudWxsKSwKICdpbnQgbWlkID0gbCArIChyIC0gbCkgLyAyO1xuaWYgKGFbbWlkXSA+PSB4KSBhbnMgPSBtaWQsIHIgPSBtaWQgLSAxO1xuZWxzZSBsID0gbWlkICsgMTsnLAogJ+aJp+ihjOi/meS4gOi9ruWQju+8jOaQnOe0ouWMuumXtOWSjCBhbnMg5piv5LuA5LmI77yfJyxmbXQobmwsbnIsbmEpLFtmbXQoZi5sLG0tMSxtKSxmbXQobSsxLGYucixmLmFucyksZm10KGYubCxtLG0pLGZtdChtLGYucixmLmFucyksZm10KGYubCxtLTEsZi5hbnMpLGZtdChtKzEsZi5yLG0pXSwKICflhYjmr5TovoMgYVttaWRdIOS4jiB444CC5Y2z5L2/55u4562J77yM5Lmf6KaB6ICD6JmR5bem6L655piv5ZCm6L+Y5pyJ55u45ZCM55qE5pWw44CCJywKICdhWycrbSsnXSA9ICcrYVttXSsob2s/JyDiiaUgJyt4KyfjgILlhYjorrDkuIvkuIvmoIcgJyttKyfvvIzlho3ljrvlt6bovrnmib7mm7Tml6nnmoTkvY3nva7vvIzmiYDku6UgciDlj5jkuLogJytucisn44CCJzonIDwgJyt4KyfjgILlroPlkozlt6bovrnpg73lpKrlsI/vvIxsIOenu+WIsCAnK25sKyfvvIxhbnMg5LiN5Y+Y44CCJykrJ+e7p+e7reaQnOe0ou+8jOacgOe7iOi/lOWbniAnK2FucysoYW5zPT09Nz8n77yM5LiN6IO96K6/6ZeuIGFbN13jgIInOifjgIInKSkKfQpmdW5jdGlvbiBkaWZmKCl7CiBjb25zdCBhPUFycmF5LmZyb20oe2xlbmd0aDo2fSwoKT0+cmFuZ2UoMSw4KSksbD1yYW5nZSgwLDMpLHI9cmFuZ2UobCw1KSx2PVstMywtMiwyLDRdW3JhbmQoNCldOwogY29uc3QgZD1hLm1hcCgoeCxpKT0+eC0oYVtpLTFdfHwwKSkuY29uY2F0KDApLGI9ZC5zbGljZSgpO2JbbF0rPXY7YltyKzFdLT12OwogY29uc3Qgb3V0PWEubWFwKCh4LGkpPT54KyhpPj1sJiZpPD1yP3Y6MCkpOwogY29uc3QgZm10PShpLGosayk9PidkWycraSsnXSAnKyhrPjA/Jys9JzonLT0nKSsnICcrTWF0aC5hYnMoaykrJ++8jGRbJytqKyddICcrKGs+MD8nLT0nOicrPScpKycgJytNYXRoLmFicyhrKTsKIHJldHVybiBxdWVzdGlvbigxLCforqnlop7ph4/mgbDlpb3lgZzlnKjlj7Pnq6/ngrknLCfnu5kgYSDnmoTpl63ljLrpl7QgWycrbCsnLCAnK3IrJ10g57uf5LiA5Yqg5LiKICcrdisn44CC5LiL5qCH5LuOIDAg5byA5aeL77yMZFs2XSDmmK/pooTnlZnnmoTlk6jlhbXjgIInLCfljp/mlbDnu4QgYScrY2VsbHMoYSx7W2xdOidsJyxbcl06bD09PXI/J2wvcic6J3InfSxhLm1hcCgoXyxpKT0+aT49bCYmaTw9cj9pOi0xKSkrJ+W9k+WJjeW3ruWIhiBkJytjZWxscyhkLHs2Oiflk6jlhbUnfSksJ+S/ruaUueWQjueahOW3ruWIhiBkJytjZWxscyhiLHtbbF06J2wnLFtyKzFdOidyKzEnfSxbbCxyKzFdKSsn57Sv5Yqg6L+Y5Y6f5ZCO55qEIGEnK2NlbGxzKG91dCksCiAnZm9yIChpbnQgaSA9IDE7IGkgPCA2OyArK2kpIGRbaV0gKz0gZFtpLTFdOycsJ+i/mOWOn+WJje+8jOmcgOimgeWvuSBkIOWBmuWTquS4pOasoeS/ruaUue+8nycsZm10KGwscisxLHYpLFtmbXQobCxyLHYpLGZtdChsLHIrMSwtdiksZm10KGwrMSxyKzEsdildLCfku47lk6rkuIDmoLzlvIDlp4vnlJ/mlYjvvJ/nrKzkuIDmoLzkuI3or6Xlj5flvbHlk43nmoTkvY3nva7lnKjlk6rph4zvvJ8nLAogJ+S7jiBkWycrbCsnXSDlvIDlp4vlj6DliqAgJyt2KyfvvIzliLAgZFsnKyhyKzEpKyddIOWkhOeUqOebuOWPjeaVsOaKtea2iOOAguiLpeWcqCByIOWkhOaKtea2iO+8jOacgOWQjuS4gOS4quimgeaUueeahOaVsOWwseiiq+a8j+aOieS6huOAgicrKHI9PT01PyfmnKzpopjmirXmtojngrnlnKjlk6jlhbXvvIzovpPlh7rlj6rlj5bliY0gNiDmoLzjgIInOicnKSkKfQpmdW5jdGlvbiBvcmRlcmVkKCl7CiBjb25zdCBhPVtyYW5nZSgzLDcpXTt3aGlsZShhLmxlbmd0aDw1KWEucHVzaChhLmF0KC0xKStyYW5nZSgyLDcpKTsKIGNvbnN0IHg9W2FbMF0tMixhWzRdKzMsYVsyXSxhWzFdKzEsYVszXS0xXVtyYW5kKDUpXSxpPWEuZmluZEluZGV4KHk9Pnk+PXgpLGxlZnQ9aTwwPzQ6aS0xOwogY29uc3QgaWRzPVtpLGxlZnRdLmZpbHRlcihqPT5qPj0wKSxkaXN0PU1hdGgubWluKC4uLmlkcy5tYXAoaj0+TWF0aC5hYnMoYVtqXS14KSkpOwogY29uc3QgZm10PShqLGspPT4oajwwPydlbmQoKSc6YVtqXSkrJ++8jOi3neemuyAnK2s7CiByZXR1cm4gcXVlc3Rpb24oMiwn5p+l5om+5paw5pWw55qE5pyA6L+R6YK7Jywn5b6AIHNldCDmj5LlhaUgJyt4Kycg5LmL5YmN77yM5YWI5om+5a6D5LiO5bey5pyJ5YWD57Sg55qE5pyA5bCP57ud5a+55beu44CC5LiL6Z2i5oyJ5Y2H5bqP5bGV56S66ZuG5ZCI44CCJywn5p+l6K+iIHggPSAnK3grY2VsbHMoYSksJ+ajgOafpSBpdCDkuI7liY3pqbHvvIznu7/oibLkuLrmnIDov5HlgLwnK2NlbGxzKGEse1tsZWZ0XToncHJldicsW2ldOidpdCd9LGlkcy5maWx0ZXIoaj0+TWF0aC5hYnMoYVtqXS14KT09PWRpc3QpLGlkcyksCiAnYXV0byBpdCA9IHMubG93ZXJfYm91bmQoeCk7JywnaXQg5oyH5ZCR55qE5YC877yI5oiWIGVuZO+8ieWSjOacgOWwj+i3neemu+WIhuWIq+aYr++8nycsZm10KGksZGlzdCksW2ZtdChsZWZ0LGRpc3QpLGZtdChpLGRpc3QrMSksZm10KGksZGlzdCsyKSxmbXQoKGkrMSklNSxkaXN0KzEpXSwKICdsb3dlcl9ib3VuZCDmib7nrKzkuIDkuKog4omlIHgg55qE5YC844CC5YWI5qOA5p+lIGl0IOaYr+WQpuS4uiBlbmQoKe+8jOWGjeeci+iDveWQpuWPluWJjempseOAgicsCiAoaTwwPyfmiYDmnInmlbDpg73mr5QgeCDlsI/vvIxpdCDnrYnkuo4gZW5kKCnvvIzlj6rog73lj5bliY3pqbHjgIInOmk9PT0wPydpdCDnrYnkuo4gYmVnaW4oKe+8jOS4jeiDveWGjeWQkeW3pui1sOOAgic6J+WPqumcgOajgOafpSBpdCDlkozlroPnmoTliY3pqbHjgIInKSsn5YCZ6YCJ6Led56a75Li6ICcraWRzLm1hcChqPT4nfCcrYVtqXSsnIOKIkiAnK3grJ3wgPSAnK01hdGguYWJzKGFbal0teCkpLmpvaW4oJ+OAgScpKyfjgILoi6XlhYjmj5LlhaUgeO+8jOWGjeafpeivouWwseS8muaKiuWug+iHquW3seS5n+eul+i/m+WOu+OAgicpCn0KZnVuY3Rpb24gZHAoKXsKIGNvbnN0IGE9WzAsLi4uQXJyYXkuZnJvbSh7bGVuZ3RoOjV9LCgpPT5yYW5nZSgxLDkpKV0sZD1bMCxhWzFdXSxpPXJhbmdlKDMsNSk7CiBmb3IobGV0IGo9MjtqPD1pO2orKylkW2pdPU1hdGgubWluKGRbai0xXSxkW2otMl0pK2Fbal07CiBmdW5jdGlvbiB2aWV3KHNob3cpe3JldHVybiAn5q+P5qC85Luj5Lu3JytjZWxscyhhLHtbaV06J2knfSxbaV0pKyfliLDovr7or6XmoLznmoTmnIDkvY7mgLvku6Pku7cgZHAnK2NlbGxzKGEubWFwKChfLGopPT5qPGl8fHNob3cmJmo9PT1pP2Rbal06aj09PWk/Jz8nOifCtycpLHtbaS0yXTonaS0yJyxbaS0xXTonaS0xJ30sc2hvdz9baV06W10sW2ktMSxpLTJdKX0KIHJldHVybiBxdWVzdGlvbigzLCfmnIDlkI7kuIDmraXku47lk6rph4zmnaXvvJ8nLCfku44gMCDlj7fmoLzlh7rlj5HvvIzmr4/mrKHot7MgMSDmiJYgMiDmoLzvvIzokL3lnKjlk6rmoLzlsLHku5jor6XmoLznmoTku6Pku7fjgILlv4XpobvokL3lnKjnrKwgJytpKycg5qC844CCJyx2aWV3KGZhbHNlKSx2aWV3KHRydWUpLCdkcFswXSA9IDA7XG5kcFsxXSA9IGNvc3RbMV07JywnZHBbJytpKyddIOW6lOivpeWhq+WkmuWwke+8nycsZFtpXSxbZFtpLTJdLGRbaS0xXSxkW2ktMV0rZFtpLTJdK2FbaV0sYVtpXSxkW2ldKzEsZFtpXSsyXSwKICflhYjmib7og73kuIDmraXot7PliLDnm67moIfnmoTkuKTkuKrmoLzlrZDjgILlroPku6znmoQgZHAg5bey57uP5YyF5ous5Lul5YmN5LuY6L+H55qE5Luj5Lu344CCJywn5LuOICcrKGktMikrJyDmnaXopoHku5ggJytkW2ktMl0rJyArICcrYVtpXSsn77yM5LuOICcrKGktMSkrJyDmnaXopoHku5ggJytkW2ktMV0rJyArICcrYVtpXSsn44CC5Lik5p2h6Lev5Y+q6LWw5LiA5p2h77yM5Y+W6L6D5bCP5YC8ICcrZFtpXSsn44CCJykKfQpmdW5jdGlvbiBsaWdodHMoKXsKIGNvbnN0IHJvdz1yYW5nZSgxLDQpLGNvbD1yYW5kKDUpLGE9QXJyYXkuZnJvbSh7bGVuZ3RoOjI1fSwoKT0+cmFuZCgyKSk7Zm9yKGxldCBqPTA7ajxyb3cqNTtqKyspYVtqXT0xOwogY29uc3QgdGFyZ2V0PXJvdyo1K2NvbDthW3RhcmdldF09MDsKIGNvbnN0IHByZXNzPXRhcmdldCs1LGFmZmVjdGVkPVtwcmVzcyx0YXJnZXQscHJlc3MrNSxjb2w/cHJlc3MtMTotMSxjb2w8ND9wcmVzcysxOi0xXS5maWx0ZXIoaT0+aT49MCYmaTwyNSk7CiBjb25zdCBmbXQ9aT0+J+esrCAnKyhNYXRoLmZsb29yKGkvNSkrMSkrJyDooYzvvIznrKwgJysoaSU1KzEpKycg5YiXJzsKIGZ1bmN0aW9uIHZpZXcoc2hvdyl7cmV0dXJuIChzaG93Pyfnu7/oibLmoLzooqvnv7vovazvvIzok53moYbkuLrljp/nm67moIcnOifok53moYbmoIflh7ropoHngrnkuq7nmoTnga/vvIwxIOS6ruOAgTAg54GtJykrJzxkaXYgY2xhc3M9ImxpZ2h0cyI+JythLm1hcCgoeCxpKT0+e2NvbnN0IGhpdD1zaG93JiZhZmZlY3RlZC5pbmNsdWRlcyhpKSx2PWhpdD8xLXg6eDtyZXR1cm4gJzxkaXYgY2xhc3M9ImxpZ2h0ICcrKHY/J29uICc6JycpKyhoaXQ/J2hpdCAnOicnKSsoaT09PXRhcmdldD8nbWFyayc6JycpKyciPicrdisnPC9kaXY+J30pLmpvaW4oJycpKyc8L2Rpdj4nfQogcmV0dXJuIHF1ZXN0aW9uKDQsJ+S4iuS4gOihjOeahOeBr++8jOiwgei/mOiDveaUueWPmO+8nycsJ+aMieS4gOS4i+S8mue/u+i9rOiHqui6q+WSjOS4iuS4i+W3puWPs+OAguesrCAxIOiHsyAnK3JvdysnIOihjOeahOaMieazleW3suWbuuWumu+8jOS4jeiDveWGjeaMieOAguimgeiuqeaJgOacieeBr+acgOe7iOWFqOS6ruOAgicsdmlldyhmYWxzZSksdmlldyh0cnVlKSwKICdpZiAoZ1tpXVtqXSA9PSBcJzBcJykgZmxpcCggLyog6YCJ5ZOq5LiA5qC877yfICovICk7Jywn6KaB54K55Lqu6JOd5qGG5Lit55qE54Gv77yM5o6l5LiL5p2l5b+F6aG75oyJ5ZOq5LiA5qC877yfJyxmbXQocHJlc3MpLFtmbXQodGFyZ2V0KSxmbXQocHJlc3MrKGNvbD09PTQ/LTE6MSkpLGZtdCh0YXJnZXQtNSldLCfog73lvbHlk43nm67moIfnmoTlj6rmnInlroPoh6rlt7Hlkozlm5vkuKrnm7jpgrvmoLzjgILmjpLpmaTkuI3og73lho3mjInnmoTooYzjgIInLCflj6rmnInmraPkuIvmlrnnmoTnga/ov5jlhYHorrjmjInvvIzlv4XpobvmjIkgJytmbXQocHJlc3MpKyfjgILpppbooYzmjInms5XkuIDml6bnoa7lrprvvIzlkI7pnaLmr4/ooYzpg73nlLHkuIrkuIDooYzlhrPlrprjgILmnIDlkI7ov5jopoHmo4Dmn6XmnKvooYzmmK/lkKblhajkuq7jgIInKQp9CmNvbnN0IGdlbmVyYXRvcnM9W2JpbmFyeSxkaWZmLG9yZGVyZWQsZHAsbGlnaHRzXSwga2V5PSdvai5yZWFzb25pbmcudjEnOwpmdW5jdGlvbiBmcmVzaCgpe3JldHVybiB7bW9kZTotMSxyb3VuZDpbXSxhdDowLGRvbmU6MCxoaXQ6MCx3ZWFrOltdLHNlZW46W10sbGFzdDpbXX19CmxldCBzdD1mcmVzaCgpOwp0cnl7Y29uc3QgZGF0YT1KU09OLnBhcnNlKGxvY2FsU3RvcmFnZS5nZXRJdGVtKGtleSkpO2lmKGRhdGEmJkFycmF5LmlzQXJyYXkoZGF0YS5yb3VuZCkmJkFycmF5LmlzQXJyYXkoZGF0YS53ZWFrKSYmQXJyYXkuaXNBcnJheShkYXRhLmxhc3QpKXN0PWRhdGF9Y2F0Y2h7JCgnd2FybmluZycpLmhpZGRlbj1mYWxzZX0KZnVuY3Rpb24gc2F2ZSgpe3RyeXtsb2NhbFN0b3JhZ2Uuc2V0SXRlbShrZXksSlNPTi5zdHJpbmdpZnkoc3QpKX1jYXRjaHskKCd3YXJuaW5nJykuaGlkZGVuPWZhbHNlfX0KZnVuY3Rpb24gbWFrZShpKXsKIGxldCB0O2ZvcihsZXQgaj0wO2o8MTU7aisrKXt0PWdlbmVyYXRvcnNbaV0oKTtpZihzdC5sYXN0W2ldIT09dC5iZWZvcmUpYnJlYWt9CiBzdC5sYXN0W2ldPXQuYmVmb3JlO3JldHVybiB0Cn0KZnVuY3Rpb24gc3RhcnQobW9kZSl7CiBjb25zdCBpZHM9bW9kZT09PS0xP1suLi5zdC53ZWFrLC4uLnNodWZmbGUoWzAsMSwyLDMsNF0uZmlsdGVyKGk9PiFzdC53ZWFrLmluY2x1ZGVzKGkpKSldOm1vZGU9PT0tMj9zdC53ZWFrLnNsaWNlKCk6QXJyYXkoMykuZmlsbChtb2RlKTsKIGlmKCFpZHMubGVuZ3RoKXJldHVybjsKIHN0Lm1vZGU9bW9kZTtzdC5hdD0wO3N0LnJvdW5kPWlkcy5tYXAobWFrZSk7c2F2ZSgpO3JlbmRlcigpCn0KZnVuY3Rpb24gYnV0dG9uKGxhYmVsLGZuLGNscz0nJyl7CiBjb25zdCBlbD1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCdidXR0b24nKTtlbC5jbGFzc05hbWU9Y2xzO2VsLnRleHRDb250ZW50PWxhYmVsO2VsLm9uY2xpY2s9Zm47cmV0dXJuIGVsCn0KZnVuY3Rpb24gY2hvb3NlTW9kZShpKXsKIGlmKHN0LmF0PHN0LnJvdW5kLmxlbmd0aCYmc3Qucm91bmQuc29tZSh0PT50LnBpY2shPT1udWxsKSYmIWNvbmZpcm0oJ+WIh+aNouWQjuWwhuW8gOWni+aWsOS4gOi9ru+8jOW3suetlOiusOW9leS8muS/neeVmeOAgue7p+e7reWQl++8nycpKXJldHVybjsKIHN0YXJ0KGkpCn0KZnVuY3Rpb24gc2lkZWJhcigpewogJCgndG90YWwnKS50ZXh0Q29udGVudD0n57Sv6K6hICcrc3QuZG9uZSsnIOmimCc7CiAkKCduYXYnKS5yZXBsYWNlQ2hpbGRyZW4oKTsKIGZvcihjb25zdCBbaSxuXSBvZiBbWy0xLCfnu7zlkIjnu4PkuaAnXSxbLTIsJ+mUmemimOmHjee7gyddLC4uLm5hbWVzLm1hcCgobixpKT0+W2ksbl0pXSl7CiAgY29uc3QgYj1idXR0b24oJycsKCk9PmNob29zZU1vZGUoaSksaT09PXN0Lm1vZGU/J2FjdGl2ZSc6JycpOwogIGIuaW5uZXJIVE1MPSc8Yj4nKyhpPT09LTE/J+Kcpic6aT09PS0yPyfihrsnOicwJysoaSsxKSkrJzwvYj4nK24rKGk9PT0tMj8nPGk+JytzdC53ZWFrLmxlbmd0aCsnIOmhuTwvaT4nOnN0LndlYWsuaW5jbHVkZXMoaSk/JzxpPuW+hee7gzwvaT4nOicnKTsKICBpZihpPT09LTImJiFzdC53ZWFrLmxlbmd0aCliLmRpc2FibGVkPXRydWU7CiAgaWYoaT09PXN0Lm1vZGUpYi5zZXRBdHRyaWJ1dGUoJ2FyaWEtY3VycmVudCcsJ3RydWUnKTsKICAkKCduYXYnKS5hcHBlbmQoYikKIH0KICQoJ3N0YXRzJykuaW5uZXJIVE1MPSc8c21hbGw+54us56uL562U5a+5IC8g5bey562UPC9zbWFsbD48cD48c3Ryb25nPicrc3QuaGl0Kyc8L3N0cm9uZz4gLyAnK3N0LmRvbmUrJzwvcD48c21hbGw+562U6ZSZ5oiW55yL6L+H5o+Q56S655qE55+l6K+G54K55Lya5Yqg5YWl6YeN57uD44CC54us56uL562U5a+55LiA6YGT5paw6aKY5ZCO56e75Ye644CCPC9zbWFsbD4nCn0KZnVuY3Rpb24gYW5zd2VyKHYpewogY29uc3QgdD1zdC5yb3VuZFtzdC5hdF07aWYoIXR8fHQucGljayE9PW51bGx8fCF0Lm9wdHMuaW5jbHVkZXModikpcmV0dXJuOwogdC5waWNrPXY7c3QuZG9uZSsrOwogaWYodj09PXQuY29ycmVjdCYmIXQuaGVscCl7c3QuaGl0Kys7c3Qud2Vhaz1zdC53ZWFrLmZpbHRlcihpPT5pIT09dC5pZCl9CiBlbHNlIGlmKCFzdC53ZWFrLmluY2x1ZGVzKHQuaWQpKXN0LndlYWsucHVzaCh0LmlkKTsKIHNhdmUoKTtyZW5kZXIoKQp9CmZ1bmN0aW9uIG5leHQoKXtpZihzdC5yb3VuZFtzdC5hdF0/LnBpY2s9PW51bGwpcmV0dXJuO3N0LmF0Kys7c2F2ZSgpO3JlbmRlcigpO3dpbmRvdy5zY3JvbGxUbygwLDApfQpmdW5jdGlvbiByZW5kZXIoKXsKIHNpZGViYXIoKTsKIGNvbnN0IGNhcmQ9JCgnY2FyZCcpLCB0PXN0LnJvdW5kW3N0LmF0XSwgc2l6ZT1zdC5yb3VuZC5sZW5ndGg7CiBpZighdCl7CiBjb25zdCBnb29kPXN0LnJvdW5kLmZpbHRlcihxPT5xLnBpY2s9PT1xLmNvcnJlY3QmJiFxLmhlbHApLmxlbmd0aDsKIGNhcmQuaW5uZXJIVE1MPSc8c3BhbiBjbGFzcz0idGFnIj7mnKzova7lpI3nm5g8L3NwYW4+PGgxPjxzcGFuIGNsYXNzPSJzY29yZSI+Jytnb29kKycgLyAnK3NpemUrJzwvc3Bhbj7jgIDni6znq4vnrZTlr7k8L2gxPjxwIGNsYXNzPSJtdXRlZCI+54K55byA5q+P5LiA5q2l77yM5Zue55yL5L2g55qE5Yik5pat44CCPC9wPic7CiBmb3IoY29uc3QgcSBvZiBzdC5yb3VuZCl7CiAgY29uc3QgZWw9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnZGV0YWlscycpO2VsLmNsYXNzTmFtZT0ncmVzdWx0JzsKICBlbC5pbm5lckhUTUw9JzxzdW1tYXJ5PjxiPicrbmFtZXNbcS5pZF0rJzwvYj7jgIAnKyhxLnBpY2shPT1xLmNvcnJlY3Q/J+mcgOimgemHjee7gyc6cS5oZWxwPyfmj5DnpLrlkI7nrZTlr7knOifni6znq4vnrZTlr7knKSsnPC9zdW1tYXJ5PjxwPicrZXNjKHEuZGVzYykrJzwvcD48ZGl2IGNsYXNzPSJzdGFnZSI+JytxLmJlZm9yZSsnPC9kaXY+PHA+Jytlc2MocS5hc2spKyc8L3A+PHA+5L2g55qE6YCJ5oup5Li6ICcrZXNjKHEucGljaykrJ++8jOato+ehruetlOahiOS4uiAnK2VzYyhxLmNvcnJlY3QpKyc8L3A+PHA+Jytlc2MocS53aHkpKyc8L3A+JztjYXJkLmFwcGVuZChlbCkKIH0KIGNvbnN0IGE9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnZGl2Jyk7YS5jbGFzc05hbWU9J2FjdGlvbnMnO2EuYXBwZW5kKGJ1dHRvbign5YaN5p2l5LiA6L2u57u85ZCI57uD5LmgJywoKT0+c3RhcnQoLTEpKSk7CiBpZihzdC53ZWFrLmxlbmd0aClhLmFwcGVuZChidXR0b24oJ+aNoumimOmHjee7gyDCtyAnK3N0LndlYWsubGVuZ3RoKycg6aG5JywoKT0+c3RhcnQoLTIpLCdwcmltYXJ5JykpOwogY2FyZC5hcHBlbmQoYSk7cmV0dXJuCiB9CiBjb25zdCBhbnN3ZXJlZD10LnBpY2shPT1udWxsOwogY2FyZC5pbm5lckhUTUw9JzxkaXYgY2xhc3M9InRvcCI+PHNwYW4gY2xhc3M9InRhZyI+JytuYW1lc1t0LmlkXSsnPC9zcGFuPjxkaXYgY2xhc3M9InByb2dyZXNzIj4nK3N0LnJvdW5kLm1hcCgocSxpKT0+JzxzcGFuIGNsYXNzPSInKyhxLnBpY2s9PT1udWxsPyhzdC5hdD09PWk/J25vdyc6JycpOnEucGljaz09PXEuY29ycmVjdCYmIXEuaGVscD8nb2snOidlcnInKSsnIj48L3NwYW4+Jykuam9pbignJykrJ+OAgCcrKHN0LmF0KzEpKycgLyAnK3NpemUrJzwvZGl2PjwvZGl2PjxoMT4nK3QudGl0bGUrJzwvaDE+PHA+Jytlc2ModC5kZXNjKSsnPC9wPjxkaXYgY2xhc3M9InN0YWdlIiBpZD0iZGlhZ3JhbSI+JysoYW5zd2VyZWQ/dC5hZnRlcjp0LmJlZm9yZSkrJzwvZGl2PjxwcmU+Jytlc2ModC5jb2RlKSsnPC9wcmU+PGgyPicrZXNjKHQuYXNrKSsnPC9oMj48ZGl2IGNsYXNzPSJjaG9pY2VzIiBpZD0iY2hvaWNlcyI+PC9kaXY+PGRpdiBpZD0icmVzcG9uc2UiIHJvbGU9InN0YXR1cyI+PC9kaXY+PGRpdiBjbGFzcz0iYWN0aW9ucyIgaWQ9ImFjdGlvbnMiPjwvZGl2Pic7CiB0Lm9wdHMuZm9yRWFjaCgodixpKT0+ewogY29uc3Qgb2s9dj09PXQuY29ycmVjdCx3cm9uZz12PT09dC5waWNrJiYhb2s7CiBjb25zdCBiPWJ1dHRvbignJywoKT0+YW5zd2VyKHYpLGFuc3dlcmVkPyhvaz8ncmlnaHQnOndyb25nPyd3cm9uZyc6JycpOicnKTsKIGIuaW5uZXJIVE1MPSc8a2JkPicrKGkrMSkrJzwva2JkPicrZXNjKHYpKyhhbnN3ZXJlZD8ob2s/JyDinJMnOndyb25nPycg4pyXJzonJyk6JycpO2IuZGlzYWJsZWQ9YW5zd2VyZWQ7JCgnY2hvaWNlcycpLmFwcGVuZChiKQogfSk7CiBjb25zdCBhPSQoJ2FjdGlvbnMnKTsKIGlmKGFuc3dlcmVkKXsKIGNvbnN0IG9rPXQucGljaz09PXQuY29ycmVjdDsKICQoJ3Jlc3BvbnNlJykuaW5uZXJIVE1MPSc8ZGl2IGNsYXNzPSJmZWVkYmFjayAnKyhvaz8nJzonYmFkJykrJyI+PGI+Jysob2s/KHQuaGVscD8n5o+Q56S65ZCO562U5a+577yM5bey5Yqg5YWl6YeN57uDJzon5Yik5pat5q2j56GuJyk6J+WGjeaDs+S4gOatpSDCtyDmraPnoa7nrZTmoYjkuLogJytlc2ModC5jb3JyZWN0KSkrJzwvYj4nK2VzYyh0LndoeSkrJzwvZGl2Pic7CiBsZXQgYWZ0ZXI9dHJ1ZTsKIGEuYXBwZW5kKGJ1dHRvbign5Zue55yL5Yid5aeL54q25oCBJyxlPT57YWZ0ZXI9IWFmdGVyOyQoJ2RpYWdyYW0nKS5pbm5lckhUTUw9YWZ0ZXI/dC5hZnRlcjp0LmJlZm9yZTtlLnRhcmdldC50ZXh0Q29udGVudD1hZnRlcj8n5Zue55yL5Yid5aeL54q25oCBJzon5p+l55yL5o6o5ryU57uT5p6cJ30pLGJ1dHRvbihzdC5hdD09PXNpemUtMT8n5p+l55yL5aSN55uYIOKGkic6J+S4i+S4gOmimCDihpInLG5leHQsJ3ByaW1hcnknKSk7CiBhLmxhc3RDaGlsZC5mb2N1cyh7cHJldmVudFNjcm9sbDp0cnVlfSk7JCgncmVzcG9uc2UnKS5zY3JvbGxJbnRvVmlldyh7YmxvY2s6J25lYXJlc3QnfSk7YS5zY3JvbGxJbnRvVmlldyh7YmxvY2s6J25lYXJlc3QnfSkKIH1lbHNlewogY29uc3QgYj1idXR0b24oJ+e7meaIkeS4gOeCueaPkOekuicsKCk9Pnt0LmhlbHA9dHJ1ZTtzYXZlKCk7cmVuZGVyKCk7JCgncmVzcG9uc2UnKS5zY3JvbGxJbnRvVmlldyh7YmxvY2s6J25lYXJlc3QnfSl9KTtiLmRpc2FibGVkPXQuaGVscDsKIGlmKHQuaGVscCkkKCdyZXNwb25zZScpLmlubmVySFRNTD0nPGRpdiBjbGFzcz0iZmVlZGJhY2siPicrZXNjKHQuaGludCkrJzwvZGl2Pic7CiBhLmFwcGVuZChiKTthLmluc2VydEFkamFjZW50SFRNTCgnYmVmb3JlZW5kJywnPHNtYWxsPuaMiSAx4oCTNCDpgInmi6nvvIxFbnRlciDnu6fnu608L3NtYWxsPicpCiB9Cn0KZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcigna2V5ZG93bicsZT0+ewogaWYoZS5yZXBlYXR8fGUuY3RybEtleXx8ZS5hbHRLZXl8fGUubWV0YUtleXx8ZS5pc0NvbXBvc2luZylyZXR1cm47CiBjb25zdCB0PXN0LnJvdW5kW3N0LmF0XTtpZighdClyZXR1cm47CiBpZigvXlsxLTRdJC8udGVzdChlLmtleSkmJnQucGljaz09PW51bGwpe2UucHJldmVudERlZmF1bHQoKTthbnN3ZXIodC5vcHRzWytlLmtleS0xXSl9CiBlbHNlIGlmKGUua2V5PT09J0VudGVyJyYmdC5waWNrIT09bnVsbCYmZS50YXJnZXQudGFnTmFtZSE9PSdCVVRUT04nKXtlLnByZXZlbnREZWZhdWx0KCk7bmV4dCgpfQp9KTsKaWYocGFyZW50IT09d2luZG93ICYmIHdpbmRvdy5uYW1lPT09J29qLWFsZ29yaXRobS1wcmFjdGljZScpewogJCgnY2xvc2UnKS5oaWRkZW49ZmFsc2U7CiAkKCdjbG9zZScpLm9uY2xpY2s9KCk9PnBhcmVudC5wb3N0TWVzc2FnZSgnb2otdHJhY2UtY2xvc2UnLCcqJyk7Cn0KaWYoIXN0LnJvdW5kLmxlbmd0aClzdGFydCgtMSk7ZWxzZSByZW5kZXIoKTsKPC9zY3JpcHQ+PC9ib2R5PjwvaHRtbD4K'),c=>c.charCodeAt(0)));
+      loaded = true;
+    }
+    frame.focus();
+  }
+  open.onclick = show;
+  window.addEventListener('message', e=>{
+    if(e.source===frame.contentWindow && e.data==='oj-trace-close' && dlg.open)dlg.close();
+  });
+  document.addEventListener('keydown', e=>{
+    if(e.altKey && !e.ctrlKey && !e.metaKey && !e.repeat && e.code==='KeyJ' && !e.isComposing){
+      e.preventDefault();show();
+    }
+  });
+})();
+</script>
+<!-- oj-trace-v1:end --></body>
 </html>
+
+
+
+
+
+
+
+
+
+
+

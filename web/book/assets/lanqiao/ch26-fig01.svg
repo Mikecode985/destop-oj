@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="459.303307pt" height="192.846614pt" viewBox="0 0 459.303307 192.846614" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 192.846614 
+L 459.303307 192.846614 
+L 459.303307 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 31.226457 70.911496 
+L 216.423307 70.911496 
+L 216.423307 45.399685 
+L 31.226457 45.399685 
+z
+" clip-path="url(#p223e52eb2e)" style="fill: #dededa; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 216.423307 70.911496 
+L 295.793386 70.911496 
+L 295.793386 45.399685 
+L 216.423307 45.399685 
+z
+" clip-path="url(#p223e52eb2e)" style="fill: #f2f2ec; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 295.793386 70.911496 
+L 375.163465 70.911496 
+L 375.163465 45.399685 
+L 295.793386 45.399685 
+z
+" clip-path="url(#p223e52eb2e)" style="fill: #ffffff; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 375.163465 70.911496 
+L 428.07685 70.911496 
+L 428.07685 45.399685 
+L 375.163465 45.399685 
+z
+" clip-path="url(#p223e52eb2e)" style="fill: #8c2f22; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 31.226457 70.911496 
+L 31.226457 75.446929 
+" clip-path="url(#p223e52eb2e)" style="fill: none; stroke: #1b1b18; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 110.596535 70.911496 
+L 110.596535 75.446929 
+" clip-path="url(#p223e52eb2e)" style="fill: none; stroke: #1b1b18; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 189.966614 70.911496 
+L 189.966614 75.446929 
+" clip-path="url(#p223e52eb2e)" style="fill: none; stroke: #1b1b18; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 269.336693 70.911496 
+L 269.336693 75.446929 
+" clip-path="url(#p223e52eb2e)" style="fill: none; stroke: #1b1b18; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 348.706772 70.911496 
+L 348.706772 75.446929 
+" clip-path="url(#p223e52eb2e)" style="fill: none; stroke: #1b1b18; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 428.07685 70.911496 
+L 428.07685 75.446929 
+" clip-path="url(#p223e52eb2e)" style="fill: none; stroke: #1b1b18; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 123.824882 70.911496 
+L 123.824882 93.588661 
+" clip-path="url(#p223e52eb2e)" style="fill: none; stroke-dasharray: 2.1,1.4; stroke-dashoffset: 0; stroke: #5e5e56; stroke-width: 0.7"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 81.305197 119.100472 
+L 166.344567 119.100472 
+L 166.344567 93.588661 
+L 81.305197 93.588661 
+z
+" clip-path="url(#p223e52eb2e)" style="fill: #ffffff; stroke: #1b1b18; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 256.108346 70.911496 
+L 256.108346 130.439055 
+" clip-path="url(#p223e52eb2e)" style="fill: none; stroke-dasharray: 2.1,1.4; stroke-dashoffset: 0; stroke: #5e5e56; stroke-width: 0.7"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 213.588661 155.950866 
+L 298.628031 155.950866 
+L 298.628031 130.439055 
+L 213.588661 130.439055 
+z
+" clip-path="url(#p223e52eb2e)" style="fill: #ffffff; stroke: #1b1b18; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 335.478425 70.911496 
+L 335.478425 93.588661 
+" clip-path="url(#p223e52eb2e)" style="fill: none; stroke-dasharray: 2.1,1.4; stroke-dashoffset: 0; stroke: #5e5e56; stroke-width: 0.7"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 292.95874 119.100472 
+L 377.99811 119.100472 
+L 377.99811 93.588661 
+L 292.95874 93.588661 
+z
+" clip-path="url(#p223e52eb2e)" style="fill: #ffffff; stroke: #1b1b18; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 401.620157 70.911496 
+L 401.620157 130.439055 
+" clip-path="url(#p223e52eb2e)" style="fill: none; stroke-dasharray: 2.1,1.4; stroke-dashoffset: 0; stroke: #5e5e56; stroke-width: 0.7"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 359.100472 155.950866 
+L 444.139843 155.950866 
+L 444.139843 130.439055 
+L 359.100472 130.439055 
+z
+" clip-path="url(#p223e52eb2e)" style="fill: #ffffff; stroke: #1b1b18; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="123.824882" y="60.649841" transform="rotate(-0 123.824882 60.649841)">通览＋填空易题 70′</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="256.108346" y="60.649841" transform="rotate(-0 256.108346 60.649841)">编程 A 30′</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="335.478425" y="60.649841" transform="rotate(-0 335.478425 60.649841)">编程 B 30′</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #ffffff" x="401.620157" y="60.649841" transform="rotate(-0 401.620157 60.649841)">机动 20′</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(106.224882 103.103073)">开考通览</text>
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(97.424882 114.574561)">先做填空易题</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(240.215409 139.953467)">70′ 到点</text>
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(229.461534 151.424954)">编程 A 写暴力</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(317.143488 103.103073)">100′ 到点</text>
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(318.401613 114.574561)">切编程 B</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(383.28522 139.953467)">130′ 到点</text>
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; fill: #1b1b18" transform="translate(370.820157 151.424954)">对拍查格式提交</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="31.226457" y="84.744329" transform="rotate(-0 31.226457 84.744329)">0′</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="110.596535" y="84.744329" transform="rotate(-0 110.596535 84.744329)">30′</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="189.966614" y="84.744329" transform="rotate(-0 189.966614 84.744329)">60′</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="269.336693" y="84.744329" transform="rotate(-0 269.336693 84.744329)">90′</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="348.706772" y="84.744329" transform="rotate(-0 348.706772 84.744329)">120′</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="428.07685" y="84.744329" transform="rotate(-0 428.07685 84.744329)">150′</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="229.651654" y="32.303384" transform="rotate(-0 229.651654 32.303384)">150 分钟模拟限时的分段预算（教学示意，仿真）</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="229.651654" y="181.122281" transform="rotate(-0 229.651654 181.122281)">分钟数为教学建议值，正式考试时长以当年官方通知为准，按个人节奏与题量调整。</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: start; fill: #1b1b18" x="31.226457" y="15.012045" transform="rotate(-0 31.226457 15.012045)">图 26-2</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p223e52eb2e">
+   <rect x="2.88" y="2.88" width="453.543307" height="187.086614"/>
+  </clipPath>
+ </defs>
+</svg>

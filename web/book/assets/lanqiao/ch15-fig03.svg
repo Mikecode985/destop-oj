@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="216" viewBox="0 0 520 216" version="1.1">
+  <defs>
+    <marker id="ar153" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="520" height="216" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1b1b18">
+    <text x="20" y="24" font-weight="bold">① 短除分解：反复除以最小质因子，指数逐次累加</text>
+
+    <rect x="20" y="38" width="480" height="30" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="34" y="58">12 ÷ 2 = 6，记下质因子 2（第 1 个）</text>
+    <line x1="44" y1="68" x2="44" y2="78" stroke="#333" marker-end="url(#ar153)"/>
+
+    <rect x="20" y="80" width="480" height="30" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="34" y="100">6 ÷ 2 = 3，记下质因子 2（第 2 个）</text>
+    <line x1="44" y1="110" x2="44" y2="120" stroke="#333" marker-end="url(#ar153)"/>
+
+    <rect x="20" y="122" width="480" height="30" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="34" y="142">3 ÷ 3 = 1，记下质因子 3（第 1 个）</text>
+
+    <rect x="20" y="164" width="480" height="38" rx="6" fill="#eaf3ff" stroke="#2f6fed"/>
+    <text x="34" y="181" fill="#1d4ed8" font-weight="bold">12 = 2² × 3¹；指数为奇数的质因子 3 补一个，最小 x = 3</text>
+    <text x="34" y="197" fill="#1d4ed8">若所有指数都是偶数，n 本身就是完全平方数，x = 1</text>
+  </g>
+</svg>

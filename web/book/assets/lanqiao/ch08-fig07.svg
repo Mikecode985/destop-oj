@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="487.649764pt" height="175.83874pt" viewBox="0 0 487.649764 175.83874" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 175.83874 
+L 487.649764 175.83874 
+L 487.649764 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 53.903622 45.966614 
+L 433.746142 45.966614 
+L 433.746142 25.557165 
+L 53.903622 25.557165 
+z
+" clip-path="url(#p856879227d)" style="fill: #f2f2ec; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 53.903622 74.313071 
+L 433.746142 74.313071 
+L 433.746142 53.903622 
+L 53.903622 53.903622 
+z
+" clip-path="url(#p856879227d)" style="fill: #ffffff; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 53.903622 102.659528 
+L 433.746142 102.659528 
+L 433.746142 82.250079 
+L 53.903622 82.250079 
+z
+" clip-path="url(#p856879227d)" style="fill: #f2f2ec; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 53.903622 131.005984 
+L 433.746142 131.005984 
+L 433.746142 110.596535 
+L 53.903622 110.596535 
+z
+" clip-path="url(#p856879227d)" style="fill: #ffffff; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 53.903622 159.352441 
+L 433.746142 159.352441 
+L 433.746142 138.942992 
+L 53.903622 138.942992 
+z
+" clip-path="url(#p856879227d)" style="fill: #f2f2ec; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="243.824882" y="38.25614" transform="rotate(-0 243.824882 38.25614)">二分死循环？先看 mid 取整方向</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 243.824882 47.467814 
+Q 243.824882 50.787211 243.824882 52.876771 
+" clip-path="url(#p856879227d)" style="fill: none; stroke: #9a9a92; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 245.224882 50.076771 
+L 243.824882 52.876771 
+L 242.424882 50.076771 
+z
+" clip-path="url(#p856879227d)" style="fill: #9a9a92; stroke: #9a9a92; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="243.824882" y="66.650721" transform="rotate(-0 243.824882 66.650721)">求左边界用下取整 mid=(l+r)/2，更新 l=mid+1</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 243.824882 75.81427 
+Q 243.824882 79.133668 243.824882 81.223228 
+" clip-path="url(#p856879227d)" style="fill: none; stroke: #9a9a92; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 245.224882 78.423228 
+L 243.824882 81.223228 
+L 242.424882 78.423228 
+z
+" clip-path="url(#p856879227d)" style="fill: #9a9a92; stroke: #9a9a92; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="243.824882" y="94.997178" transform="rotate(-0 243.824882 94.997178)">求右边界用上取整 mid=(l+r+1)/2，更新 r=mid-1</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 243.824882 104.160727 
+Q 243.824882 107.480124 243.824882 109.569684 
+" clip-path="url(#p856879227d)" style="fill: none; stroke: #9a9a92; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 245.224882 106.769684 
+L 243.824882 109.569684 
+L 242.424882 106.769684 
+z
+" clip-path="url(#p856879227d)" style="fill: #9a9a92; stroke: #9a9a92; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="243.824882" y="123.300322" transform="rotate(-0 243.824882 123.300322)">检查 l/r 更新是否漏了 +1 / -1，循环条件是否为 l&lt;r</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 243.824882 132.507184 
+Q 243.824882 135.826581 243.824882 137.916141 
+" clip-path="url(#p856879227d)" style="fill: none; stroke: #9a9a92; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 245.224882 135.116141 
+L 243.824882 137.916141 
+L 242.424882 135.116141 
+z
+" clip-path="url(#p856879227d)" style="fill: #9a9a92; stroke: #9a9a92; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="243.824882" y="151.839967" transform="rotate(-0 243.824882 151.839967)">浮点二分改用固定次数或 r-l&lt;eps，不要用整数 mid</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p856879227d">
+   <rect x="2.88" y="2.88" width="481.889764" height="170.07874"/>
+  </clipPath>
+ </defs>
+</svg>

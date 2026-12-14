@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="250" viewBox="0 0 820 250" font-family="Noto Sans CJK SC, sans-serif">
+  <rect x="0" y="0" width="820" height="250" fill="#ffffff"/>
+  <text x="40" y="26" font-size="17" fill="#222">变长窗口：右扩集齐，左缩求短</text>
+  <!-- row A: expand to right=4 -->
+  <g font-size="16" text-anchor="middle">
+    <rect x="64" y="44" width="58" height="38" fill="#dce8f4" stroke="#111" stroke-width="2"/><text x="93" y="69">1</text>
+    <rect x="130" y="44" width="58" height="38" fill="#dce8f4" stroke="#111" stroke-width="2"/><text x="159" y="69">2</text>
+    <rect x="196" y="44" width="58" height="38" fill="#dce8f4" stroke="#111" stroke-width="2"/><text x="225" y="69">1</text>
+    <rect x="262" y="44" width="58" height="38" fill="#dce8f4" stroke="#111" stroke-width="2"/><text x="291" y="69">1</text>
+    <rect x="328" y="44" width="58" height="38" fill="#dce8f4" stroke="#111" stroke-width="2"/><text x="357" y="69">3</text>
+    <rect x="394" y="44" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="423" y="69">1</text>
+    <rect x="460" y="44" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="489" y="69">1</text>
+  </g>
+  <text x="357" y="38" font-size="15" text-anchor="middle" fill="#9c3a1f" font-weight="bold">R=4</text>
+  <text x="600" y="62" font-size="15" fill="#333">right 扩到 4，首次集齐</text>
+  <text x="600" y="80" font-size="14" fill="#555">类型 {1,2,3}，窗口 [0,4]</text>
+  <!-- row B: shrink to left=1 -->
+  <g font-size="16" text-anchor="middle">
+    <rect x="64" y="120" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="93" y="145">1</text>
+    <rect x="130" y="120" width="58" height="38" fill="#d8efd8" stroke="#111" stroke-width="2"/><text x="159" y="145">2</text>
+    <rect x="196" y="120" width="58" height="38" fill="#d8efd8" stroke="#111" stroke-width="2"/><text x="225" y="145">1</text>
+    <rect x="262" y="120" width="58" height="38" fill="#d8efd8" stroke="#111" stroke-width="2"/><text x="291" y="145">1</text>
+    <rect x="328" y="120" width="58" height="38" fill="#d8efd8" stroke="#111" stroke-width="2"/><text x="357" y="145">3</text>
+    <rect x="394" y="120" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="423" y="145">1</text>
+    <rect x="460" y="120" width="58" height="38" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/><text x="489" y="145">1</text>
+  </g>
+  <text x="159" y="174" font-size="15" text-anchor="middle" fill="#1f4f7a" font-weight="bold">L=1</text>
+  <text x="357" y="114" font-size="15" text-anchor="middle" fill="#9c3a1f" font-weight="bold">R=4</text>
+  <text x="600" y="138" font-size="15" fill="#2f5d47" font-weight="bold">left 收缩到 1，长度 4</text>
+  <text x="600" y="156" font-size="14" fill="#555">再删位置 1 的 2 就缺类型</text>
+  <text x="410" y="214" font-size="15" text-anchor="middle" fill="#222">收缩时先更新计数再移动 left；离开元素必须“进加出减”，不能只扩不缩</text>
+  <text x="410" y="236" font-size="15" text-anchor="middle" fill="#222">最短窗口 = [2,1,1,3]，长度 4（对应例 10-3）</text>
+</svg>

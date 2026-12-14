@@ -64,6 +64,10 @@ cd destop-oj
 python server.py --open
 ```
 
+[本地 OJ 功能手册](docs/local-oj-guide.md)
+
+首次启动会直接读取仓库中的 `data/problems.json.part-*.gz`。通过 OJ 保存题库改动时，程序会写入本机的 `data/problems.json`。
+
 ### 方式 C：手动启动
 
 ```bash

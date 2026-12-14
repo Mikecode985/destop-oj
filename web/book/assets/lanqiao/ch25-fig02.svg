@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="286" viewBox="0 0 520 286" version="1.1">
+  <defs>
+    <marker id="ar252" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#2f6fed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="520" height="286" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#1b1b18">
+    <text x="20" y="22" font-weight="bold" font-size="12.5">同一 DAG：普通队列给任意合法序，小根堆给字典序最小序</text>
+
+    <!-- 左：普通队列 -->
+    <rect x="16" y="38" width="232" height="210" rx="8" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="28" y="58" font-size="10.5" font-weight="bold" fill="#1d4ed8">普通队列（FIFO）</text>
+    <g stroke="#2f6fed" stroke-width="1.6" fill="none" marker-end="url(#ar252)">
+      <line x1="60" y1="105" x2="70" y2="105"/>
+      <line x1="104" y1="105" x2="114" y2="105"/>
+      <line x1="148" y1="105" x2="158" y2="105"/>
+      <line x1="192" y1="105" x2="202" y2="105"/>
+    </g>
+    <g font-size="10.5" text-anchor="middle">
+      <rect x="28" y="92" width="30" height="26" rx="6" fill="#2f6fed"/>
+      <text x="43" y="110" fill="#ffffff" font-weight="bold">1</text>
+      <rect x="72" y="92" width="30" height="26" rx="6" fill="#2f6fed"/>
+      <text x="87" y="110" fill="#ffffff" font-weight="bold">3</text>
+      <rect x="116" y="92" width="30" height="26" rx="6" fill="#2f6fed"/>
+      <text x="131" y="110" fill="#ffffff" font-weight="bold">2</text>
+      <rect x="160" y="92" width="30" height="26" rx="6" fill="#2f6fed"/>
+      <text x="175" y="110" fill="#ffffff" font-weight="bold">4</text>
+      <rect x="204" y="92" width="30" height="26" rx="6" fill="#2f6fed"/>
+      <text x="219" y="110" fill="#ffffff" font-weight="bold">5</text>
+    </g>
+    <g font-size="9.5" fill="#1b1b18">
+      <text x="28" y="150">1 出队后 2、3 同时就绪；</text>
+      <text x="28" y="172">按邻接与入队先后，3 先于 2。</text>
+      <text x="28" y="194">得到 1 3 2 4 5，合法但非最小。</text>
+      <text x="28" y="222" fill="#555555">队列只保证“先就绪先出”。</text>
+    </g>
+
+    <!-- 右：小根堆 -->
+    <rect x="272" y="38" width="232" height="210" rx="8" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="284" y="58" font-size="10.5" font-weight="bold" fill="#1d4ed8">小根堆（priority_queue）</text>
+    <g stroke="#2f6fed" stroke-width="1.6" fill="none" marker-end="url(#ar252)">
+      <line x1="316" y1="105" x2="326" y2="105"/>
+      <line x1="360" y1="105" x2="370" y2="105"/>
+      <line x1="404" y1="105" x2="414" y2="105"/>
+      <line x1="448" y1="105" x2="458" y2="105"/>
+    </g>
+    <g font-size="10.5" text-anchor="middle">
+      <rect x="284" y="92" width="30" height="26" rx="6" fill="#16a34a"/>
+      <text x="299" y="110" fill="#ffffff" font-weight="bold">1</text>
+      <rect x="328" y="92" width="30" height="26" rx="6" fill="#16a34a"/>
+      <text x="343" y="110" fill="#ffffff" font-weight="bold">2</text>
+      <rect x="372" y="92" width="30" height="26" rx="6" fill="#16a34a"/>
+      <text x="387" y="110" fill="#ffffff" font-weight="bold">3</text>
+      <rect x="416" y="92" width="30" height="26" rx="6" fill="#16a34a"/>
+      <text x="431" y="110" fill="#ffffff" font-weight="bold">4</text>
+      <rect x="460" y="92" width="30" height="26" rx="6" fill="#16a34a"/>
+      <text x="475" y="110" fill="#ffffff" font-weight="bold">5</text>
+    </g>
+    <g font-size="9.5" fill="#1b1b18">
+      <text x="284" y="150">每步在入度为 0 的点中取最小编号；</text>
+      <text x="284" y="172">就绪集合 {2,3} 时堆选 2。</text>
+      <text x="284" y="194">得到 1 2 3 4 5，字典序最小。</text>
+      <text x="284" y="222" fill="#555555">堆保证“当前可开工里编号最小”。</text>
+    </g>
+
+    <text x="20" y="270" font-size="9.5" fill="#555555">关键：字典序最小是每一步贪心取最小，不是把所有编号整体排序后硬排，前置未满足的小编号不能提前。</text>
+  </g>
+</svg>

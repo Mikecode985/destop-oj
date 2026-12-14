@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="252" viewBox="0 0 520 252" version="1.1">
+  <defs>
+    <marker id="ar171" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="520" height="252" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1b1b18">
+    <text x="20" y="22" font-weight="bold">回溯的两帧：进入递归前改状态，返回后原样恢复</text>
+
+    <rect x="40" y="38" width="150" height="30" rx="6" fill="#eaf3ff" stroke="#2f6fed"/>
+    <text x="52" y="57" font-weight="bold">dfs(0) 当前路径为空</text>
+    <line x1="95" y1="68" x2="75" y2="92" stroke="#333" marker-end="url(#ar171)"/>
+    <line x1="135" y1="68" x2="155" y2="92" stroke="#333" marker-end="url(#ar171)"/>
+
+    <rect x="20" y="94" width="118" height="28" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="32" y="112">选元素 1</text>
+    <rect x="152" y="94" width="118" height="28" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="164" y="112">选元素 2</text>
+    <line x1="79" y1="122" x2="79" y2="146" stroke="#333" marker-end="url(#ar171)"/>
+
+    <rect x="20" y="148" width="118" height="28" rx="6" fill="#eaf3ff" stroke="#2f6fed"/>
+    <text x="32" y="166">到叶子：计数 +1</text>
+    <path d="M138,162 C172,162 172,122 142,112" fill="none" stroke="#2f6fed" stroke-dasharray="4 3" marker-end="url(#ar171)"/>
+    <text x="150" y="150" fill="#1d4ed8" font-size="10.5">返回并撤销</text>
+
+    <rect x="300" y="38" width="200" height="74" rx="6" fill="#eaf3ff" stroke="#2f6fed"/>
+    <text x="312" y="58" fill="#1d4ed8" font-weight="bold">进入递归前（改状态）</text>
+    <text x="312" y="78">used[i] = true</text>
+    <text x="312" y="96">path.push_back(x) / 标记 visited</text>
+
+    <rect x="300" y="128" width="200" height="74" rx="6" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="312" y="148" font-weight="bold">递归返回后（恢复）</text>
+    <text x="312" y="168">used[i] = false</text>
+    <text x="312" y="186">path.pop_back() / 取消 visited</text>
+
+    <text x="20" y="228">沿一条路走到底，再退回上一个岔口；状态复原后，兄弟分支才从同一状态出发。</text>
+  </g>
+</svg>

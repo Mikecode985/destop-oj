@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="487.649764pt" height="147.492283pt" viewBox="0 0 487.649764 147.492283" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 147.492283 
+L 487.649764 147.492283 
+L 487.649764 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 116.265827 49.368189 
+L 87.91937 69.777638 
+" clip-path="url(#pbff3aafc31)" style="fill: none; stroke: #1b1b18; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 127.604409 49.368189 
+L 155.950866 69.777638 
+" clip-path="url(#pbff3aafc31)" style="fill: none; stroke: #1b1b18; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 360.045354 49.368189 
+L 331.698898 69.777638 
+" clip-path="url(#pbff3aafc31)" style="fill: none; stroke: #1b1b18; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 371.383937 49.368189 
+L 399.730394 69.777638 
+" clip-path="url(#pbff3aafc31)" style="fill: none; stroke: #1b1b18; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 121.935118 50.502047 
+C 124.040037 50.502047 126.059028 49.665754 127.54743 48.177351 
+C 129.035833 46.688949 129.872126 44.669958 129.872126 42.565039 
+C 129.872126 40.46012 129.035833 38.44113 127.54743 36.952727 
+C 126.059028 35.464325 124.040037 34.628031 121.935118 34.628031 
+C 119.830199 34.628031 117.811209 35.464325 116.322806 36.952727 
+C 114.834403 38.44113 113.99811 40.46012 113.99811 42.565039 
+C 113.99811 44.669958 114.834403 46.688949 116.322806 48.177351 
+C 117.811209 49.665754 119.830199 50.502047 121.935118 50.502047 
+z
+" clip-path="url(#pbff3aafc31)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 82.250079 84.517795 
+C 84.354998 84.517795 86.373988 83.681502 87.862391 82.193099 
+C 89.350793 80.704697 90.187087 78.685706 90.187087 76.580787 
+C 90.187087 74.475868 89.350793 72.456878 87.862391 70.968475 
+C 86.373988 69.480073 84.354998 68.64378 82.250079 68.64378 
+C 80.14516 68.64378 78.126169 69.480073 76.637767 70.968475 
+C 75.149364 72.456878 74.313071 74.475868 74.313071 76.580787 
+C 74.313071 78.685706 75.149364 80.704697 76.637767 82.193099 
+C 78.126169 83.681502 80.14516 84.517795 82.250079 84.517795 
+z
+" clip-path="url(#pbff3aafc31)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 161.620157 84.517795 
+C 163.725077 84.517795 165.744067 83.681502 167.23247 82.193099 
+C 168.720872 80.704697 169.557165 78.685706 169.557165 76.580787 
+C 169.557165 74.475868 168.720872 72.456878 167.23247 70.968475 
+C 165.744067 69.480073 163.725077 68.64378 161.620157 68.64378 
+C 159.515238 68.64378 157.496248 69.480073 156.007845 70.968475 
+C 154.519443 72.456878 153.68315 74.475868 153.68315 76.580787 
+C 153.68315 78.685706 154.519443 80.704697 156.007845 82.193099 
+C 157.496248 83.681502 159.515238 84.517795 161.620157 84.517795 
+z
+" clip-path="url(#pbff3aafc31)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 365.714646 50.502047 
+C 367.819565 50.502047 369.838555 49.665754 371.326958 48.177351 
+C 372.81536 46.688949 373.651654 44.669958 373.651654 42.565039 
+C 373.651654 40.46012 372.81536 38.44113 371.326958 36.952727 
+C 369.838555 35.464325 367.819565 34.628031 365.714646 34.628031 
+C 363.609727 34.628031 361.590736 35.464325 360.102334 36.952727 
+C 358.613931 38.44113 357.777638 40.46012 357.777638 42.565039 
+C 357.777638 44.669958 358.613931 46.688949 360.102334 48.177351 
+C 361.590736 49.665754 363.609727 50.502047 365.714646 50.502047 
+z
+" clip-path="url(#pbff3aafc31)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 326.029606 84.517795 
+C 328.134525 84.517795 330.153516 83.681502 331.641918 82.193099 
+C 333.130321 80.704697 333.966614 78.685706 333.966614 76.580787 
+C 333.966614 74.475868 333.130321 72.456878 331.641918 70.968475 
+C 330.153516 69.480073 328.134525 68.64378 326.029606 68.64378 
+C 323.924687 68.64378 321.905697 69.480073 320.417294 70.968475 
+C 318.928892 72.456878 318.092598 74.475868 318.092598 76.580787 
+C 318.092598 78.685706 318.928892 80.704697 320.417294 82.193099 
+C 321.905697 83.681502 323.924687 84.517795 326.029606 84.517795 
+z
+" clip-path="url(#pbff3aafc31)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 405.399685 84.517795 
+C 407.504604 84.517795 409.523595 83.681502 411.011997 82.193099 
+C 412.5004 80.704697 413.336693 78.685706 413.336693 76.580787 
+C 413.336693 74.475868 412.5004 72.456878 411.011997 70.968475 
+C 409.523595 69.480073 407.504604 68.64378 405.399685 68.64378 
+C 403.294766 68.64378 401.275776 69.480073 399.787373 70.968475 
+C 398.29897 72.456878 397.462677 74.475868 397.462677 76.580787 
+C 397.462677 78.685706 398.29897 80.704697 399.787373 82.193099 
+C 401.275776 83.681502 403.294766 84.517795 405.399685 84.517795 
+z
+" clip-path="url(#pbff3aafc31)" style="fill: #1b1b18; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="121.935118" y="19.913853" transform="rotate(-0 121.935118 19.913853)">大根堆（默认 priority_queue）</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #ffffff" x="121.935118" y="45.059289" transform="rotate(-0 121.935118 45.059289)">9</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #ffffff" x="82.250079" y="79.075037" transform="rotate(-0 82.250079 79.075037)">7</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #ffffff" x="161.620157" y="79.075037" transform="rotate(-0 161.620157 79.075037)">8</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="121.935118" y="107.685494" transform="rotate(-0 121.935118 107.685494)">数组形态 [9, 7, 8]，top() = 9（最大）</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="365.714646" y="19.840541" transform="rotate(-0 365.714646 19.840541)">小根堆（greater&lt;&gt;）</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #ffffff" x="365.714646" y="45.059289" transform="rotate(-0 365.714646 45.059289)">3</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #ffffff" x="326.029606" y="79.075037" transform="rotate(-0 326.029606 79.075037)">5</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #ffffff" x="405.399685" y="79.075037" transform="rotate(-0 405.399685 79.075037)">8</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="365.714646" y="107.685494" transform="rotate(-0 365.714646 107.685494)">数组形态 [3, 5, 8]，top() = 3（最小）</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pbff3aafc31">
+   <rect x="2.88" y="2.88" width="481.889764" height="141.732283"/>
+  </clipPath>
+ </defs>
+</svg>

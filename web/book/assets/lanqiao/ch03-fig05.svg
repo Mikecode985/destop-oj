@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="459.303307pt" height="147.492283pt" viewBox="0 0 459.303307 147.492283" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 147.492283 
+L 459.303307 147.492283 
+L 459.303307 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 99.257953 116.265827 
+L 172.95874 116.265827 
+L 172.95874 19.887874 
+L 99.257953 19.887874 
+z
+" clip-path="url(#p7701290eab)" style="fill: #dededa; stroke: #1b1b18; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 286.344567 116.265827 
+L 360.045354 116.265827 
+L 360.045354 65.414657 
+L 286.344567 65.414657 
+z
+" clip-path="url(#p7701290eab)" style="fill: #f2f2ec; stroke: #8c2f22; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="229.651654" y="17.109645" transform="rotate(-0 229.651654 17.109645)">剪枝前后对比：以 n = 8 八皇后的叶子口径为例</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="136.108346" y="16.259279" transform="rotate(-0 136.108346 16.259279)">8! = 40320</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="136.108346" y="129.53173" transform="rotate(-0 136.108346 129.53173)">不剪枝：枚举全部排列</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #8c2f22" x="323.194961" y="61.786061" transform="rotate(-0 323.194961 61.786061)">92</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #1b1b18" x="323.194961" y="129.53173" transform="rotate(-0 323.194961 129.53173)">剪枝后：只保留合法解</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.8px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #5e5e56" x="229.651654" y="140.303384" transform="rotate(-0 229.651654 140.303384)">剪枝砍掉的是已经冲突的前缀，而不是枚举完再事后筛选</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7701290eab">
+   <rect x="2.88" y="2.88" width="453.543307" height="141.732283"/>
+  </clipPath>
+ </defs>
+</svg>

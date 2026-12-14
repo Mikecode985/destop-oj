@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300" version="1.1">
+  <defs>
+    <marker id="ar201" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#2f6fed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="520" height="300" fill="#ffffff"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#1b1b18">
+    <text x="20" y="22" font-weight="bold" font-size="12.5">最大子段和扫描：cur 是以当前位置结尾的最大和，best 记录全局最大</text>
+
+    <!-- 零轴 -->
+    <line x1="56" y1="175" x2="472" y2="175" stroke="#9aa3b2" stroke-width="1.2" marker-end="url(#ar201)"/>
+    <text x="478" y="179" font-size="10" fill="#555555">i</text>
+    <text x="60" y="168" font-size="10" fill="#555555">0</text>
+
+    <!-- cur 折线（全段浅蓝） -->
+    <polyline points="70,202 118,161.5 166,202 214,121 262,134.5 310,107.5 358,94 406,161.5 454,107.5"
+              fill="none" stroke="#9db8f5" stroke-width="2"/>
+    <!-- 最优段 i=3..6 加粗 -->
+    <polyline points="214,121 262,134.5 310,107.5 358,94"
+              fill="none" stroke="#2f6fed" stroke-width="3" marker-end="url(#ar201)"/>
+
+    <!-- 数据点 -->
+    <g fill="#ffffff" stroke="#2f6fed" stroke-width="1.6">
+      <circle cx="70" cy="202" r="3.4"/><circle cx="118" cy="161.5" r="3.4"/>
+      <circle cx="166" cy="202" r="3.4"/><circle cx="214" cy="121" r="3.4"/>
+      <circle cx="262" cy="134.5" r="3.4"/><circle cx="310" cy="107.5" r="3.4"/>
+      <circle cx="358" cy="94" r="3.8" fill="#2f6fed"/><circle cx="406" cy="161.5" r="3.4"/>
+      <circle cx="454" cy="107.5" r="3.4"/>
+    </g>
+
+    <!-- 点值标签 -->
+    <g font-size="9.5" text-anchor="middle" fill="#333333">
+      <text x="70" y="218">-2</text><text x="118" y="153">1</text>
+      <text x="166" y="218">-2</text><text x="214" y="113">4</text>
+      <text x="262" y="126">3</text><text x="310" y="99">5</text>
+      <text x="406" y="153">1</text><text x="454" y="99">5</text>
+    </g>
+    <text x="366" y="88" font-size="10.5" font-weight="bold" fill="#1d4ed8">best=6</text>
+    <text x="286" y="78" font-size="10" fill="#1d4ed8">最优段 [4,-1,2,1]，和为 6</text>
+
+    <!-- 位置下标 -->
+    <g font-size="9.5" text-anchor="middle" fill="#777777">
+      <text x="70" y="246">0</text><text x="118" y="246">1</text><text x="166" y="246">2</text>
+      <text x="214" y="246">3</text><text x="262" y="246">4</text><text x="310" y="246">5</text>
+      <text x="358" y="246">6</text><text x="406" y="246">7</text><text x="454" y="246">8</text>
+    </g>
+
+    <!-- 底部说明面板 -->
+    <rect x="20" y="256" width="480" height="36" rx="8" fill="#f4f6fb" stroke="#d4dae6"/>
+    <text x="32" y="271">cur = max(a[i], cur + a[i])：要么从当前元素重新起段，要么接上以 i-1 结尾的段。</text>
+    <text x="32" y="287" fill="#1d4ed8">best = max(best, cur) 记录扫描途中的最大 cur；本题 best=6，对应下标 3 到 6。</text>
+  </g>
+</svg>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黔灵 IDE · 从语法到算法</title>
+<link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+<link rel="stylesheet" href="/static/ide.css?v=1.0.1">
+</head>
+<body data-skin="lin">
+<div class="app" id="app">
+  <header class="titlebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path class="bm-hill" d="M4 30c6-11 9-14 12-8 3 6 5 2 8-3 3 5 6 9 12 11"/><path class="bm-river" d="M5 33c7-2 11 3 17 1 5-2 8 3 13 1"/><path class="bm-code" d="M15 9l-5 5 5 5M25 9l5 5-5 5"/></svg>
+      </span>
+      <div class="brand-text"><b>黔灵 IDE</b><small>QIANLING · LOCAL STUDIO</small></div>
+    </div>
+    <div class="crumbs" id="crumbs"><span class="crumb-root" id="crumbRoot">workspace</span><span class="crumb-sep">/</span><span class="crumb-file" id="crumbFile">未打开文件</span></div>
+    <nav class="views" role="tablist">
+      <button class="view-tab active" data-view="editor" role="tab">编辑器</button>
+      <button class="view-tab" data-view="files" role="tab">文件管理</button>
+    </nav>
+    <div class="titlebar-right">
+      <button class="pill compiler-pill" id="compilerPill" title="编译器设置">
+        <span class="dot" id="compilerDot"></span><span id="compilerName">g++ · C++17</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" title="切换主题">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16" class="thin"/></svg>
+      </button>
+      <button class="icon-btn" id="aiToggle" title="AI 助教">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16v11H9l-4 3v-3H4z"/><path d="M8 11h.01M12 11h.01M16 11h.01" class="dots"/></svg>
+      </button>
+      <button class="icon-btn" id="settingsBtn" title="设置">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.4M12 18.1v2.4M4.5 12h2.4M17.1 12h2.4M6.7 6.7l1.7 1.7M15.6 15.6l1.7 1.7M17.3 6.7l-1.7 1.7M8.4 15.6l-1.7 1.7"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="workarea">
+    <!-- 左侧资源管理器 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="side-head">
+        <span class="side-title">资源管理器</span>
+        <div class="side-actions">
+          <button class="mini-btn" id="newFileBtn" title="新建文件">＋</button>
+          <button class="mini-btn" id="newFolderBtn" title="新建文件夹">▤</button>
+          <button class="mini-btn" id="refreshBtn" title="刷新">↻</button>
+        </div>
+      </div>
+      <div class="ws-card">
+        <span class="ws-label">工作区</span>
+        <span class="ws-path" id="wsPath">…</span>
+        <button class="link-btn" id="revealWs">打开文件夹</button>
+      </div>
+      <div class="tree" id="tree"></div>
+      <div class="recent-block">
+        <div class="recent-head">最近打开</div>
+        <div class="recent-list" id="recentList"></div>
+      </div>
+    </aside>
+
+    <!-- 主舞台 -->
+    <main class="stage">
+      <section class="view editor-view active" id="editorView">
+        <div class="filebar">
+          <div class="tabfile" id="fileTab">
+            <span class="ftype" id="fileType">CPP</span>
+            <span class="fname" id="fileName">未打开文件</span>
+            <span class="ext-badge" id="extBadge" hidden>本地文件</span>
+            <span class="fdirty" id="fileDirty" hidden>●</span>
+          </div>
+          <div class="filebar-actions">
+            <button class="ghost-btn" id="saveBtn" title="Ctrl+S">保存</button>
+            <button class="ghost-btn" id="findBtn" title="Ctrl+F">查找</button>
+            <button class="ghost-btn" id="formatBtn" title="整理缩进">整理</button>
+            <span class="sep"></span>
+            <button class="ghost-btn" id="buildBtn">仅编译</button>
+            <button class="run-btn" id="runBtn"><span class="play">▶</span>运行 <kbd>Ctrl+Enter</kbd></button>
+          </div>
+        </div>
+
+        <div class="editor-shell" id="editorShell">
+          <div class="gutter" id="gutter">1</div>
+          <div class="code-editor" id="codeEditor">
+            <pre class="code-highlight" id="codeHighlight" aria-hidden="true"><code id="codeHighlightInner"></code></pre>
+            <div class="code-active-line" id="codeActiveLine"></div>
+            <textarea id="code" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" wrap="off" aria-label="代码编辑器"></textarea>
+          </div>
+          <div class="suggest" id="suggest" hidden></div>
+          <div class="findbar" id="findbar" hidden>
+            <input id="findInput" placeholder="查找…" autocomplete="off">
+            <span class="find-count" id="findCount">0 / 0</span>
+            <button class="mini-btn" id="findPrev" title="上一个">↑</button>
+            <button class="mini-btn" id="findNext" title="下一个">↓</button>
+            <button class="mini-btn" id="findClose" title="关闭">×</button>
+          </div>
+          <div class="editor-empty" id="editorEmpty">
+            <div class="empty-art">
+              <svg viewBox="0 0 120 120"><path class="ea-ring" d="M22 78c8-22 20-34 38-36 18-2 30 8 38 24"/><path class="ea-wave" d="M14 92c10-3 15 3 24 0 8-3 12 4 20 1 8-3 12 4 20 1"/><path class="ea-code" d="M42 38l-10 9 10 9M70 38l10 9-10 9"/></svg>
+            </div>
+            <div class="empty-title">打开一个文件开始写代码</div>
+            <div class="empty-sub">左侧选择文件，或按 <kbd>Ctrl+N</kbd> 新建 · 支持 C++ / C / Python</div>
+            <div class="empty-links"><button class="ghost-btn" id="emptyNew">新建文件</button><button class="ghost-btn" id="emptyLocal">打开本地文件</button><button class="ghost-btn" id="emptyOpen">打开文件管理</button></div>
+          </div>
+        </div>
+
+        <div class="io-resizer" id="ioResizer" title="拖动调整高度"><span></span></div>
+
+        <div class="console" id="consolePanel">
+          <div class="console-toolbar">
+            <span class="console-tip">自测：左边输入 → 运行 → 右边看输出（不判分）</span>
+            <div class="console-meta">
+              <span class="run-badge" id="runBadge">未运行</span>
+              <span class="time-meta" id="timeMeta"></span>
+              <button class="ghost-btn tiny" id="clearIn">清空输入</button>
+              <button class="ghost-btn tiny" id="clearOut">清空输出</button>
+              <button class="ghost-btn tiny" id="copyOut">复制输出</button>
+              <button class="ghost-btn tiny" id="toggleConsole">收起</button>
+            </div>
+          </div>
+          <div class="console-grid">
+            <div class="io-col">
+              <div class="io-cap"><span>输入 · stdin</span><span id="inputLines">0 行</span></div>
+              <textarea id="stdin" spellcheck="false" placeholder="在这里输入数据，程序会从标准输入读它…"></textarea>
+            </div>
+            <div class="io-col">
+              <div class="io-cap"><span>输出 · stdout</span><span id="outState">未运行</span></div>
+              <pre class="console-out" id="outPre"><span class="out-hint">点「运行」后，程序输出会显示在这里</span></pre>
+              <pre class="console-err" id="errPre" hidden></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 文件管理页 -->
+      <section class="view files-view" id="filesView">
+        <div class="files-head">
+          <div>
+            <h2>文件管理</h2>
+            <p>工作区内的源码文件都在这里。双击卡片直接打开，拖入文件可导入。</p>
+          </div>
+          <div class="files-actions">
+            <button class="ghost-btn" id="fmNew">新建文件</button>
+            <button class="ghost-btn" id="fmFolder">新建文件夹</button>
+            <button class="ghost-btn" id="fmOpenLocal">打开本地文件</button>
+            <button class="ghost-btn" id="fmImport">导入文件</button>
+            <button class="ghost-btn" id="fmReveal">打开目录</button>
+          </div>
+        </div>
+        <input type="file" id="filePicker" accept=".cpp,.cc,.cxx,.c,.h,.hpp,.py,.txt,.md,.json" hidden>
+        <div class="files-stats">
+          <div class="fstat"><span class="fstat-k">源码文件</span><b id="statFiles">0</b><span class="fstat-u">个</span></div>
+          <div class="fstat"><span class="fstat-k">子目录</span><b id="statDirs">0</b><span class="fstat-u">个</span></div>
+          <div class="fstat"><span class="fstat-k">占用空间</span><b id="statSize">0 B</b></div>
+          <div class="fstat wide"><span class="fstat-k">工作区</span><b id="statWs" class="mono">…</b></div>
+        </div>
+        <div class="files-body">
+          <section class="files-sec">
+            <div class="files-sec-head">
+              <h3>源码文件</h3>
+              <span class="files-count" id="filesCount">0 个</span>
+            </div>
+            <div class="files-grid" id="filesGrid"></div>
+            <div class="files-empty" id="filesEmpty" hidden>
+              <p>工作区还是空的。</p>
+              <button class="run-btn" id="fmFirst">新建第一个文件</button>
+            </div>
+          </section>
+          <section class="files-sec">
+            <div class="files-sec-head">
+              <h3>快速开始</h3>
+              <span class="files-count">经典模板，一键生成后直接可跑</span>
+            </div>
+            <div class="tpl-grid" id="tplGrid"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <!-- AI 助教 -->
+    <aside class="ai-panel" id="aiPanel">
+      <div class="ai-head">
+        <div class="ai-title"><span class="ai-orb"></span><div><b>AI 助教</b><small id="aiModelHint">未配置模型</small></div></div>
+        <button class="mini-btn" id="aiSetup" title="配置">⚙</button>
+        <button class="mini-btn" id="aiClose" title="收起">×</button>
+      </div>
+      <div class="ai-quick">
+        <button data-ai="explain_error">解释错误</button>
+        <button data-ai="review">审阅代码</button>
+        <button data-ai="optimize">优化建议</button>
+        <button data-ai="testcase">生成测试</button>
+      </div>
+      <div class="ai-body" id="aiBody">
+        <div class="ai-welcome" id="aiWelcome">
+            <div class="ai-welcome-title">写不动的时候，把我叫醒</div>
+          <p>我会带着当前代码和编译诊断一起思考，给能直接粘回去的答案。</p>
+          <ul>
+            <li>解释编译错误 / RE / TLE 的真正原因</li>
+            <li>审阅边界、复杂度与常见坑</li>
+            <li>根据题意生成更强的测试数据</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ai-compose">
+        <textarea id="aiInput" rows="3" placeholder="问点什么…（Ctrl+Enter 发送）"></textarea>
+        <div class="ai-compose-foot">
+          <label class="ctx-toggle"><input type="checkbox" id="aiCtx" checked><span>带上当前代码</span></label>
+          <button class="send-btn" id="aiSend">发送</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="statusbar">
+    <span class="sb-left">
+      <span id="sbPos">Ln 1, Col 1</span>
+      <span class="sb-sep"></span>
+      <span id="sbChars">0 字符</span>
+      <span id="sbLines">1 行</span>
+    </span>
+    <span class="sb-right">
+      <span class="sb-flag" id="sbLang">C++17</span>
+      <span class="sb-flag" id="sbIndent">空格 4</span>
+      <span class="sb-flag" id="sbEol">LF · UTF-8</span>
+      <span class="sb-server" id="sbServer"><i></i>连接中</span>
+    </span>
+  </footer>
+</div>
+
+<!-- 模态：新建 -->
+<div class="modal" id="promptModal" hidden>
+  <div class="modal-card small">
+    <div class="modal-head"><h3 id="promptTitle">新建文件</h3><button class="mini-btn" data-close-modal>×</button></div>
+    <div class="modal-body"><label class="field"><span id="promptLabel">文件名</span><input id="promptInput" autocomplete="off"></label><p class="field-hint" id="promptHint"></p></div>
+    <div class="modal-foot"><button class="ghost-btn" data-close-modal>取消</button><button class="run-btn" id="promptOk">确定</button></div>
+  </div>
+</div>
+
+<!-- 模态：设置 -->
+<div class="modal wide" id="settingsModal" hidden>
+  <div class="modal-card settings-card">
+    <div class="modal-head">
+      <h3>设置</h3>
+      <div class="modal-head-actions"><span class="muted" id="settingsSaved"></span><button class="mini-btn" data-close-modal>×</button></div>
+    </div>
+    <div class="settings-layout">
+      <nav class="settings-nav">
+        <button class="sn-item active" data-sec="compiler">编译器</button>
+        <button class="sn-item" data-sec="appearance">外观主题</button>
+        <button class="sn-item" data-sec="editor">编辑器</button>
+        <button class="sn-item" data-sec="ai">AI 助教</button>
+        <button class="sn-item" data-sec="workspace">工作区</button>
+      </nav>
+      <div class="settings-body">
+        <section class="ssec active" data-sec="compiler">
+          <h4>编译器一键设置</h4>
+          <p class="sec-sub">自动探测本机 g++，也可以手动指定。改完点「测试」验证可用。</p>
+          <div class="compiler-hero">
+            <div class="ch-left"><span class="ch-badge" id="chBadge">?</span><div><b id="chState">检测中…</b><small id="chVersion">—</small></div></div>
+            <div class="ch-actions">
+              <button class="ghost-btn" id="autoDetect">自动检测</button>
+              <button class="ghost-btn" id="pickCompiler">浏览…</button>
+              <button class="run-btn" id="testCompiler">测试编译</button>
+            </div>
+          </div>
+          <div class="field-row">
+            <label class="field grow"><span>g++ 路径</span><input id="cfgCompiler" placeholder="C:\...\bin\g++.exe"></label>
+            <label class="field"><span>C++ 标准</span><select id="cfgStd"><option>c++11</option><option>c++14</option><option>c++17</option><option>c++20</option><option>c++23</option></select></label>
+            <label class="field narrow"><span>优化</span><select id="cfgOpt"><option>O0</option><option>O1</option><option>O2</option><option>O3</option><option>Os</option></select></label>
+          </div>
+          <div class="field-row">
+            <label class="field grow"><span>附加参数</span><input id="cfgExtra" placeholder="-DDEBUG -fsanitize=address（可选）"></label>
+            <label class="field narrow"><span>运行超时(s)</span><input id="cfgTimeout" type="number" step="0.5" min="0.5" max="60"></label>
+          </div>
+          <pre class="test-out" id="testOut" hidden></pre>
+          <div class="sec-foot"><button class="run-btn" data-save-settings>保存设置</button></div>
+        </section>
+
+        <section class="ssec" data-sec="appearance">
+          <h4>外观主题</h4>
+          <p class="sec-sub">与 OJ 同一套贵州皮肤：暖纸页面 + 深墨绿代码区。换肤会同时作用于编辑器、文件管理页和 AI 面板。</p>
+          <div class="theme-grid" id="themeGrid"></div>
+          <div class="theme-preview" id="themePreview">
+            <div class="tp-side"><span></span><span></span><span></span></div>
+            <div class="tp-editor">
+              <div class="tp-code"><span class="tok-key">int</span> <span class="tok-fn">main</span>() {</div>
+              <div class="tp-code">    <span class="tok-key">for</span> (<span class="tok-key">int</span> i = <span class="tok-num">0</span>; i &lt; n; ++i)</div>
+              <div class="tp-code">        sum += a[i];</div>
+              <div class="tp-code">    <span class="tok-fn">printf</span>(<span class="tok-str">"%d\n"</span>, sum);</div>
+              <div class="tp-code">    <span class="tok-key">return</span> <span class="tok-num">0</span>;</div>
+              <div class="tp-code">}</div>
+            </div>
+            <div class="tp-ai"></div>
+          </div>
+          <div class="sec-foot"><button class="run-btn" data-save-settings>保存设置</button></div>
+        </section>
+
+        <section class="ssec" data-sec="editor">
+          <h4>编辑器</h4>
+          <div class="field-row">
+            <label class="field narrow"><span>字号(px)</span><input id="cfgFont" type="number" min="10" max="24" step="1"></label>
+            <label class="field narrow"><span>缩进空格</span><input id="cfgTab" type="number" min="2" max="8" step="1"></label>
+            <label class="field switch-field"><span>自动换行</span><label class="switch"><input type="checkbox" id="cfgWrap"><i></i></label></label>
+          </div>
+          <p class="field-hint">编辑器会跟随字号自动算行高；行号、当前行带、补全弹窗全部实时对齐。</p>
+          <div class="sec-foot"><button class="run-btn" data-save-settings>保存设置</button></div>
+        </section>
+
+        <section class="ssec" data-sec="ai">
+          <h4>AI 助教</h4>
+          <p class="sec-sub">兼容 OpenAI 格式的接口。Key 只存在本机配置文件里。</p>
+          <label class="field"><span>Base URL</span><input id="cfgAiBase" placeholder="https://api.openai.com/v1"></label>
+          <div class="field-row">
+            <label class="field grow"><span>模型</span><input id="cfgAiModel" placeholder="gpt-4o-mini"></label>
+            <label class="field grow"><span>API Key</span><input id="cfgAiKey" type="password" placeholder="sk-…"></label>
+          </div>
+          <p class="field-hint">国内网关同理：把 Base URL 换成网关地址，模型名按网关要求填写。</p>
+          <div class="sec-foot"><button class="run-btn" data-save-settings>保存设置</button></div>
+        </section>
+
+        <section class="ssec" data-sec="workspace">
+          <h4>工作区</h4>
+          <p class="sec-sub">所有文件操作都限制在这个目录内。</p>
+          <div class="field-row">
+            <label class="field grow"><span>工作区路径</span><input id="cfgWorkspace"></label>
+            <button class="ghost-btn" id="pickWorkspace">选择…</button>
+            <button class="ghost-btn" id="applyWorkspace">应用</button>
+          </div>
+          <div class="field-row"><label class="field grow"><span>修改默认工作区会使左侧树切换；文件不会被移动。</span></label></div>
+        </section>
+      </div>
+    </div>
+    <div class="modal-foot"><span class="muted" id="settingsPath"></span><button class="ghost-btn" data-close-modal>关闭</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="/static/ide.js?v=1.0.1"></script>
+</body>
+</html>
